@@ -926,5 +926,54 @@
         "https://github.com/Dstack-TEE/dstack/issues"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "Expiro v2 Analysis Report: More Than EXEs—A File-Infector Virus Adds Macro Documents to Its Infection Targets",
+      "summary": "Rising's analysis describes a new variant of the Expiro file-infector virus, identified by hash values matching earlier Expiro samples. The initial entry point is a macro-enabled docx or xlsm document whose macro extracts a Base64-encoded shellcode from a customXml part and runs it in memory without writing files to disk. The shellcode uses multiple layers of XOR and LZNT1 decompression, disguises its payload with a PNG header, and avoids execution on systems with Commonwealth of Independent States language settings or virtual and remote display devices. It reaches its command servers through a domain generation algorithm that queries randomly generated .biz domains. The malware spreads by infecting system service executables, modifying their permissions and setting them to auto-start, and by infecting exe, scr, docx and xlsm files and injecting macros into Office documents.",
+      "completeness": "Low",
+      "threats": [
+        "Expiro"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "chrome"
+      ],
+      "algorithms": [
+        "lznt1",
+        "base64",
+        "xor",
+        "crc-64",
+        "md5"
+      ],
+      "functions": [
+        "CreateThread",
+        "Data",
+        "MakeDomain_AndDnsQuery",
+        "WriteConfigToAppData",
+        "First",
+        "GetEntrySectionEntropy",
+        "GetModuleHandleW"
+      ],
+      "iocs": {
+        "sha256": [
+          "84f66690713898ba2e0c4b30855166c5e3a2becabc228f05b8adf5064c8186bc"
+        ],
+        "md5": [
+          "fbfc1fca08eda2db7faada7afba3d6aa",
+          "dc92d19acee9dc013a8d462636b567bd",
+          "d7bc19fc3f3d6bbcfd0b893a57fa4659",
+          "9ca32c5a93662390432d97e1ad92895c",
+          "879bbb014fba56a213ae57d533264d4d",
+          "df0756f56d6cea91a2a8b656fb2727d5",
+          "16998629f9e29fd9ba43c6d1ec831947"
+        ]
+      },
+      "links": [
+        "https://rayblog.rising.com.cn/2026/11/expiro-v2-%e5%88%86%e6%9e%90%e6%8a%a5%e5%91%8a%ef%bc%9a%e4%b8%8d%e6%ad%a2%e4%ba%8e-exe-%e6%84%9f%e6%9f%93%e5%9e%8b%e7%97%85%e6%af%92%e5%b0%86%e5%ae%8f%e6%96%87%e6%a1%a3%e7%ba%b3/"
+      ]
+    }
   }
 ]

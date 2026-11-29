@@ -422,5 +422,135 @@
         "https://asec.ahnlab.com/ko/96826/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-26",
+      "title": "PolinRider expands from npm into Go, Packagist, and Chrome extension supply-chain poisoning",
+      "summary": "PolinRider is a cross-ecosystem supply-chain campaign that has spread from npm packages into Go modules, Packagist projects, a Chrome extension, GitHub repositories, pull requests, and fake recruiter lures. Apiiro counts at least 7,609 infected GitHub repositories, and the operator forges commit timestamps to hide rewritten history. The loader appends obfuscated code to config files or planted utility modules and runs when the build tool, test runner, or editor opens the project. Its second stage is fetched through blockchain dead drops, typically Ethereum wallets that encode C2 addresses, and it installs remote-access tools and stealers. Targets include developers, CI runners, and IDE environments, and some runs occurred in fork pull request builds. Defenders should hunt for loader indicators and folderOpen tasks, check lockfiles and history, require approval for fork workflows, and treat any affected host as compromised.",
+      "completeness": "Medium",
+      "threats": [
+        "Polinrider",
+        "Supply_chain_technique",
+        "Dead_drop_technique",
+        "Jadesnow",
+        "Invisibleferret",
+        "Omnistealer"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Chrome",
+        "Neutralinojs",
+        "AsyncAPI",
+        "Discord",
+        "WordPress",
+        "Linux",
+        "macOS",
+        "Electron",
+        "Django",
+        "Node.js",
+        "have more..."
+      ],
+      "wallets": [
+        "mainnet"
+      ],
+      "crypto": [
+        "ethereum",
+        "binance"
+      ],
+      "algorithms": [
+        "xor",
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "spin",
+        "eval",
+        "Get-Clipboard",
+        "getJson"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "iocs": {
+        "sha256": [
+          "b02a81974810532fff8f76903e09b20431857bfaff00f2473421f4a4fb8162b5",
+          "41a69ba3946396d2d1c15f2e43be705f0793e8773dee0f3dda89a541d31c00d9",
+          "3ae470cabb9412bf5f0e64e1f71b458e14eb10b19070845597d5b8230b27d552",
+          "474097c1e7162d858090b798e37ec7342cef00c44c8c71f1b8cdd755b6f75db7",
+          "45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a",
+          "adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91",
+          "e2da8722de3c2950651cd36f2fd831b0e31411a3c4c81a2df79f6ebe731578b1",
+          "0582a545ff9c87ff9c51cd44ec68dc792a15cb53d5df9774e20f830a8eaddf31",
+          "9962359d73748e47b903bbb3937f5630249f983b9994d61e76783f084c441c96",
+          "c4b3cea95faf1294294285dd17b9e64fec6df8ad129204e7259868d4af4734f7",
+          "c963e920baa12f4a5ea2be53bc4640d29263b247665a90846738ac64ff0e1911",
+          "dc45f264c338c024b67c666cea25ffb247e0e4261cf40af6a4ddd2627ccc722f",
+          "228f3c5924325161c398a6c2b66334397b850b6d9248fd1a6ccd65ba1b567eda",
+          "3bf784a4857b20260a15f317d4b2534c3823ff9d5b13fe44e135676b11d43ebb",
+          "8252068e04cad13c326fb7b833c4db8f45522a52984b7315c089b8b914babce1",
+          "9aa477d1b5ea243aaa71e044de2cb6301c585259319e2913befe06dc0a86838d"
+        ],
+        "sha1": [
+          "1eef0849eda15d87f64e51c73c8442cf3c8bcef3",
+          "a322e5f3d311d3080e6f0121063e9adc2490ef1a",
+          "3b1574417524c11a7403c4b232cacbb320ccebc6",
+          "33ff3edaf55a8e03dcbc7cb40d498a49cd499891",
+          "596dcc9fda875309ff85eba09cf5a97d8c7691bb",
+          "a89182973f350b1500ab4bedb1faa5a3928fb810",
+          "0e2d8001ae47ec85b75295585ff982f2e8f65527",
+          "f97062cb1b6ffa18b88e9faea373ed288a87ecd0",
+          "6e82b409a357be8d8e88e7d4fcb588ded3de104f",
+          "a322e5f39adc2490efd311d3080e6f0121063e1a",
+          "67b38e9b67b38e9b68656c6c6f6970626f742121",
+          "5f87b5975f87b59768656c6c6f6970626f742121"
+        ],
+        "ipv4": [
+          "111.90.143[.]39",
+          "95.135.181[.]25",
+          "154.91.0[.]103",
+          "95.135.181[.]84",
+          "166.88.134[.]75",
+          "103.179.143[.]219",
+          "23.27.13[.]72",
+          "95.135.181[.]151",
+          "23.27.22[.]119",
+          "103.179.142[.]155",
+          "166.88.134[.]62",
+          "23.27.13[.]135",
+          "166.88.73[.]46",
+          "193.247.144[.]38",
+          "91.218.183[.]174"
+        ],
+        "domain": [
+          "accurasofthire[.]com",
+          "files.catbox[.]moe",
+          "huntrole[.]org",
+          "api.huntrole[.]com",
+          "jobs.huntrole[.]com",
+          "1rpc[.]io",
+          "eth.drpc[.]org",
+          "ethereum-rpc.publicnode[.]com",
+          "eth-mainnet.public.blastapi[.]io",
+          "eth.blockscout[.]com"
+        ],
+        "url": [
+          "hxxps://eth.blockscout[.]com/api",
+          "hxxp://95.135.181[.]151:443/0x/cls"
+        ],
+        "email": [
+          "handy.apple117[@]gmail[.]com"
+        ]
+      },
+      "links": [
+        "https://corgea.com/research/polinrider-npm-packagist-go-chrome-july-2026",
+        "https://github.com/asyncapi/generator",
+        "https://github.com/openfoodfacts/openfoodfacts-explorer/issues/2267",
+        "https://github.com/CircuitVerse/cv-frontend-vue/issues/1586"
+      ]
+    }
   }
 ]
