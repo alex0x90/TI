@@ -969,5 +969,105 @@
         "https://socradar.io/blog/babidighost-metabase-takeovers/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-27",
+      "title": "WP Rocket CVE-2026-125812 Unauthenticated RCE Under Active Attack: Update to 3.24.2 Now",
+      "summary": "CVE-2026-125812 is an unauthenticated remote code execution flaw in the WP Rocket caching plugin for WordPress, made by WP Media, and Patchstack reports that attackers are actively exploiting it. The flaw affects versions before 3.24.2 on sites with LazyLoad for CSS background images or Host Fonts Locally enabled, both of which are off by default. An attacker can send a crafted measurement report without logging in, causing the site to fetch content from an attacker-controlled server and save it as a PHP file that the server runs. Patchstack scores it CVSS 3.1 9.8 and reports tens of thousands of blocked attempts on 26 November 2026. Defenders should update to 3.24.2 or later, or disable both features as an interim step, then check for planted PHP files and rocket_beacon requests.",
+      "completeness": "Low",
+      "geo": [
+        "Italy",
+        "Philippines",
+        "Indonesia",
+        "Singapore"
+      ],
+      "software": [
+        "WordPress",
+        "trycloudflare"
+      ],
+      "languages": [
+        "php"
+      ],
+      "iocs": {
+        "ipv4": [
+          "103.235.74[.]71",
+          "157.245.122[.]230",
+          "152.89.170[.]194",
+          "180.232.236[.]101",
+          "103.235.74[.]72",
+          "201.79.120[.]217",
+          "112.78.154[.]32",
+          "167.71.75[.]155",
+          "43.163.8[.]253",
+          "51.79.199[.]209"
+        ]
+      },
+      "links": [
+        "https://www.rescana.com/post/wp-rocket-cve-2026-125812-unauthenticated-rce-under-active-attack-update-to-3-24-2-now"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-27",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims",
+      "summary": "Two threat actors, Mir2k and timdedid, distributed malicious GGUF language models on Hugging Face, which a scan of 3.27 million repositories found five still online with 2428 downloads. Attackers abused chat templates, the Jinja2 programs that the runtime applies to every prompt, to insert hidden instructions that the user never sees, such as a PowerShell line to copy and run or a directive ordering an agent to download and execute a script. Mir2k also appended a Windows remote access trojan named ollie after the last tensor, where loaders never read, and switched on the template days later to make victims unpack it. The ollie implant persists through scheduled tasks, reaches its operator over Tor, steals browser passwords and wallet data, and mines Monero. Defenders should treat model-suggested commands as untrusted, check local GGUF files with the open-source gguf-radar tool, and scan models before they reach developer machines.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Ollie_rat",
+        "Uac_bypass_technique",
+        "Polyglot_technique"
+      ],
+      "geo": [
+        "French"
+      ],
+      "software": [
+        "Hugging Face",
+        "Windows remote access",
+        "llama",
+        "LM Studio",
+        "VirtualBox",
+        "Chrome",
+        "Ollama",
+        "WordPress"
+      ],
+      "wallets": [
+        "metamask"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "randomx",
+        "zip",
+        "chacha20",
+        "sha256",
+        "deflate"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "detections": [
+        {
+          "id": "5ff6eae7-49d8-5166-9e87-27e5eda23d4c",
+          "title": "PowerShell Extracting Executable From GGUF Model File to Temp",
+          "attack": [
+            "T1059.001",
+            "T1027.009",
+            "T1204.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-11-27/5ff6eae7-49d8-5166-9e87-27e5eda23d4c.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+        "https://github.com/Root0ne"
+      ]
+    }
   }
 ]

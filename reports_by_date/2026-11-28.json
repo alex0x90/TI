@@ -1,0 +1,73 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-11-28",
+      "title": "GPT LOCK Uncovered: Linux Encryption, Silent Wiping and the Tor Recovery Portal",
+      "summary": "GPT LOCK is a Linux ransomware sample that ThreatMon reverse-engineered from an exposed staging server, despite its name containing no AI components. It encrypts files with ChaCha20-Poly1305, protects the key with RSA-2048, and renames victims' files to .gptlock while dropping a README-RECOVER.txt note. A separate branch can overwrite large files above 50 MiB with zeros and then delete them, and those files cannot be recovered by any decryptor. The authentication design reuses the same one-time Poly1305 key across all chunks in a file, which is a tag integrity flaw. Defenders should hunt for zeroed large-file writes followed by unlink() as well as encrypted files, and verify offline or immutable backups. The Tor portal's promised Windows support, free test and decryptor have not been verified.",
+      "completeness": "Low",
+      "threats": [
+        "Gptlock_ransomware"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 3,
+      "software": [
+        "Linux",
+        "Tor Browser"
+      ],
+      "crypto": [
+        "bitcoin"
+      ],
+      "algorithms": [
+        "chacha20",
+        "poly1305",
+        "sha256",
+        "rsa-2048",
+        "chacha20-poly1305"
+      ],
+      "functions": [
+        "unlink"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "d53a409f790eb1e0d909e2595b74839663ad238b78282aa1648b7af87a4031ce"
+        ]
+      },
+      "links": [
+        "https://threatmon.io/gpt-lock-uncovered-linux-encryption-silent-wiping-and-the-tor-recovery-portal/"
+      ]
+    }
+  }
+]

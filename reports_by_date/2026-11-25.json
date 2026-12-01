@@ -535,5 +535,236 @@
         "https://www.watchguard.com/wgrd-security-hub/secplicity-blog/silver-fox-seo-poisoning-how-fake-software-downloads-spread"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-25",
+      "title": "Quartzline: Mining for Fool’s Gold",
+      "summary": "Quartzline is a modular Rust-based loader delivered through a malvertising ad that led users to a signed, working fake PDF viewer, with no exploit or patch required. Once installed, it set up a user-level scheduled task and stayed dormant for weeks before the operator began deploying additional implants. Its operator collected Chrome browsing history and uploaded it to an attacker-controlled S3 bucket, and later replaced the loader and added Caira and IronBark implants. Binary Defense linked the campaign to CLOUDHAZE and UNC7072, which has targeted healthcare, with moderate confidence for the Zenith backdoor link. Threat hunting found Quartzline indicators in more than 10 client environments, and the report recommends hunting the consistent scheduled-task contract rather than file hashes.",
+      "completeness": "High",
+      "threats": [
+        "Quartzline",
+        "Zenith_backdoor",
+        "Caira",
+        "Ironbark",
+        "Hosthealth",
+        "Vigorf"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 19,
+      "software": [
+        "Microsoft Defender",
+        "Chrome",
+        "PDF viewer",
+        "Chromium",
+        "sqlite",
+        "Cloudflare",
+        "Task Scheduler"
+      ],
+      "algorithms": [
+        "sha256",
+        "fnv-1a",
+        "zip",
+        "md5",
+        "sha1",
+        "base64",
+        "gzip"
+      ],
+      "functions": [
+        "Remove-Item",
+        "TaskName",
+        "TaskContent",
+        "TaskCache"
+      ],
+      "languages": [
+        "rust",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.008",
+          "name": "Acquire Infrastructure: Malvertising",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1553.002",
+          "name": "Subvert Trust Controls: Code Signing",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1217",
+          "name": "Browser Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1567.002",
+          "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "7f1db334fd3302cf98dd4afddf6f90e98e2a496fe7e86bf1832b89d02f3d73c3",
+          "1edf53f685b40d138adee55ee115e3696d791cee41bfd14aa886e9b8da278727",
+          "c3bf4f56515456377a709c39a1fe423a91863dd15a109b2c304bf6dd718191a0",
+          "38106877cb58f4a3243ede88e7f55908af4792b10af501ff2103a3200fe626c0",
+          "a87830e957deabf949594931cfb4c4803e720cf23a7c4bdbe56473fa9069b343",
+          "25ea334b75beede8dcab4c4460313c3013c35e55c16cd066231d80ecfe4c0653",
+          "74aaa6b54133bbb2e77b2ae874e9900a907c269058f798a0a1197288ba1f7124",
+          "3c813ea19ff2e3e2cf566ec69753ba637bb243b4b4e8416dc8ebf68e93016a1d",
+          "0fa4082c6fda0c2885eade0e4f63a2abfeaa26581f903e6784682f5fbd9d0d77",
+          "835800058050be37366478c662f73d7fcb93a2669e44f98664546fbc8ee6c7ca",
+          "069fd1e710b341fbe92337116779e6b50a40408f55f6547252cd2c05fe9c0527",
+          "74a9008bb2217d99423000a1591b1a87ea5852c818b5721d931800939e813b3b",
+          "4c073764737e96fecf9d3e28384b2db628446c512c2df3696689d0c5e045b811"
+        ],
+        "sha1": [
+          "3b00f51e00d8e10bf513414a13a4da96c4abfc32"
+        ],
+        "md5": [
+          "1b56cb4e99fb9444645a1ce7ffc0a46b",
+          "d62d4b7811e37ce789b40ff9343e3458"
+        ],
+        "domain": [
+          "beatramiro[.]com",
+          "thankyou.molehawks[.]com",
+          "pinkhugesearch[.]com",
+          "westbeavers[.]com",
+          "motherotters[.]com",
+          "topsmagnificentgrade[.]com",
+          "healskills[.]com",
+          "tabbyottercub[.]com",
+          "flawlessgradecheered[.]com",
+          "biggerworldclassstandard[.]com",
+          "guessgooseberries[.]com",
+          "commonhedgehogs[.]com",
+          "fastestsprints[.]com",
+          "babychimpserenity[.]com"
+        ],
+        "url": [
+          "hxxps://beatramiro[.]com/lp/e1",
+          "hxxps://motherotters[.]com/quarry/sinter",
+          "hxxps://biggerworldclassstandard[.]com/felloe/1edf53f6...8727",
+          "hxxps://guessgooseberries[.]com/ashlar/sill",
+          "hxxps://westbeavers[.]com/quarry/vein",
+          "hxxps://westbeavers[.]com/quarry/deposit",
+          "hxxps://biggerworldclassstandard[.]com/felloe/1edf53f685b40d138adee55ee115e3696d791cee41bfd14aa886e9b8da278727",
+          "hxxps://biggerworldclassstandard[.]com/felloe/c3bf4f56515456377a709c39a1fe423a91863dd15a109b2c304bf6dd718191a0",
+          "hxxps://biggerworldclassstandard[.]com/felloe/38106877cb58f4a3243ede88e7f55908af4792b10af501ff2103a3200fe626c0",
+          "hxxps://biggerworldclassstandard[.]com/felloe/a87830e957deabf949594931cfb4c4803e720cf23a7c4bdbe56473fa9069b343"
+        ]
+      },
+      "links": [
+        "https://binarydefense.com/resources/blog/quartzline-mining-for-fools-gold"
+      ]
+    }
   }
 ]
