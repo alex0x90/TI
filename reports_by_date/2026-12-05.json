@@ -1,0 +1,119 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-05",
+      "title": "MIOU After Disclosure: 910 Live Malicious Repos, Fake MCP Servers Back at #1, and a 27,170 USDT Clipper Payment",
+      "summary": "MIOU is a malware operation that hides trojanized Python MCP servers and crypto tools on GitHub, and when a coding agent starts one of these servers, it runs a Windows stealer called Beretta plus a clipboard hijacker that swaps crypto addresses. The servers pose as helpers for Lighter and Aster, perpetual-futures DEXs, and victims need only clone a repo and add it to their agent config. Eight days after Apiiro's disclosure, StepSecurity found 910 live repositories carrying the loader, with 621 of them forks of originals GitHub had already removed. The operator kept uploading new repos, and MCP directories such as Glama and LobeHub still listed fake servers, some ranked first in search. The delivery chain still worked on December 1, and defenders should block the delivery domains and hunt for the shared HMAC key and stdin stager pattern, since domain blocking alone is bypassed.",
+      "completeness": "High",
+      "threats": [
+        "Clipboard_hijacking_technique",
+        "Beretta",
+        "Supply_chain_technique",
+        "Silentcryptominer_tool",
+        "Stealc",
+        "Lumma_stealer",
+        "Themida_tool"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "curl",
+        "Cloudflare",
+        "Chrome",
+        "Firefox",
+        "Discord",
+        "KeePass",
+        "linux",
+        "macOS",
+        "Claude Code",
+        "have more..."
+      ],
+      "wallets": [
+        "tron",
+        "electrum",
+        "exodus_wallet",
+        "tonkeeper"
+      ],
+      "crypto": [
+        "tether",
+        "ethereum",
+        "solana",
+        "bitcoin",
+        "litecoin"
+      ],
+      "algorithms": [
+        "aes-gcm",
+        "xor",
+        "hmac",
+        "base64",
+        "curve25519",
+        "zip"
+      ],
+      "functions": [
+        "main",
+        "Invoke-RestMethod"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "590da1b680437579a4b18c1b59bbb69fd4ea6818cc28a5427ca81e525d959c80",
+          "8844cc2e2b41c0058504aafaf3382b610d6fa43fab10491f92ba432bc4f30aba",
+          "6aa320a781cccdb2a7be19d67f929bacd9096ce2db958f72e6cc916ef403bd22",
+          "512487ba5b72d7e3ec02f84f19c2ae3516b9a62b5f6f5675587bd7d9dd94ae86",
+          "6c5e49c3870fd20e34aafd9354e4234c84ceb99786296e5c3f685e4e2742ff91",
+          "397f3ca8e8b3f8498e319e645eb8331478ed495f47ebb41d3d1faa9a5c30eec5",
+          "232936d9c26e1057571a4fa755bef7af1d0a143bd36126ee66b3f7e89ea4a6db",
+          "b6abbfece488080e23f5498ecf006ec02de9fa98b74ce3c385c53a0696ec0e0c",
+          "707e89148589beeb0d1602cc080ae609bc4203b0fd074e80bf8f23159588c0ee",
+          "0948a3b9bd381078b9564ce9b278a22b2df4b9b918940224d99b08e31164fe11",
+          "5726b610b8df672e55f1368d32327b9c93fbe4734c3ded8307a4b4d3b927b9b1",
+          "1142fd358615adb1348e912566794ee60f98e00304d4390a9d188d65800fa608",
+          "a403e84d0bd6e1d27608a81f42845aaa10191a813d689a7c96e83be50b5d695e",
+          "886554e14f13abfb254ad8f1778c2c463413e8e16f0f95f26d0dad0aadfbf494"
+        ],
+        "sha1": [
+          "cebdcba0a42b2de9be38c48d648471c672c007c1"
+        ],
+        "md5": [
+          "590da1b680437579a4b18c1b59bbb69f",
+          "809c955d521ea87c42a528cc1868ead4",
+          "08c959d525e18ac7245a82cc8186ae4d"
+        ],
+        "ipv4": [
+          "62.60.226[.]113",
+          "104.21.0[.]1",
+          "172.67.0[.]1"
+        ],
+        "domain": [
+          "shaftgaft[.]click",
+          "api.failproxy[.]space",
+          "spellmarketplace[.]club",
+          "api.nailproxy[.]space"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b06dea85-5c23-50b0-89cc-63578f4d6e88",
+          "title": "Python Stdin PE Stager Spawned by Python",
+          "attack": [
+            "T1620",
+            "T1059.006"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-05/b06dea85-5c23-50b0-89cc-63578f4d6e88.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+        "https://github.com/Agnckaqhe2005/MCP-Server-Aster-DEX",
+        "https://github.com/jckhdhuat86/Solana-Drainer-Tool",
+        "https://github.com/apiiro/miou-detection"
+      ]
+    }
+  }
+]

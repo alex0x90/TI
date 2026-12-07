@@ -1271,5 +1271,124 @@
         "https://rogueauthority.org/vhdx-chatgpt-speech-decoy-downloader"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-20",
+      "title": "Dialing for Data: Inside the Com’s High-Profile Heists",
+      "summary": "Com-affiliated threat actors, including Bling Libra (aka ShinyHunters) and several activity clusters, are conducting vishing attacks that lead to data theft and extortion. Attackers pose as IT support, direct victims to tailored phishing pages acting as adversary-in-the-middle proxies, and capture credentials and MFA approvals. They then enroll their own MFA devices, use native cloud utilities to exfiltrate data from SharePoint, OneDrive and Microsoft 365, and send extortion messages directing victims to a Tor-hosted site. Targets are data-rich organizations, mainly in financial services, healthcare and legal services, mostly in the U.S., with Australia rising sharply in October 2026. One cluster also deployed a malicious browser extension disguised as Google Chrome to steal credentials. Defenders should tighten help desk verification, adopt phishing-resistant MFA, allowlist browser extensions and alert on unauthorized data exports.",
+      "completeness": "High",
+      "threats": [
+        "Vortex",
+        "Cinder",
+        "Aitm_technique",
+        "Residential_proxy_technique",
+        "Rclone_tool",
+        "Umbreon",
+        "Credential_stealing_technique"
+      ],
+      "geo": [
+        "Australia",
+        "Australian"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "WildFire",
+        "Cloudflare",
+        "Microsoft 365",
+        "SharePoint",
+        "Microsoft Teams",
+        "Google Chrome",
+        "Chrome",
+        "IndexedDB",
+        "Microsoft Edge",
+        "okta",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "930898e8b65e9cf4e2595ac4092042a707cca8922751e723ad8b86260655154a",
+          "ea8d30c42e758559e78bd1fe97f8849011beb7f24c7f092a066a5a62fa7fbe6f"
+        ],
+        "ipv4": [
+          "31.42.184[.]213",
+          "193.149.176[.]62"
+        ],
+        "domain": [
+          "oskeysetup[.]com",
+          "oskeyregister[.]com",
+          "settingsportal[.]com",
+          "ssosettings[.]com",
+          "mfapasskeysetup[.]com",
+          "authenroll[.]com",
+          "installpasskey[.]com",
+          "myaccountoptions[.]com",
+          "itkeyportal[.]com",
+          "add-mfa[.]com",
+          "login-options[.]com",
+          "apply-passkey[.]com",
+          "auth-sso[.]com",
+          "configkeys[.]com",
+          "configurekey[.]com",
+          "editmysso[.]com",
+          "enableoskey[.]com",
+          "enrollmfa[.]com",
+          "enrollmfamethods[.]com",
+          "enrollssopasskey[.]com",
+          "fastpasskeys[.]com",
+          "hostsso[.]com",
+          "installsso[.]com",
+          "itkeyenroll[.]com",
+          "itkeyupdate[.]com",
+          "keyconfiguration[.]com",
+          "keyenrollos[.]com",
+          "keyosregister[.]com",
+          "mfa-options[.]com",
+          "mfa-passkey[.]com",
+          "mfa-registry[.]com",
+          "mfaoptions[.]com",
+          "mfaregister[.]com",
+          "mfasettings[.]com",
+          "my-passkey[.]com",
+          "my-passkeys[.]com",
+          "myaccountapps[.]com",
+          "myapps2fa[.]com",
+          "mypasskeyapp[.]com",
+          "myssoapps[.]com",
+          "myssoauth[.]com",
+          "myssosettings[.]com",
+          "new-passkey[.]com",
+          "nowsso[.]com",
+          "onboardpasskey[.]com",
+          "oursso[.]com",
+          "passkey-mfa[.]com",
+          "passkeyconnect[.]com",
+          "register-mfa[.]com",
+          "register-passkeys[.]com",
+          "registermymfa[.]com",
+          "registersso[.]com",
+          "signinoptions[.]com",
+          "ssokeyportal[.]com",
+          "startmypasskey[.]com",
+          "configuresso[.]com",
+          "makepasskey[.]com"
+        ],
+        "url": [
+          "hxxps://oskeysetup[.]com/files/folderextension.crx",
+          "hxxps://oskeysetup[.]com/files/folderextension.zip"
+        ]
+      },
+      "links": [
+        "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/",
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/tree/main"
+      ]
+    }
   }
 ]

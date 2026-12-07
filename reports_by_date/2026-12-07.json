@@ -1,0 +1,81 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "Stolen HashiCorp release keys put Terraform and Vault users at risk",
+      "summary": "Two HashiCorp bot accounts pushed malicious GitHub Actions workflows and Go tests to 12 HashiCorp repositories on 5 December, designed to steal CI/CD secrets and cloud identity tokens. Credentials appear to have left the CI/CD environments of at least six repositories, including Vault, Packer, dev-portal and several cloud provider repositories. Exposed secrets reportedly include release signing keys, Signore signing service credentials, an Artifactory token, a Terraform Registry sync token and a Vercel token for the developer site. Attackers could use these to sign, publish or alter releases and download links. No malicious code has been found on default or release branches, releases, or production deploys so far. Defenders should pin exact versions, hold automatic upgrades, and verify releases against HashiCorp's normal channels until HashiCorp confirms credential rotation and remediation.",
+      "completeness": "Low",
+      "software": [
+        "Vercel",
+        "Slack",
+        "TeamCity",
+        "Dependabot",
+        "WordPress"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "b591500bf67c50c3699c9cb840693777bb212fcd77bca7f5278d29459978c9e6",
+          "c2948afbe9ea1037ee61fbef22095a2a5d98b1bfde2cf826261db8b599df35a3",
+          "3cf8fcbb7b6c5dbe56d8a34915cc402506cb28a7823a8dd265c753edbe07c5fb",
+          "03ad5657d38feeaa62075396454a4bef50c7cbfb1d6b20f91304add5914fe4c5",
+          "9b5f9250957e8d8c49fc464b744898abf1c864f612adc8e7ab634d0109cf7ec3"
+        ],
+        "ipv4": [
+          "32.197.127[.]15",
+          "82.47.0[.]124"
+        ],
+        "domain": [
+          "webhook[.]site",
+          "dev-portal-cx71chbzt-hashicorp.vercel[.]app",
+          "dev-portal-git-ci-envprobe-2f9c1-hashicorp.vercel[.]app",
+          "7feffc3d6d4b50.app.lhr[.]life",
+          "196135808be492.app.lhr[.]life"
+        ],
+        "url": [
+          "hxxp://32.197.127[.]15:8443/"
+        ]
+      },
+      "links": [
+        "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "SnowSoul Brings Multiple Ransomware Lockers Under a New Extortion Brand",
+      "summary": "SnowSoul is a ransomware operation that now markets its software under the United Legion leak-site brand alongside the QingLong locker. Shared victim identifiers, contacts, and infrastructure link the three names, even though the lockers differ technically. Across 16 publicly stated demands, the median ask was $2,000, and 32 of 43 leak-site entries carry a China label, though these labels are attacker claims. Analysis of six samples found four coexisting implementations, with flaws such as weak replacement checks and overwriting before saving recovery data. Researchers found no demonstrated keyless decryptor, so defenders should preserve encrypted files, memory evidence, and .meta sidecars, and investigate exposed services and compromised access beyond the locker.",
+      "completeness": "Low",
+      "threats": [
+        "Snowsoul",
+        "Qinglong",
+        "Prince_ransomware",
+        "Kyber"
+      ],
+      "geo": [
+        "Chinese",
+        "China",
+        "India",
+        "Brazil",
+        "United states",
+        "Finland"
+      ],
+      "software": [
+        "Linux"
+      ],
+      "algorithms": [
+        "ecdh"
+      ],
+      "links": [
+        "https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/"
+      ]
+    }
+  }
+]

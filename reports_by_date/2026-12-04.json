@@ -1,0 +1,174 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-04",
+      "title": "4EverAble2Shell three weeks on: who came after the first miner",
+      "summary": "The huntback report tracks about three weeks of operators who used the public 4EverAble2Shell proof of concept against decoys posing as N-central servers, many of them checking first and then trying different payloads. Their goals included Monero mining, a remote-control implant, harvesting environment secrets and GPU details, and building lists of reachable hosts. Seven edited versions of the root script share the same helper, folder and file names, so one set of checks detects all of them. A later miner used a private pool, encrypted traffic on port 443 and a service name chosen to look legitimate. Defenders should rebuild any server that mined, patch to the current build, keep N-central off the open internet, and hunt for the listed traces.",
+      "completeness": "Medium",
+      "threats": [
+        "4everable2shell_vuln",
+        "Residential_proxy_technique"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 9,
+      "software": [
+        "Cloudflare",
+        "Linux",
+        "Sudo",
+        "crontab",
+        "Systemd",
+        "trycloudflare"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "setLDFileOwner"
+      ],
+      "languages": [
+        "java",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1543.002",
+          "name": "Create or Modify System Process: Systemd Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1496",
+          "name": "Resource Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1090.002",
+          "name": "Proxy: External Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "fc4c01fd11bc301cf312830460cfdccc3af9dcfe50c910b86d6a1117bc76c747",
+          "96adea8612b2d179e75d6229c63fba896e092a6b1db35aaf5962c1f6c56c4823",
+          "1b70fac530ded94d4ff70ad82391ed3b252d5d5948646392cf0477bcc9aa8fcf",
+          "d79717d77b501f48dd0f9893ebf71eff0a82a4850f24e886eac1fc05c652e1eb",
+          "4706042bd2c4cebfeef058e27362fbbf0f0df1ad6d3533cabcf32a68d341a13d",
+          "6e25b51fb2441beee26e1a5e23103ff0e2f9db0b74dbbec38d7498ac795afe48",
+          "822dfdc851663c603df39ad01755df76c312a7d9ec891f5fdfbdaf994b9c96cd",
+          "35b88a707b0edd59cfe3bf857750d1b0141ce557b2380ac56421afbc9db402aa",
+          "0c748b9e8bc6b5b4fe989df67655f3301d28ef81617b9cbe8e0f6a19d4f9b657",
+          "581d708ae4f33fccbc203bdb80b4a6d66f2ec2563df70b2f7e39ad10bb11d62e"
+        ],
+        "ipv4": [
+          "157.20.241[.]16",
+          "179.60.149[.]202",
+          "77.91.71[.]3",
+          "177.4.12[.]11",
+          "170.253.57[.]63",
+          "154.3.40[.]34",
+          "104.28.198[.]10",
+          "104.28.230[.]10",
+          "42.121.163[.]216",
+          "54.179.200[.]122",
+          "171.246.128[.]180",
+          "43.199.84[.]61",
+          "43.198.203[.]175",
+          "136.110.82[.]38",
+          "194.165.16[.]156",
+          "159.89.174[.]76",
+          "188.253.12[.]143",
+          "146.70.149[.]35",
+          "64.81.30[.]215",
+          "192.253.225[.]168",
+          "104.234.0[.]139",
+          "91.205.230[.]140",
+          "45.33.72[.]6",
+          "185.220.101[.]15",
+          "43.157.60[.]110",
+          "192.25.102[.]186",
+          "103.194.186[.]182",
+          "103.212.99[.]190"
+        ],
+        "domain": [
+          "theta-perceived-lists-improve.trycloudflare[.]com"
+        ]
+      },
+      "links": [
+        "https://huntback.io/blog/ncentral-4everable2shell-three-weeks-on"
+      ]
+    }
+  }
+]

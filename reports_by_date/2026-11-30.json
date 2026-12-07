@@ -474,5 +474,334 @@
         "https://github.com/usestrix/strix"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-30",
+      "title": "Five layers deep: a signed Word sideload",
+      "summary": "A malicious zip posing as an advertising contract from an Indian exam-coaching academy uses a genuine, Microsoft-signed copy of Word renamed to a .SCR to sideload a malicious DLL named AppvIsvSubsystems64.dll, which carries a brand-new EV signature issued to a Norwegian chiropractic practice. The DLL is padded to 101 MB to evade sandboxes and scanners with a 100 MB limit, disables AMSI and ETW, and installs a private Python that resolves its C2 address through a Telegram profile used as a dead drop. The chain then unpacks layers of .NET, ending in a Babel-protected client that uses pinned TLS 1.0 to contact servers in Hong Kong. That client profiles the machine and its crypto wallets and waits for the server to send further modules. The same infrastructure has been linked to similar lures since November 2025, and defenders should hunt for the scheduled task and mutex and block the listed IPs.",
+      "completeness": "High",
+      "threats": [
+        "Dead_drop_technique",
+        "Dll_sideloading_technique",
+        "Babel_tool"
+      ],
+      "geo": [
+        "Indian",
+        "Norwegian",
+        "Hong kong"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 1,
+      "software": [
+        "Claude",
+        "Opus 5",
+        "Claude Code",
+        "Microsoft Word",
+        "Telegram",
+        "Microsoft App-V",
+        "Microsoft Edge",
+        "LibreOffice",
+        "Windows Security",
+        "NET Reactor",
+        "have more..."
+      ],
+      "wallets": [
+        "metamask",
+        "tronlink",
+        "coinbase",
+        "electrum",
+        "bitcoincore"
+      ],
+      "algorithms": [
+        "xor",
+        "sha256",
+        "base64",
+        "zip",
+        "des"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "85e7a03b401ab5419530d511c827dae68f4f77328ee5580d84c5bfac7aeeb663",
+          "210993b7d12bfbaf5562738739b04782f579537959f54bb168749d6f4892f5b9",
+          "241face0410123df1f4d2a2e923817239eff871f08032a216bd2b4ea2289fe0d",
+          "f632e143370ac2966e3f5b912f33edd25afae370364bc44742b43543264bce1c",
+          "7cb112c8d32323da2c8e2e1a2299828ee390e835284d027f361ebfb0c3c3b01e",
+          "dfb939131b5c5bf4c3f366fba99920b560df596c31c9e709b9dcb9aabdd904c1",
+          "b09baaba216955bd28741a94e6f6702e0fd5693150e8e8a6e35271037f7c3f44",
+          "ec6b7920dcfa7a20df22cf69b101029cbe6c80af9bf6251cc169e4415589385a",
+          "8d143448156823a9115e699f0574ff63f811b3f73ff61759459d55d3b75c5618",
+          "93fe22cc39ae0dd17d6adefa68105fd58dd0df90941709aed2771aa086a2a72b",
+          "707b15c5f0090d10832f84b1cba179568b5c9e5656ac14e5facb3503509b930d",
+          "9212bb6105696339bed2741b7f4b2c16112f7d65afdb00dcb76a0a7a0edd2d2f"
+        ],
+        "md5": [
+          "3ab719d8b19b7404deda9dd53f8ea04b",
+          "0d32810a0bac3d7066ac23e508d36145"
+        ],
+        "ipv4": [
+          "212.100.169[.]253",
+          "103.68.109[.]10",
+          "212.100.169[.]246",
+          "212.100.169[.]237"
+        ],
+        "domain": [
+          "ssl[.]com"
+        ],
+        "url": [
+          "hxxp://103.68.109[.]10/getPage?id=",
+          "hxxp://103.68.109[.]10/omg/dcaat1.txt",
+          "hxxp://103.68.109[.]10/getPage?id=dcaat1"
+        ]
+      },
+      "detections": [
+        {
+          "id": "4504e084-6812-5d67-b7f4-32c851f9a2f7",
+          "title": "Renamed Python Interpreter Launched from LocalAppData WinSecurity Folder",
+          "attack": [
+            "T1036.003",
+            "T1059.006"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-11-30/4504e084-6812-5d67-b7f4-32c851f9a2f7.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "9fe92443-8ae9-58be-bc59-eafd84b7b928",
+          "title": "Scheduled Task 'Windows Security Check' Running Batch from WinSecurity Folder",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-11-30/9fe92443-8ae9-58be-bc59-eafd84b7b928.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://rogueauthority.org/signed-word-sideload-telegram-dead-drop-python-dotnet"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-30",
+      "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+      "summary": "TGR-STA-1128, also known as CyberAv3ngers, is a group that targeted internet-exposed industrial control systems at water, wastewater and energy organizations in the U.S. and UK. The campaign escalated from defacing HMIs to hands-on manipulation of control and safety logic, which degraded alarms and caused loss of view and control. The actor relied on PLCs being internet-facing and used legitimate engineering software rather than custom malware. Its infrastructure was staged on European VPS providers and pre-positioned months in advance. Defenders are advised to remove direct internet exposure of OT assets, enforce MFA on remote access, and watch for the WIN-UIFT12B70G4 certificate.",
+      "completeness": "Medium",
+      "geo": [
+        "Asia-pacific",
+        "America",
+        "Romania",
+        "Bulgaria",
+        "Netherlands",
+        "Moldova",
+        "Germany",
+        "Switzerland"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 1,
+      "software": [
+        "Microsoft Message Queuing"
+      ],
+      "algorithms": [
+        "exhibit",
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "6641e154aeabb9bd9a19ac385a90233c177541635f8c1d873365f434c580d4aa",
+          "8a4dda1f502269be2d2c21ad97fdbe732a8bb17936c04eb75ed680c553178529"
+        ],
+        "ipv4": [
+          "88.80.150[.]200",
+          "185.225.17[.]225",
+          "185.82.73[.]164",
+          "185.82.73[.]175",
+          "141.11.164[.]153",
+          "185.82.73[.]161",
+          "185.82.73[.]162",
+          "185.82.73[.]165",
+          "185.82.73[.]167",
+          "185.82.73[.]168",
+          "185.82.73[.]170",
+          "185.82.73[.]171",
+          "175.110.121[.]39",
+          "175.110.121[.]41",
+          "175.110.121[.]42",
+          "175.110.121[.]107",
+          "175.110.121[.]108",
+          "88.80.150[.]199",
+          "88.80.150[.]202",
+          "193.187.148[.]113",
+          "194.5.212[.]153",
+          "135.136.1[.]133",
+          "5.252.179[.]25"
+        ]
+      },
+      "links": [
+        "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-30",
+      "title": "Apt73 (Bashe) ransomware group lists AmeriFreight Systems (amerifreightsystems.com) as a victim",
+      "summary": "Apt73 (also tracked as Bashe and Eraleig) is a ransomware group that Ransomware.live lists as having claimed AmeriFreight Systems LLC, a US transportation and logistics company, as a victim on 2026-11-30. The claim is unverified, and no CVE, malware sample, ransom demand, or intrusion vector accompanies the listing. The group emerged in April 2024, and its leak site closely resembles LockBit's, leading analysts to view it as a LockBit imitator or spin-off. Public reporting indicates phishing as initial access, with data theft before or alongside encryption and publication on a Tor leak site. CloudSEK found that several of its early leak claims reused old or public data, so the group's claims should be treated with caution. Defenders should monitor for ransomware precursors such as shadow copy deletion, verify the claim directly with the company, and review infostealer credential exposure.",
+      "completeness": "High",
+      "threats": [
+        "Ransomware.live",
+        "Shadow_copies_delete_technique",
+        "Vssadmin_tool",
+        "W.ransomware.live/group/apt73",
+        "Rclone_tool",
+        "Lockbit",
+        "ransomware.live"
+      ],
+      "geo": [
+        "Germany",
+        "Czech republic",
+        "Hong kong",
+        "Brazil"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 11,
+      "software": [
+        "bcdedit",
+        "tlook Att",
+        "Microsoft 365",
+        "outlook"
+      ],
+      "crypto": [
+        "bitcoin"
+      ],
+      "languages": [
+        "powershell",
+        "SIGMA: Found"
+      ],
+      "ttps": [
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Credential Access",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1490",
+          "name": "Inhibit System Recovery",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1562",
+          "name": "Impair Defenses",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1114",
+          "name": "Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "ransomware[.]live",
+          "amerifreightsystems[.]com",
+          "malpedia.caad.fkie.fraunhofer[.]de",
+          "os[.]ai"
+        ]
+      },
+      "detections": [
+        {
+          "id": "d8e5590a-7314-5d0c-9658-e6db979baaa0",
+          "title": "Volume Shadow Copy and Backup Deletion via Native Tools",
+          "attack": [
+            "T1490"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-11-30/d8e5590a-7314-5d0c-9658-e6db979baaa0.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://intel.threadlinqs.com/threat/TL-2026-7089"
+      ]
+    }
   }
 ]

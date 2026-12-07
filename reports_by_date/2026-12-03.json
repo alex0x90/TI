@@ -1,0 +1,499 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-03",
+      "title": "From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia",
+      "summary": "Researchers found a previously undocumented EAGERBEE plugin, HiveMind, supporting over 50 commands and used against organizations in Russia and Belarus since at least July 2024. EAGERBEE attacks on Russia began before the backdoor was first publicly reported, as the earliest sample dates to April 2022. In about a third of cases, EAGERBEE was deployed alongside the ShadowRelay implant, which was used to install EAGERBEE and linked to the HelloNet campaign through a shared C2 server. The HelloNet campaign also deployed a new version of the PhantomNet backdoor, targeting government and science and education organizations in Russia. The authors attribute these tools to the Chinese-speaking group CoughingDown, while noting that the overlap applies only to certain HelloNet episodes.",
+      "completeness": "High",
+      "threats": [
+        "Eagerbee",
+        "Downtown",
+        "Donnect",
+        "Shadowrelay",
+        "Hellobackdoor",
+        "Typhoonloader",
+        "Wasmloader",
+        "Vmprotect_tool",
+        "Timestomp_technique",
+        "Process_injection_technique",
+        "Antidebugging_technique",
+        "Plink_tool",
+        "Putty_tool",
+        "Procdump_tool",
+        "Helloinjector",
+        "Supply_chain_technique",
+        "Bluetraveller_rat"
+      ],
+      "geo": [
+        "Mongolia",
+        "Middle east",
+        "Russia",
+        "Asia",
+        "Russian",
+        "Brazil",
+        "Belarus",
+        "Vietnam"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "ViPNet",
+        "Task Scheduler",
+        "docker",
+        "winrar",
+        "vmtools",
+        "AutoIt",
+        "WinHTTP",
+        "Microsoft Search"
+      ],
+      "algorithms": [
+        "aes-256-cbc",
+        "sha256",
+        "crc-32",
+        "aes-256-ecb",
+        "base64",
+        "xor",
+        "aes",
+        "md5"
+      ],
+      "functions": [
+        "WinAPI",
+        "ServiceMain",
+        "MemoryLoadLibrary",
+        "ReflectiveLoader",
+        "SetAllowTSConnections",
+        "COM",
+        "GetPluginInfomation",
+        "GetRegisterCode",
+        "GetPluginObject",
+        "CreatePluginInstance",
+        "have more..."
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "c12f657efa3fa47e43e2b313a4e28d27",
+          "9466aa6a33ee07d0b3cb4189d439a3ca",
+          "d7078d00009d85cc42aa367635d4ddc4",
+          "1bfe2b9493128574907a8279256a8bcc",
+          "6001829a128fe264b4403138700c11a8",
+          "05f52c204d17e8e77c49307b20ed51f0",
+          "6a63d036581e091260e959f2821a7baf",
+          "ced9a1d9f49704d4fbc9a3b03d8610a1",
+          "43f77c670bd24663463f169a533d749c",
+          "a73f0fa21e7f895d6182aaa0290d889e",
+          "e2a4fa22e28b65aa5abcaf6ddcb10623",
+          "3fc2e5595db5fd940064055400ba0b89",
+          "24425b8093a62f0dd6146433c1512da8",
+          "49d010bce681df8d560184e5aaa3cfe2",
+          "8ebef026edb03188c032074521584f67",
+          "a435b2a7b224fa96a614a12350200d59"
+        ],
+        "ipv4": [
+          "5.39.253[.]206",
+          "107.148.37[.]48",
+          "176.32.39[.]195",
+          "45.89.229[.]19",
+          "82.25.35[.]104",
+          "38.180.38[.]218"
+        ],
+        "domain": [
+          "top.argshipgis[.]com",
+          "top.glongtim[.]com",
+          "seat.glongtim[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "a99855bd-a159-5ccf-b067-8e4a6ccb2ad8",
+          "title": "Reverse SSH Tunnel via Renamed Plink Client",
+          "attack": [
+            "T1572",
+            "T1036.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-03/a99855bd-a159-5ccf-b067-8e4a6ccb2ad8.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+        "https://github.com/wasm3/wasm3/tree/main",
+        "https://github.com/fancycode/MemoryModule/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-03",
+      "title": "PhantomScan: A Multi-Stage Malware Loader Abusing Canon's Signed Scan Utility",
+      "summary": "PhantomScan is a multi-stage Windows x64 loader, named by the researchers for the intrusion chain rather than tied to a known malware family or threat actor. It was delivered as a password-protected RAR archive, sent within an existing business email conversation, containing a disguised shortcut and a hidden directory of files. A VBScript stages a signed Canon scan utility alongside an unsigned DLL, which the utility loads through DLL sideloading to decode an encoded payload in memory. The loader adapts its registry staging to user privileges and hijacks process initialization in Windows Media Player. No additional payload was recovered, and laboratory connection attempts to the suspected C2 address were refused. Defenders should monitor the Canon executable running from user-writable directories alongside unsigned DLL loads and cross-process memory changes.",
+      "completeness": "High",
+      "threats": [
+        "Dll_sideloading_technique",
+        "Process_injection_technique",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "South korea"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 12,
+      "software": [
+        "Windows Media",
+        "Windows Media Player",
+        "Microsoft Exchange",
+        "WinHTTP"
+      ],
+      "algorithms": [
+        "sha256",
+        "xor"
+      ],
+      "functions": [
+        "ETW"
+      ],
+      "languages": [
+        "visual_basic",
+        "vbscript"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1564.001",
+          "name": "Hide Artifacts: Hidden Files and Directories",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.007",
+          "name": "Masquerading: Double File Extension",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.008",
+          "name": "Masquerading: Masquerade File Type",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1574.002",
+          "name": "Hijack Execution Flow: DLL Side-Loading",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1112",
+          "name": "Modify Registry",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1010",
+          "name": "Application Window Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1055",
+          "name": "Process Injection",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "md5": [
+          "e133f0c5dff0d51227cf355250013795",
+          "f959b4b92ed6b28ae2085a404978fa40",
+          "e1fdbc2b779a41c860a9e7bdef35ea3f",
+          "a6579e62d0911dc31d5c91a1cdfb53f3",
+          "3bbaf1f65a61a82fa17e157d7a776101",
+          "1a11742b0b83220d447be69878b3d859",
+          "043800e134ce06ea55a1ec0a8703d110",
+          "ab7161e69773689613947cd70231c17e",
+          "9625b32891f56270f6188c5e2b542d80",
+          "906c5dbca9bd7f2df7a2cdab6a2efae9",
+          "0f5c83f00fc0519cc4926de6ea1e4a03",
+          "67a3c1de05554ecefb32d06c0f5c5f63",
+          "b118c3fa469db5f16fcd8118db959cc2",
+          "772d49bd1be91d29700ffe2db9f35a06",
+          "c3c4bc70a3a9406097753a38431062ef",
+          "a963eee5517717b26302c40d05834204"
+        ],
+        "ipv4": [
+          "141.164.52[.]40"
+        ],
+        "domain": [
+          "hip.dhfjrbackup[.]com"
+        ]
+      },
+      "links": [
+        "https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-03",
+      "title": "KmeX Operation: IMSS Breach Exposes 280M+ Mexican Records",
+      "summary": "KmeX is an intrusion operation tracked by SOCRadar since September 2026 that targets public and private organizations in Mexico, including the Mexican Social Security Institute (IMSS). The actor combines exploitation of known vulnerabilities, such as CVE-2019-2729 and CVE-2021-35464, with compromised VPN credentials and runs a custom post-exploitation framework called kx. A first campaign compromised enterprise messaging provider Auronix and exfiltrated its corporate customer database, creating potential supply chain exposure. A second campaign deployed kx against multiple organizations, and the operation exfiltrated more than 280 million records from IMSS-linked systems. Defenders should prioritize patching legacy internet-facing applications and reviewing VPN credentials, since the report links some access to a leaked dataset more than a year old.",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Chisel_tool",
+        "Ncat_tool",
+        "Cobalt_strike_tool",
+        "Sliver_c2_tool",
+        "Havoc",
+        "Interactsh_tool",
+        "Ysoserial_tool",
+        "Credential_harvesting_technique"
+      ],
+      "geo": [
+        "Singapore",
+        "Latin american",
+        "Mexican",
+        "Mexico",
+        "Spanish"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 14,
+      "software": [
+        "WebLogic",
+        "SQLite",
+        "MinIO",
+        "FastAPI",
+        "Caddy",
+        "nginx",
+        "OpenSearch",
+        "PostgreSQL",
+        "rsync",
+        "MySQL",
+        "have more..."
+      ],
+      "algorithms": [
+        "gzip",
+        "exhibit"
+      ],
+      "languages": [
+        "powershell",
+        "php",
+        "java",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.006",
+          "name": "Command and Scripting Interpreter: Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555",
+          "name": "Credentials from Password Stores",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1125",
+          "name": "Video Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1048.002",
+          "name": "Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090.001",
+          "name": "Proxy: Internal Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090.003",
+          "name": "Proxy: Multi-hop Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "md5": [
+          "f403daf32817f8627e991edc2737f34d",
+          "3a67ee4b6a063e334d2121bfb118b0e2",
+          "3bb8fa3fb099d59f84ebb567cc2a73e3",
+          "1fbdfa846b926900f04ab138235e200c",
+          "762b78675e6d4e57c49b63c5703e88ef",
+          "9a673d9ea0edcdf2b4060bc862371ee1",
+          "58b0b0d4ef3b2ce6e0b9bbd7490880e1",
+          "b5a655d1a1e67494ae4772c788dee52c",
+          "c7a13606349030759ee82b0adf9d6d58",
+          "08f50e4d981fe1083fdb46a4b7c5c142",
+          "8b60a2ba5b6a3a4a4d7b45a998a8d8fb",
+          "ca32f0fbdc3c3c33658446cb8bc71d40",
+          "f075fdc37e9403b2fba5e8ac985c6e2e",
+          "09aac3c1a3c252a9f7d6b3053d4ff640",
+          "960bfc5db27f2132f78504d8250a2023",
+          "8951a725cfacaf9a71d6ae9192eb5899",
+          "6074daf52c6ee51bf537e9f07c5c2f19",
+          "c69fc4a550f389042a8988c655bb3f75",
+          "cf0c340a9a91b9b5b132ddf91a36f848",
+          "6ea5bdd301dcc5348019f7e8c1804c46",
+          "4a6c59e7ab2c326df109f5d8bd547d15",
+          "2e3ef07de4fdb5d724b2d58a58378748",
+          "910be9e298c7b1fb63d311cc7563f470",
+          "9d3008b9cc104a60c961451f0f2ac811",
+          "7176b207baece0d6b1e4cf3944ffec66",
+          "e0a1170bafe3348bcd9c7e72b849a5fe",
+          "6c41de18cdade3e3ef673f7089eb03bd",
+          "648658af4e85ff578d924c46542b10ab",
+          "8af376667eb1d40e4ae60c1b26497825",
+          "0770fb09877f8a6a873d32d411ca1b8f",
+          "e0d5d82911c6389bd2de768e93cde0d0",
+          "500f89b475a1c3bdc7c128d3311e5ded",
+          "2502b28ee7cda7394c8ab61a0d90622c",
+          "fb9fd72b50d34855fd26ef7a39d3a375",
+          "12e04769f6d7cacf1d1675e52dbecaf4",
+          "7a91005e46091239eb1392590e037a66",
+          "c9f16fc94e8c8bb3a10f3e5d9ea60f0f"
+        ]
+      },
+      "links": [
+        "https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/"
+      ]
+    }
+  }
+]

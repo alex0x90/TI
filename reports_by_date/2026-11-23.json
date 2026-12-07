@@ -975,5 +975,615 @@
         "https://rayblog.rising.com.cn/2026/11/expiro-v2-%e5%88%86%e6%9e%90%e6%8a%a5%e5%91%8a%ef%bc%9a%e4%b8%8d%e6%ad%a2%e4%ba%8e-exe-%e6%84%9f%e6%9f%93%e5%9e%8b%e7%97%85%e6%af%92%e5%b0%86%e5%ae%8f%e6%96%87%e6%a1%a3%e7%ba%b3/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "Rotating Storefronts: Inside a Fake-Shop Network Gearing Up for Black Friday 2026",
+      "summary": "CloudSEK reports a fast-rotating fake-shop network preparing for Black Friday 2026, built on a SaaS store builder it assesses with medium confidence as Chinese-developed, whose code identifies itself as oemcart. One storefront, store 183272, has been served on 75 short-lived domains that impersonate well-known retailers and carry \"Black Friday sale\" banners. Researchers traced the platform to 4,660 domains, with new domains appearing daily, and lures aimed mainly at Central and Eastern Europe, the UK, the US, and smaller sets in Saudi Arabia, Turkey and Greece. Aldi and Lidl are the most impersonated brands. Shopper contact details are collected early in checkout, while the card payment endpoint is supplied at checkout rather than hard-coded. Defenders are advised to detect on platform code and store IDs rather than domain blocklists alone.",
+      "completeness": "Medium",
+      "threats": [
+        "Cloaking_technique"
+      ],
+      "geo": [
+        "Saudi",
+        "Saudi arabia",
+        "Czech",
+        "Turkey",
+        "Polish",
+        "Turkish",
+        "Greece",
+        "Poland",
+        "Middle east"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Cloudflare",
+        "Alibaba Cloud"
+      ],
+      "algorithms": [
+        "md5",
+        "base64"
+      ],
+      "iocs": {
+        "md5": [
+          "c402c1f8871b4cbd2a0eed7f871c8433",
+          "93b59898b5c5561f5a4458cc88efe269",
+          "c00116e4c8634bb6412437561bc6392d"
+        ],
+        "ipv4": [
+          "43.153.77[.]222",
+          "104.18.20[.]248",
+          "43.173.73[.]135",
+          "5.182.209[.]51"
+        ],
+        "domain": [
+          "toppersaleclub[.]shop",
+          "pitbullstyle[.]shop",
+          "pitbullstreet[.]shop",
+          "pitbulldiscount[.]shop",
+          "pitbullwave[.]shop",
+          "revolutionrace-bf[.]shop",
+          "aldi.noblehart[.]shop",
+          "aldi.neldmart[.]shop",
+          "aldi.kindredmart[.]shop",
+          "pitbullflex[.]shop",
+          "pitbullforge[.]shop",
+          "zhqparlids[.]shop",
+          "maisonsmargiela[.]at",
+          "michaelskorsuk[.]com",
+          "1ur[.]cc",
+          "osj[.]cc",
+          "coacsaleuk[.]com"
+        ],
+        "email": [
+          "service[@]pshpuls[.]com",
+          "service[@]24-hourservice[.]com",
+          "info[@]goodsales-service[.]com"
+        ]
+      },
+      "links": [
+        "https://www.cloudsek.com/blog/black-friday-2026-fake-shopping-websites-scam-network"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "Critical Authentication Bypass Vulnerability in VMware vCenter Server Under Active Exploitation (CVE-2026-123890)",
+      "summary": "A critical authentication bypass in VMware vCenter Server, tracked as CVE-2026-123890, was exploited as a zero-day in early September 2026 by ARMORY CASTLE, a suspected China-nexus espionage group. The flaw lets an unauthenticated attacker recover a single sign-on session key from the vCenter directory service and log in as administrator@vsphere.local without a password. Affected versions include vCenter 9.1, 9.0, 8.0, and 7.0, and CISA added the flaw to its KEV catalog on November 20, 2026. Broadcom lists no workarounds, so patching to a fixed build is the only full remediation, while network restrictions on TCP 2012 can reduce risk temporarily. Defenders should review activity back to at least early September and hunt for rogue SSO admin accounts, unexpected SSH enablement, and listed malware artifacts.",
+      "completeness": "Low",
+      "threats": [
+        "Lazybones",
+        "Bonesaw_tool",
+        "Sawsnake_tool",
+        "Bearbones",
+        "Dropbear_tool",
+        "Cagematch"
+      ],
+      "geo": [
+        "China"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "vSphere",
+        "ESXi",
+        "Linux",
+        "PostgreSQL",
+        "Slack",
+        "systemd"
+      ],
+      "functions": [
+        "FAQ"
+      ],
+      "languages": [
+        "java"
+      ],
+      "iocs": {
+        "ipv4": [
+          "103.147.251[.]5",
+          "103.190.38[.]3",
+          "118.174.128[.]34",
+          "118.174.128[.]36",
+          "118.174.128[.]38",
+          "176.9.89[.]66",
+          "185.71.15[.]109",
+          "220.121.128[.]41",
+          "222.108.77[.]44",
+          "61.216.56[.]127",
+          "81.45.89[.]43"
+        ]
+      },
+      "links": [
+        "https://labs.beazley.security/advisories/BSL-A1252",
+        "https://github.com/mandiant/vcsa-hardening-tool"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "CLoader Bot Campaign Targets Thai Organizations Through LuaJIT-Based Malware Delivery",
+      "summary": "CLoader is a Windows bot malware campaign identified by Seqrite Labs that targets organizations and individuals in Thailand through spear-phishing emails. The infection begins with an obfuscated JavaScript file disguised as a PDF via a double extension, which drops a LuaJIT interpreter and an obfuscated Lua script. The malware downloads further payloads from command-and-control infrastructure, decodes an embedded UPX-packed bot in memory, and disguises it as a Windows security service component. It achieves persistence through a scheduled task and Registry Run key, and it adds Microsoft Defender exclusions via PowerShell. Defenders should review scheduled tasks, Registry Run entries, unexpected PowerShell activity, and outbound connections to identified C2 infrastructure.",
+      "completeness": "Medium",
+      "threats": [
+        "Cloader",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Thailand"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 9,
+      "software": [
+        "Windows service",
+        "Windows Defender",
+        "Pastebin",
+        "Microsoft Defender"
+      ],
+      "algorithms": [
+        "md5",
+        "exhibit"
+      ],
+      "languages": [
+        "javascript",
+        "powershell",
+        "lua"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.011",
+          "name": "Command and Scripting Interpreter: Lua",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071",
+          "name": "Application Layer Protocol",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "md5": [
+          "7675b38aabebc8427171447edd484b5b",
+          "33f89e204bed98973a602c99daa92ab1",
+          "c364c0984617d7332b5d83c5cf16b15e",
+          "86c7d9be4b565f4eb73367df883bb9c5",
+          "603a3dfa921d1c6e585e9a435c823884"
+        ],
+        "domain": [
+          "secureapi-connect[.]xyz",
+          "cloaderx.sytes[.]net"
+        ]
+      },
+      "detections": [
+        {
+          "id": "9e14dd96-34f8-5cb3-a1e8-08ae08ab03d9",
+          "title": "Wscript/Cscript Executing Double-Extension PDF JavaScript File",
+          "attack": [
+            "T1059.007",
+            "T1036.007"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-11-23/9e14dd96-34f8-5cb3-a1e8-08ae08ab03d9.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.seqrite.com/blog/cloader-bot-campaign-targets-thai-organizations-through-luajit-based-malware-delivery/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "99 IPs but a C2 ain’t one: An Active Intrusion Campaign Against Check Point Security Management Servers",
+      "summary": "GreyNoise tracked an intrusion campaign, designated GT13, against Check Point Security Management Servers between October 2 and November 2, 2026, affecting at least 22 organizations across many countries and sectors. The actor used 99 IP addresses, many disposable, and compromised an HFS server via CVE-2026-61500 to forge admin session cookies and gain control. That server was then turned into an operational relay box to steal data and run commands against 24 Check Point management servers, using CVE-2026-16232 to bypass SmartConsole authentication. The actor also used Nmap, Chisel, Impacket, Paramiko, and at least 30 Python scripts, and is assessed to rely heavily on LLM-driven automation. GreyNoise has not attributed the activity to a known group and expects the intrusion to be ongoing.",
+      "completeness": "Medium",
+      "threats": [
+        "Nmap_tool",
+        "Chisel_tool",
+        "Impacket_tool",
+        "Metasploit_tool"
+      ],
+      "geo": [
+        "United kingdom",
+        "Vietnam",
+        "United states",
+        "Thailand",
+        "Bulgaria",
+        "India",
+        "Austria",
+        "Australia",
+        "Germany",
+        "Ireland",
+        "South korea",
+        "Netherlands",
+        "Poland",
+        "China",
+        "France",
+        "Greece",
+        "Hong kong"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Ivanti",
+        "Linux",
+        "curl",
+        "Microsoft Exchange",
+        "Cloudflare",
+        "OpenSSH"
+      ],
+      "algorithms": [
+        "base64",
+        "prng"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ],
+      "iocs": {
+        "md5": [
+          "eeca2460550b9ded084ecf2f70a75356"
+        ],
+        "ipv4": [
+          "216.73.161[.]130",
+          "216.73.161[.]123",
+          "45.92.229[.]10",
+          "45.92.229[.]9",
+          "173.239.211[.]240",
+          "45.92.229[.]6",
+          "173.239.211[.]248",
+          "216.73.161[.]118",
+          "173.239.211[.]238",
+          "45.92.229[.]11",
+          "216.73.161[.]120",
+          "216.73.161[.]116",
+          "173.239.211[.]251",
+          "216.73.161[.]131",
+          "45.92.229[.]8",
+          "173.239.211[.]243",
+          "216.73.161[.]134",
+          "216.73.161[.]129",
+          "173.239.211[.]242",
+          "173.239.211[.]245",
+          "216.73.161[.]117",
+          "45.92.229[.]1",
+          "216.73.161[.]112",
+          "173.239.211[.]246",
+          "173.239.211[.]241",
+          "173.239.211[.]234",
+          "216.73.161[.]132",
+          "63.135.161[.]10",
+          "63.135.161[.]27",
+          "63.135.161[.]29",
+          "63.135.161[.]22",
+          "63.135.161[.]24",
+          "216.73.160[.]188",
+          "216.73.160[.]190",
+          "216.73.160[.]183",
+          "216.73.160[.]29",
+          "216.73.160[.]23",
+          "45.130.83[.]138",
+          "45.130.83[.]119",
+          "45.92.229[.]208",
+          "45.130.83[.]34",
+          "45.130.83[.]49",
+          "45.130.83[.]39",
+          "45.130.83[.]43",
+          "45.130.83[.]48",
+          "45.130.83[.]47",
+          "45.130.83[.]46",
+          "45.130.83[.]55",
+          "45.130.83[.]45",
+          "45.92.229[.]171",
+          "45.130.83[.]58",
+          "45.92.229[.]181",
+          "45.92.229[.]174",
+          "45.130.83[.]57",
+          "45.130.83[.]42",
+          "45.130.83[.]51",
+          "45.130.83[.]30",
+          "45.130.83[.]53",
+          "45.130.83[.]40",
+          "45.130.83[.]56",
+          "45.92.229[.]170",
+          "45.92.229[.]161",
+          "45.92.229[.]175",
+          "45.8.19[.]209",
+          "216.73.161[.]174",
+          "45.8.19[.]244",
+          "216.73.161[.]233",
+          "216.73.161[.]107",
+          "216.73.160[.]129"
+        ],
+        "domain": [
+          "data-zt.newpayapp[.]com",
+          "api-zt.newpayapp[.]com",
+          "2ev5.newpayapp[.]com"
+        ]
+      },
+      "links": [
+        "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+        "https://github.com/nmap/nmap",
+        "https://github.com/jpillora/chisel",
+        "https://github.com/fortra/impacket"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-11-23",
+      "title": "From Phishing Email to Azalea Agent: Uncovering a Multi-Stage Attack on Ukrainian Government Bodies",
+      "summary": "Seqrite researchers observed a spear-phishing campaign on 13 October 2026 targeting Ukrainian government bodies with a RAR archive disguised as a letter from the Sumy Regional Military Administration. The archive contained an LNK file that used curl to download a multi-stage loader chain, ending with an in-memory .NET payload. The final payload is Azalea Agent 1.21.3, a commercial Malware-as-a-Service remote access trojan that connects to C2 over TLS. The C2 server's history links to Iranian ISP Shatel, and exposed services suggest FRP-based tunnelling. Researchers found no confirmed link to any known threat group and track the activity as unattributed.",
+      "completeness": "High",
+      "threats": [
+        "Azalea",
+        "Native_loader",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Iran",
+        "Ukrainian",
+        "Donetsk",
+        "Ukraine",
+        "Canadian",
+        "Canada"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 20,
+      "software": [
+        "curl",
+        "winhttp",
+        "OpenSSH",
+        "NGINX"
+      ],
+      "algorithms": [
+        "aes",
+        "sha256",
+        "xor"
+      ],
+      "languages": [
+        "golang"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1106",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.007",
+          "name": "Obfuscated Files or Information: Dynamic API Resolution",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.009",
+          "name": "Obfuscated Files or Information: Embedded Payloads",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1573",
+          "name": "Encrypted Channel",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "6803d4272e449eb77c6572c49c5aba1f933e2413def6f58252de5e8e867ae169",
+          "240196bff6c00f5365df69ed50b7164f56e9b1831236b80edc0782ea1e167234",
+          "46f8061e237bcc615a0b17b83ff4042853ec42327034e1e3dba6df5f873264bb",
+          "5f4bc01dea3f65f2612a7e1ecb369e244e2417b2af8b0df7425b9ff04ff75101",
+          "564754458cf28616e072c9b5fcb01ebe1de452a652c9b74fd1548c95ae257f5b"
+        ],
+        "ipv4": [
+          "151.244.30[.]176"
+        ],
+        "domain": [
+          "151-244-30-176.shatel[.]ir"
+        ],
+        "url": [
+          "hxxp://151.244.30[.]176/194ff485-5d31-4a51-912e-b138e98ff750",
+          "hxxp://151.244.30[.]176:80/505a3c0c-3cf2-4f5d-83b7-f6637ca3209f"
+        ]
+      },
+      "links": [
+        "https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/"
+      ]
+    }
   }
 ]

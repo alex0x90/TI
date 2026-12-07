@@ -1,0 +1,124 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-01",
+      "title": "Protopterus",
+      "summary": "Citizen Lab, with Access Now, uncovered Protopterus, a multi-year campaign using custom Windows malware to selectively target the Azerbaijani think tank Khar Center and spouses of Azerbaijani political prisoners. The remote access tool steals files, logs keystrokes and clipboard contents, captures screens, and, in a 2026 version, records application audio. Lures delivered via email, Facebook Messenger, and WhatsApp led to password-protected archives that installed the malware through a multi-stage chain. The researchers assess with moderate confidence that an actor linked to or directed by the Azerbaijani government is responsible, though the individual or group was not identified. The campaign showed improved capability and operational security, with the malware rewritten in C++ and using native Windows APIs and evading most antivirus detection.",
+      "completeness": "Medium",
+      "threats": [
+        "Protopterus",
+        "Chrysaor"
+      ],
+      "geo": [
+        "Azerbaijan",
+        "Azerbaijani"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "WhatsApp",
+        "Windows remote access",
+        "Windows registry",
+        "Cloudflare",
+        "AutoIT"
+      ],
+      "algorithms": [
+        "xor",
+        "zip",
+        "base64"
+      ],
+      "functions": [
+        "SetWindowsHookEx",
+        "sleep",
+        "Windows"
+      ],
+      "languages": [
+        "php",
+        "autoit",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "8f5dd8ce9a4be48b9186963229cc9594d4ddf79a9b80161aac6d58bf774f47c2",
+          "3cf7741a42c4f930fc5c2b4a6127c60a8fe6dfa0543679bb57d973cfba15c99b",
+          "4b03a5c6b7ac2511b4344cfa7bc5f0768fe94c1acac3b53f120c998bd1179a8b",
+          "198413801c4ef110a666d06b2f2d99ecdb34392ac84894731910a09a35c800cd",
+          "25dec0d5c217bdbfb3ff0b4ee451814af0e205d6bc5aae5d6fa5b19c942dccf9",
+          "38c4307a37e312b49f5661d6270c7fd9008c44d442775740f49745c8528cbbe3",
+          "62f95c6b5070a7d34054ec4a0e08591ff0d353d58d2f29d86f75a4fce6747fd7",
+          "4f7de2c3c9a5c0198bf4fcb344a0cf7acd359487551a2af9da4d2d5e40f4fdf7",
+          "3e99878c5b0db1c031a5bafe97986c274e34f207701da934d1a6889d6de6c3ca",
+          "863281e75bea6b4651193a796f49d959cea1ab3ac9fe9316afc2045aa74572a6",
+          "820d777d1cfe3a08d3a89a263bd858fb04e141f65d4ca0be7a5b08a6ea5faf01",
+          "aeabfbe051804cb948738febf49575cfe753a1dfea4d61144057c635c2bc2723",
+          "ba0efda9613dc23e2ea2c3f68dfa007085f10ea2263e82526cc3b69562a015ea",
+          "184835a072c9cdcd62d151cba14af734d87d4351335c54149eca4208ff4a27a9",
+          "16db55b27c42b7a0cd54df5a3ccd86d4df7084201fd61299884ba87fa2c7ca3f",
+          "2d8ca4a1b9b68ce99685dcae24a86217d08a5a9d7869a0dd12e1f69fd6f12746"
+        ],
+        "domain": [
+          "pcstroretimmyfor4[.]com",
+          "needtowatchthelist[.]online",
+          "124739479852983750720935092[.]org",
+          "m.needtowatchthelist[.]com",
+          "urlr[.]me"
+        ],
+        "url": [
+          "hxxps://www.google[.]com/generate_204",
+          "hxxps://urlr[.]me/F3MZfW",
+          "hxxp://bit[.]ly/",
+          "hxxps://bit[.]ly/",
+          "hxxps://pcstroretimmyfor4[.]com/abourcurrenttask/*",
+          "hxxps://pcstroretimmyfor4[.]com/mldkent",
+          "hxxps://pcstroretimmyfor4[.]com/tettabetta/*",
+          "hxxps://m.needtowatchthelist[.]com/mldkent",
+          "hxxps://m.needtowatchthelist[.]com/aboutcurrenttask/*"
+        ],
+        "email": [
+          "humanhama86[@]proton[.]me",
+          "alexia_br1986[@]protonmail[.]com",
+          "jenata.liny.1991[@]proton[.]me"
+        ]
+      },
+      "detections": [
+        {
+          "id": "1120458e-210b-529a-a50f-b500e1b430f0",
+          "title": "Cmd Ping Delay Followed by Rmdir of Staging Directory (Protopterus Cleanup)",
+          "attack": [
+            "T1070.004"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-01/1120458e-210b-529a-a50f-b500e1b430f0.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-01",
+      "title": "Operation Snowball,Now in SouthAmerica",
+      "completeness": "Medium",
+      "threats": [
+        "Babar",
+        "Pwnkit_tool"
+      ],
+      "geo": [
+        "Brazilian",
+        "America"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "links": [
+        "https://zenox.ai/en/operation-snowballnow-in-southamerica/"
+      ]
+    }
+  }
+]

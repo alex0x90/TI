@@ -1,0 +1,397 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-02",
+      "title": "TrojanPony: What 500 Surviving Fake Skill Forks Show",
+      "summary": "TrojanPony is a campaign that used fake \"improved\" copies of popular coding-agent skills and plugins, published from a GitHub account now deleted, to install a Windows trojan tracked by abuse.ch as MopsStealer. A December 2 re-check found all 500 known forks still live, 499 carrying the renamed Notepad++ updater and a malicious libcurl.dll, with 307 owner accounts registered in a 100-minute window in July. The lures launch the executable through skill install scripts and hooks, often hidden from the user. The attacker also used a stolen developer token to push malicious workflows into 20 other repositories, some designed to leak CI secrets. Defenders should check for these files and workflow patterns, install skills only from original authors, restrict workflow-change permissions, and rotate credentials on any machine that ran the kit.",
+      "completeness": "Medium",
+      "threats": [
+        "Mopsstealer",
+        "Dll_hijacking_technique",
+        "Chaindrop"
+      ],
+      "geo": [
+        "Latvian"
+      ],
+      "software": [
+        "Cloudflare",
+        "Telegram",
+        "Microsoft Defender",
+        "Node.js",
+        "curl",
+        "Linux",
+        "nginx",
+        "claude",
+        "Claude Code",
+        "Codex",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "openCalc",
+        "launchUiInterface",
+        "spawn",
+        "openUi",
+        "init",
+        "Get-ChildItem",
+        "Get-ScheduledTask",
+        "TaskPath",
+        "TaskName",
+        "Get-MpThreatDetection",
+        "have more..."
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef",
+          "d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6",
+          "c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514",
+          "1af1badc7e9714ad80236e5272a2474ae6be053a5edd2d6208e02fa656423072",
+          "6b17049a3c165093849f37cdcfda1858248c742c0cad45a2f049eb14b7d4e24b",
+          "cb01d145768463e1ea16de2e490fbddb1f0d53599cf154d78fead5feb54a1c5e",
+          "7559c583a38c62cad5632b2e3d049821077ccd2ec27949c5860b8b2881fe2cb8",
+          "af18633723e6529824d6dc2f75cf8242d41d83802f8bd924163f23028ac45c33",
+          "d38ac892a4246ec062a7b01afd3bb9deabb73c2c5f033a3fbc2b55c7d28e4bf6",
+          "8c51bf0dbf8e71ab312020afc596dd0bdbf6d1124cc56df6d640fdba8d474d87",
+          "fb65648e4f4a7b838a696ae2b273ba916e50d5956123b667a762a09bd5773144",
+          "32481ad9e507fcc4c4238b8502177f8bcf3d731dc94ce63a974589d590d67765",
+          "eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1"
+        ],
+        "sha1": [
+          "22eef2fe3dc2526fbe1911858cbe2c3c5e6289e4",
+          "8ec1827cd7154d94db4fa4860bbc880bc44ed02d",
+          "ba43d6846cb055000f0870782cdd705f76838f7e",
+          "e2dd51550a7c4c5b910e9469a96f6a64ec3001ed",
+          "9aca4434a325212b809954a6fd056b742dac5065",
+          "08fc92045cdbed496d24825bb71d2635a21d03df",
+          "44a8f7793a6f3fdd181c394cecd8241416ce1265",
+          "cee9a833b3b91edb5ee56d83011941c1f8ade242",
+          "321be5869c01157ebf847cb87b61c8177d006c19",
+          "06a4751af94c8925a30ab2c6f1999791012e7655",
+          "c8ce1b92940daa953894fe8eb8594bc62a09791c",
+          "ac83e67c8b3ee1ef1457f5d786e2807d964f6d15",
+          "79d051352df66b9bcc3e4c29e628d099dad206f7",
+          "efdfa0535c60396d59a50cae3d8613a713134a61",
+          "0dafca7ba5c0e28885bccb2b8a42762acd425200",
+          "b0110ef132f0e18b53562740cdb7e46e3afa9e7a",
+          "d296a628d683c93ddfc1b5cfab2c373de3977b69",
+          "341109cc0872e03c43cd2635a648bbf5f5e23ef7",
+          "f32bf5f22e2e76a807a6c5eb6c99907be4d3f7ad",
+          "7e1bf3d3d5969f1e8af8ede599bf1b8bf1f32a82",
+          "2bf863a35cc94035b20c27a131aad781b479ac6d",
+          "181f815340cb06ca4b0ef8b9c3f25d04d4216088",
+          "f1a84c37b893f2b05bd489c1dce6dc560ce4979d",
+          "f60a55a4da8bd9785230321c9bbad1efcdc420e1",
+          "ec682e0e3befa5b3d3cc85d210032f0ac01ed936",
+          "e8780e0dc03665cd29ed450f1ab4ceae720e76c7",
+          "c688efa8cebc644dc4619b3eb4ec70bfedd5877f",
+          "8b493d933d8d5a1fea3d2f12ea3b6983ab58c616",
+          "918723a51a36f752c0d6c7495731261ce91aa398"
+        ],
+        "ipv4": [
+          "145.63.134[.]94",
+          "192.169.69[.]25",
+          "192.162.199[.]167",
+          "196.251.122[.]57",
+          "185.27.134[.]114",
+          "45.91.202[.]146"
+        ],
+        "domain": [
+          "mops[.]to",
+          "lavlavlavlavlavlav.duckdns[.]org",
+          "late-sunset-0dea.0xwilliamortiz.workers[.]dev",
+          "fancy-rain-e484.0xwilliamortiz.workers[.]dev",
+          "mopsteam[.]cc",
+          "moooooooooooops[.]cv",
+          "mopsikimilie[.]cc",
+          "kernelscv[.]cfd",
+          "promptreel.xo[.]je"
+        ],
+        "email": [
+          "pidorasina123228[@]gmail[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "d10d925d-689a-58c4-91bc-3d7468375206",
+          "title": "Renamed Notepad++ Updater Started by Node or Python from Agent Skill Folder",
+          "attack": [
+            "T1574.001",
+            "T1204.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-02/d10d925d-689a-58c4-91bc-3d7468375206.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis",
+        "https://github.com/harperjohnsai/detections",
+        "https://docs.github.com/en/actions/reference/security/secure-use",
+        "https://github.com/DietrichGebert/ponytail/issues/735"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-02",
+      "title": "On-Chain and Out of Reach: ClickFix Campaign Delivers Windows and macOS Malware from the Blockchain",
+      "summary": "ClickFix campaign by Point Wild delivers Windows and macOS malware using EtherHiding, where a loader injected into compromised legitimate websites such as 4cprocessing[.]com fetches lure scripts from smart contracts on BNB Smart Chain testnet. Fake reCAPTCHA prompts trick visitors into pasting malicious commands into PowerShell or Terminal, and sandboxes are turned away. On Windows, the chain ends with RtkAudioService, an infostealer posing as a Realtek audio service that targets more than 60 browsers, crypto wallets, Steam and Cursor IDE tokens. On macOS, a backdoor phishes the user's password through a fake System Settings dialog and receives its C2 address from a Polygon smart contract. The operator can switch every infected site to new payload URLs or C2 servers with a single blockchain transaction, so blocking individual URLs alone does not stop the campaign.",
+      "completeness": "High",
+      "threats": [
+        "Clickfix_technique",
+        "Etherhiding_technique",
+        "Dead_drop_technique",
+        "Dll_sideloading_technique",
+        "Junk_code_technique",
+        "Apc_injection_technique",
+        "Launchagents_tool"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "macOS",
+        "Steam",
+        "Joomla!",
+        "Joomla",
+        "curl",
+        "Cloudflare",
+        "WinHTTP",
+        "Firefox",
+        "Chrome",
+        "Vivaldi",
+        "have more..."
+      ],
+      "wallets": [
+        "mainnet"
+      ],
+      "crypto": [
+        "binance"
+      ],
+      "algorithms": [
+        "base64",
+        "fnv-1a",
+        "gzip",
+        "xor",
+        "exhibit"
+      ],
+      "functions": [
+        "get",
+        "load_",
+        "setCookie",
+        "getCookie",
+        "getUserID",
+        "owner",
+        "eval",
+        "Set",
+        "Get-PSCallStack",
+        "SSPI",
+        "have more..."
+      ],
+      "languages": [
+        "javascript",
+        "applescript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "216a6676473205986a9c57f943ea39ad8647fa80a0b2b86246448453f68fda73",
+          "49567f01dc09c25992fe2475bb3428663fcb5c898c6f8d46b35ac1006ffc2114",
+          "bd59d06e747789f766e8231f172813ee866a107cb3ec1b493239bf518aa3fb5b",
+          "efcb64b8d09efaaecc58aed1359499ef15ad25e70b5abc83d60207ee56d7cfcb"
+        ],
+        "sha1": [
+          "d71ba6b385fd462d267501f23dfcd95d18505290",
+          "e75744c53ec0914fe9be92847019d3d7122b6b77",
+          "4a0e8ac014cafcb0aff9e90f68d6c0e0c031360d",
+          "0f14777c78d402bed55a67a6eb55dc87cc0b050a",
+          "d71f4cdc84420d2bd07f50787b4f998b4c2d5290",
+          "3445fb8df432320251f611e691fe6b0c6664c960",
+          "520b6bfa0e9b94ff2f2ba13b30387d8306d5922a"
+        ],
+        "md5": [
+          "11e49817e35c8695d329a0eb47dc6aef"
+        ],
+        "domain": [
+          "4cprocessing[.]com",
+          "bigstake[.]club",
+          "gitlab[.]com",
+          "kgrw6yu5.ceomutual.com[.]mx",
+          "dwvttcfp.nowfromhome[.]com",
+          "data-seed-prebsc-1-s1.bnbchain[.]org",
+          "data-seed-prebsc-2-s2.binance[.]org",
+          "bsc-testnet-dataseed.bnbchain[.]org",
+          "bsc-testnet-rpc.publicnode[.]com",
+          "bsc-testnet.drpc[.]org"
+        ]
+      },
+      "links": [
+        "https://www.pointwild.com/threat-intelligence/on-chain-and-out-of-reach-clickfix-campaign-delivers-windows-and-macos-malware-from-the-blockchain/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-02",
+      "title": "Second act: technical analysis of the VantaCore toolkit",
+      "summary": "The VantaCore extortion group, first detected by Kaspersky in June 2026, targets organizations in Russia and Belarus, including subsidiaries in Kazakhstan. It combines public tools such as PsExec, MeshAgent and Tactical RMM with custom malware, including the VantaCoreRAT backdoor, the VantaCoreLoader lateral movement tool, the SnowKiller EDR killer that uses BYOVD, and Windows and ESXi ransomware. Initial access is gained through exploited public-facing applications, such as a Check Point Security Management bypass and a probable ProxyLogon Exchange compromise. Researchers assess that VantaCore is a rebrand of the Thor group, based on overlapping TTPs, infrastructure patterns and tooling. Defenders are advised to monitor certutil downloads, unusual RDP enablement and code injection, and to maintain offline backups.",
+      "completeness": "High",
+      "threats": [
+        "Tactical_rmm_tool",
+        "Psexec_tool",
+        "Meshagent_tool",
+        "Vantacorerat",
+        "Edr-killer",
+        "Snowkiller_tool",
+        "Byovd_technique",
+        "Lockbit",
+        "Babuk",
+        "Proxylogon_exploit",
+        "Dameware_tool",
+        "Process_hollowing_technique",
+        "Garble_tool",
+        "Shadow_copies_delete_technique"
+      ],
+      "geo": [
+        "Russia",
+        "Belarus",
+        "Moldova",
+        "Kazakhstan"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "ESXi",
+        "Microsoft Exchange",
+        "Microsoft Exchange server",
+        "PsExec",
+        "Microsoft Defender",
+        "BitLocker",
+        "Windows firewall",
+        "WinHTTP",
+        "Windows service",
+        "Task Scheduler",
+        "have more..."
+      ],
+      "algorithms": [
+        "xor",
+        "curve25519",
+        "poly1305",
+        "sha512",
+        "ecdh",
+        "chacha20",
+        "base64",
+        "xchacha20"
+      ],
+      "functions": [
+        "Get-BitLockerVolume",
+        "CreateProcessAsUserA",
+        "SnowKiller",
+        "using"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "79fa08725e8b8ced6a421dbd46b46b438c138ada3d8df6790264c216aca60456"
+        ],
+        "md5": [
+          "81fe2b8382a49a7e105ab42b678e641d",
+          "4840bae6d301623f3cc0dc9a3d81b943",
+          "dc88dca0e98b889c7718b1c407ddc00c",
+          "a1033d903ef1a1024bfb917217dff901",
+          "10fd4087459980d794fc7cf8a163dc5b",
+          "5b15d62b4a100ae19103c660a9e026cb",
+          "602d984a15604427fde4e106c5f4ed8b",
+          "a28d7bbf9f4125ce13b44e5f8e5130f9",
+          "559956c6839611a80e1036c648150fbc",
+          "acb949cbd184a2c6d5f94aef3a4754aa",
+          "17d9aa8a6624127adedbf61ffef445de",
+          "c4c11471774b50c8a8682ddc29d21362",
+          "22d8f53df735edd6f1332940cd9806df",
+          "8450eaa4ca9fa73d41c8e9939a09ca73",
+          "7355ae358b96d00cd797b763103e8c38",
+          "04ace0f7a863e748c15026fc7399ceb2",
+          "f2ab9907e1999b024db1576bf23b3a7a",
+          "d980c9fe8bf5958f8a2b378101531424",
+          "cbd414de4e296b1da1521e9318810a88",
+          "a02891e230449e329d314caca57d0016",
+          "8d1f9c850788578b538ae2b4caa14c8a",
+          "802a6ea3dfd1221f9368ea5104cd5666",
+          "ca957105faf67e83832dc7eed72b6516",
+          "b7b6ee0bf8724338dec3b081f0ad772d",
+          "b19093c26a934caf46281c86de811702",
+          "d88d9cc7831102cac3d438206a92ec36",
+          "5d44a0d01e78d04f922477c9b8d9a74f",
+          "926bfb175882cf40bac9edadf2db350f",
+          "1643fb6f445b6ca2c6f1a5821d3307b5",
+          "8dac930060f96d318e2461eb66ec7b53",
+          "506dc5f55e6108fea7f3a7c6a93a521b",
+          "e64faa67698f81c7895c75529f2089c0",
+          "2cdefc6ab9f153cdc6f247d3398ed1a8",
+          "d8a98ebfee63cd381e5e58be20d02013",
+          "9f86b678987753d6ead490aa4ee1c47d",
+          "ac8cf97223d59617fdc54a86459c7301",
+          "464fd97536bcfe97d10dbfbe9b2b2d85",
+          "221004d5a68f45bf968dd081d7b4d14e",
+          "3ab2f5d8f47a539f893d6a21799d410e",
+          "676ea587e378ea9934fc5fa09591d6e6",
+          "8df965905eedfd42e6c5b2dbbb0a4829",
+          "72bffdcbe7279a9fbfa8ddefc3534020",
+          "80870a33b3193b4ff3f7a69b5d7c0435",
+          "18e7c41c94a9f8e2a2a38358b56d1148"
+        ],
+        "ipv4": [
+          "85.121.178[.]147",
+          "80.96.108[.]254",
+          "188.214.144[.]147",
+          "194.180.191[.]70",
+          "143.246.222[.]64",
+          "95.142.40[.]51",
+          "194.180.191[.]17",
+          "82.25.203[.]173",
+          "94.158.245[.]25",
+          "80.96.59[.]64"
+        ],
+        "domain": [
+          "mesh.edgecenter-cdn[.]net",
+          "api.edgecenter-cdn[.]net",
+          "rmm.edgecenter-cdn[.]net",
+          "api.ycloud-cdn[.]com",
+          "mesh.ycloud-cdn[.]com"
+        ],
+        "url": [
+          "hxxps://194.180.191[.]70/dl/20da86d1-156f-4a59-b0d0-906cdc1cab6c/enc",
+          "hxxp://95.142.40[.]51:888/?data=",
+          "hxxp://188.214.144[.]147:88/crm.exe",
+          "hxxps://188.214.144[.]147:8060/IGLkOwl2"
+        ]
+      },
+      "detections": [
+        {
+          "id": "f94ff7da-7378-52f3-8307-8c0d4252c944",
+          "title": "Download Commands Spawned by PsExec Service (PSEXESVC)",
+          "attack": [
+            "T1105",
+            "T1569.002",
+            "T1021.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-02/f94ff7da-7378-52f3-8307-8c0d4252c944.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://securelist.ru/tr/vantacore/117830/",
+        "https://github.com/burrowers/garble"
+      ]
+    }
+  }
+]
