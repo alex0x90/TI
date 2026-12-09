@@ -77,5 +77,460 @@
         "https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
+      "summary": "A threat actor flooded GitHub with hundreds of fake repositories impersonating popular Windows applications, including ChatGPT, Zoom, and security products such as Bitdefender and Kaspersky. The repositories had no actual software code and used artificially inflated star counts to promote fake download sites hosted on GitHub Pages. Those sites used ClickFix social engineering to trick visitors into running a PowerShell command that downloaded an information-stealing executable. The malware attempted to disable SmartScreen, exclude the C: drive from Microsoft Defender scans, and capture a desktop screenshot. Researchers advise that anyone who ran these commands should assume compromise, run a full malware scan, reset passwords from a clean device, and revoke active sessions.",
+      "completeness": "Low",
+      "threats": [
+        "Clickfix_technique",
+        "Bombay"
+      ],
+      "software": [
+        "ChatGPT",
+        "Zoom",
+        "WhatsApp",
+        "AutoCAD",
+        "Docker",
+        "Bitwarden",
+        "LastPass",
+        "Chrome",
+        "Windows PowerShell",
+        "Microsoft Defender",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "domain": [
+          "file-installer[.]cc",
+          "windows-installer[.]pr"
+        ]
+      },
+      "links": [
+        "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "Six Payloads in 80 Minutes: How the HashiCorp CI Attacker Adapted When GitHub Pushed Back",
+      "summary": "Two HashiCorp bot accounts were used on 5 December 2026 to push secret-stealing GitHub Actions workflows to 12 HashiCorp repositories, including Vault, Consul and several provider repos. The attacker changed technique six times in about 80 minutes, switching to payloads with no outside network calls after a workflow run was held. Targets included named secrets, OIDC token minting and CI Vault access, with some payloads hidden in existing test files or composite actions. HashiCorp reports no evidence that published releases were compromised, and no release-signing key compromise, though its investigation continues. Defenders should pin to pre-5 December versions, restrict secrets to protected branches, scope OIDC trust to refs, and replace long-lived bot users with narrowly scoped GitHub Apps.",
+      "completeness": "Low",
+      "software": [
+        "curl",
+        "TeamCity",
+        "Slack",
+        "Vercel",
+        "PENAI\\|AN",
+        "NTHROPIC\\|BE",
+        "cel buil",
+        "cel's bu"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "functions": [
+        "init"
+      ],
+      "iocs": {
+        "sha256": [
+          "8cbab4aaec16dffae8b32928cf04a7f981dd0e01f64ab6e543c694e8eeec7f45",
+          "b7e8540968ad730cda92524f7999d43fae60c67118b9c7a3b1e43b5fe8e0e052",
+          "7cc6654495c358972916fe5ee12e5e2cfa39bff18a96d771a8e3a93ae97015ef",
+          "b591500bf67c50c3699c9cb840693777bb212fcd77bca7f5278d29459978c9e6",
+          "a5b4a550e95feca739b6a1205af82cb956da8b1750d9a39087d7795238e999af",
+          "8652e2412cd72643c8620ef76f7bcfa85f365163881edf04ea3e40d17018d24d",
+          "9f10d4d420a6b8c3227bb7b4997cb50196e1d308a0118cc7911a603a98a7cfeb",
+          "dafdfb8be4ca696508b03516f4c24e9fd346681cae37c3acba56eea6d9ceaaa7",
+          "adedad1a122258fac89917042983e79e29bfc5bd9e617117958053da509b07bb",
+          "c2948afbe9ea1037ee61fbef22095a2a5d98b1bfde2cf826261db8b599df35a3",
+          "14b8892a30d33cfc7409f0eb94c47289321c705220132c734140a627bb0bdd9b",
+          "3cf8fcbb7b6c5dbe56d8a34915cc402506cb28a7823a8dd265c753edbe07c5fb",
+          "c5eaf29fecad3b4f85aca88ab1a98195a569f5f1c4cfa144f7ef4ede9795c0be",
+          "bcd15579d7c61ee92ce8df09a293c5e73134d3a55b264116623763c0cdec9af2",
+          "5e25477df72474ca145c792e1be4622292a781f42937a566ef2dbdb51c07752e",
+          "a3e26b7c7be0c09397a44b7778b91c289ee5c67da7fd8cf84d94989f14dd13b2",
+          "97e616055d5b5185d46261976f5a800beb66c84ac8904e03e5559410fe9463b5",
+          "5be06501e1f1a4510b2d0973c1ef03c5a3e90d6d5e45eeb72953086c3ca80ee6",
+          "4d9bd304fb71c7cc39fe64a718fac17f29136e1b5841345ce218756b7a5c3773",
+          "6fbf292082c30a86a4d4e1cd8fa205f39d6bc3465b8db596648eb0c09afd5515",
+          "2206f1b6112493782397e02be946efc9796fff70c66069ba11263deca779e09e",
+          "3acf6861ebe4bb82dd92301aac04b8ff534618b51e3ba65285d6389f8cc5971c",
+          "78243e1f829b4b7d67ba5c84e0fb5e6a264e09b56053c2830e142302743e4908",
+          "6505a2ea7c87fd6d0328b94a7e7aabba689059b55bdd608e2c062737b804847e",
+          "e11e94ee5118e13df55f9d094d230c0f691e5786b007ecdc0be02692924f4240",
+          "9b5f9250957e8d8c49fc464b744898abf1c864f612adc8e7ab634d0109cf7ec3",
+          "78d81224304dca719de867947db45c9a69ab21a8af9838dfbac3d68aec9bd4cb",
+          "03ad5657d38feeaa62075396454a4bef50c7cbfb1d6b20f91304add5914fe4c5",
+          "f4ed1af40c6d927533df365da6c6513389f1211a3b198d5749dddf51dc723440",
+          "d4f62bf3321cd51886b2336c743003891b2258f4c96f0c15146064133ca5a9e1",
+          "a21fbedd5cc35d7832de5d95ac50f0ad5b712df582080d506a49f6bfcc21605a",
+          "8c0d502ab14361b0254783672c279fe5d2da8b2f9638e487a61eefc027116c7f",
+          "3f0dcb3e94f8f9d5aa58ec4107784d5d2aa9e50953f5712f48e010498481f282",
+          "10c3e538834cc0a1c6fc9fc4ed818d7200f68a4685f968b07101bd4f2295764d",
+          "f26923bf0a544271340e08c1645facd69629cb32f4f9d5b5300cc52929b048db",
+          "f49c6c7fa9d2efb3d5499e500b2cf43226ed0210954ea193aee1485f72340d78",
+          "ec352e3eb566cded2a51456a6716a862d85694efba31fc78177d6c44df068afe",
+          "eab30bf1a45bf4bbb6eda6c844fb30775727e2dc23c55ffb1e67aba9bf1db9a3",
+          "76bf982815adc2ea1d765944785e0af8d9036b5bedef19cb2df3d65523017a0b",
+          "affbd83065328848917196f0e106003c0843899a8160d51deecd42a1fb3810a2",
+          "755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f",
+          "3f665a86df098fa7c3f6fbcf844976fd6eae7478400ec921e4a199c8fa8bcbf7",
+          "49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b",
+          "efa79668d2ec6f3d559fb99a6740ca27e2eec596cd3aee84ca36ca2acfd257ba",
+          "ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a",
+          "da4e3ffd987c99e4cfc2a583b4b4639177563523c8f102c2e33cefe468e7278b"
+        ],
+        "ipv4": [
+          "32.197.127[.]15",
+          "82.47.0[.]124",
+          "154.192.25[.]245",
+          "84.75.40[.]249"
+        ],
+        "domain": [
+          "196135808be492.app.lhr[.]life",
+          "app.lhr[.]life",
+          "euploading[.]com",
+          "7feffc3d6d4b50.app.lhr[.]life",
+          "webhook[.]site"
+        ],
+        "url": [
+          "hxxp://32.197.127[.]15:8443"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "Two HashiCorp Bots Pushed Secret-Stealing Code to 12 Repositories",
+      "summary": "Two legitimate HashiCorp automation bots, hc-github-team-secure-vault-core and hashibot-web, pushed code designed to steal CI secrets to 12 hashicorp repositories over about six hours in December 2026. Because both bots had write access, pushing a new branch was enough to run the attacker's code with repository secrets, and none of the changes were merged. Secrets reached attacker servers from four repositories, while release and signing credentials were written into downloadable workflow artifacts in a fifth. The attacker switched channels as network egress failed, eventually printing AWS keys in hex into a public job log that GitHub did not mask. Defenders should scope bot write access, protect workflow and action files on all branches, and enforce runtime egress control in CI jobs.",
+      "completeness": "Low",
+      "software": [
+        "Vercel",
+        "curl",
+        "REDIS",
+        "OPENAI",
+        "ANTHROPIC",
+        "Alibaba Cloud",
+        "Slack",
+        "Docker"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "functions": [
+        "init"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "ipv4": [
+          "32.197.127[.]15"
+        ],
+        "domain": [
+          "webhook[.]site",
+          "196135808be492.app.lhr[.]life",
+          "7feffc3d6d4b50.app.lhr[.]life",
+          "ci-vault.hashicorp[.]services",
+          "vault.hashicorp[.]cloud"
+        ],
+        "url": [
+          "hxxps://196135808be492.app.lhr[.]life/6223/vaultsec",
+          "hxxps://7feffc3d6d4b50.app.lhr[.]life/init",
+          "hxxps://webhook[.]site/8c9a2f3a-0000-4000-8000-000000000000/x",
+          "hxxp://32.197.127[.]15:8443/init2",
+          "hxxp://32.197.127[.]15/init2",
+          "hxxp://32.197.127[.]15:8080/init2",
+          "hxxps://webhook[.]site/",
+          "hxxps://webhook[.]site/88fb5a7f-e8b2-4ed6-8a06-7697880de032",
+          "hxxps://webhook[.]site/#!/",
+          "hxxps://webhook[.]site/2468c25b-f7a5-4e50-bd26-cd0bae4e44e8/?i=",
+          "hxxps://vault.hashicorp[.]cloud"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/hashicorp-ci-bot-secret-theft",
+        "https://github.com/hashicorp/vault/commit/418be9a1076c1423f49720460975290807b567ed",
+        "https://github.com/hashicorp/vault/actions/runs/47527988287",
+        "https://github.com/hashicorp/terraform-provider-azurerm/pull/34090"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+      "summary": "Attackers used the November 2025 launch of GTA VI as a lure, with a 10-minute search surfacing 36 malicious or highly suspicious domains. The campaigns included fake cloud gaming subscriptions that harvested credit card data, fake crypto presales and purchase scams, and fake PC installers that delivered real malware. A phishing kit posing as a game key store collected logins, payment details, and verification codes and sent them to a Discord webhook. Fake emulators on GitHub delivered Cobalt Strike Beacon via release downloads, with 59 linked accounts spanning 124 repositories. Stealers such as Vidar and Remus infected gamers, and one victim's stolen Microsoft 365 session tokens could bypass MFA, so defenders should monitor stealer logs and revoke exposed sessions.",
+      "completeness": "High",
+      "threats": [
+        "Meterpreter_tool",
+        "Blankgrabber",
+        "Vidar_stealer",
+        "Credential_stealing_technique",
+        "Xworm_rat",
+        "Cobalt_strike_tool",
+        "Remus"
+      ],
+      "geo": [
+        "South korea",
+        "Turkish",
+        "Vietnamese"
+      ],
+      "software": [
+        "Android",
+        "Google Play",
+        "Microsoft 365",
+        "Telegram",
+        "macOS",
+        "GTA 6",
+        "Electron",
+        "Discord",
+        "Microsoft Defender"
+      ],
+      "crypto": [
+        "bitcoin",
+        "solana"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "0334e7fc2b81f49843bee9af383bfcfaf385c1f7dc41e7d1d6188d917a4764fc"
+        ],
+        "domain": [
+          "goyexa[.]com",
+          "giocagta[.]cloud",
+          "playgtaonpc[.]com",
+          "bestgta6[.]live",
+          "gtavibuy[.]store",
+          "gtavibuy[.]online",
+          "grand-theft-auto[.]xyz",
+          "gtavileaks-dpqjihyaqxwh.edgeone[.]dev",
+          "gtavileaks-dp6o5swwelcs.edgeone[.]dev",
+          "confused-plum-fdmcu66w-dpwzy6dnvgo8.edgeone[.]dev"
+        ],
+        "url": [
+          "hxxps://goyexa[.]com/appapi"
+        ]
+      },
+      "links": [
+        "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "SnowSoul: From China-Focused Forum Extortion to a Multi-Brand Operation",
+      "summary": "SnowSoul is a China-focused extortion operation that runs several technically distinct lockers under shared victim IDs and contact infrastructure, with its public face moving from English-language forum posts to a bilingual leak site branded United Legion. Active since September 2025, the operators breach organizations, publish database backups with Chinese-language victim descriptions, and demand payment to keep the data private. Of 43 leak-site entries, 74.4% carry a China label, and the highest case numbers are all outside China, suggesting tentative broadening rather than a proven global strategy. The six analyzed samples span four implementations (.NET, Go Prince-derived, and two QingLong variants using ECIES and Kyber768) and do not form a single line of development. None of the samples implements the data theft the notes threaten. Defenders should track the case IDs, contacts, and infrastructure, and preserve .tmp, .meta, and .qinglong files for responders.",
+      "completeness": "High",
+      "threats": [
+        "Snowsoul",
+        "Qinglong",
+        "Qtox_tool",
+        "Kyber",
+        "Prince_ransomware",
+        "Shadow_copies_delete_technique",
+        "Clipboard_hijacking_technique",
+        "Timestomp_technique"
+      ],
+      "geo": [
+        "Usa",
+        "United states",
+        "Indonesia",
+        "France",
+        "Chinese",
+        "Brazil",
+        "India",
+        "Finland",
+        "China",
+        "Bosnia and herzegovina"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 11,
+      "software": [
+        "Discord",
+        "Linux",
+        "protonmail"
+      ],
+      "crypto": [
+        "monero",
+        "bitcoin"
+      ],
+      "algorithms": [
+        "sha256",
+        "hmac",
+        "aes",
+        "aes-ctr",
+        "aes-cbc",
+        "base64",
+        "aes-gcm",
+        "xchacha20",
+        "aes-256-ctr",
+        "aes-256",
+        "aes-128-cbc",
+        "rsa-2048"
+      ],
+      "languages": [
+        "powershell",
+        "golang"
+      ],
+      "links": [
+        "https://l.cyberint.com/hubfs/SnowSoul_From_China-Focused_Forum_Extortion_to_a_Multi-Brand_Operation_v2.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "QuartzLine’s Update Checker Routine Hides a Multi-Stage Persistence Campaign",
+      "summary": "QuartzLine is a multi-stage infostealer campaign tracked by TrendAI Research in October 2026, delivered as a signed, versioned installer through Chrome downloads from pre-signed cloud storage URLs. It hides behind a quiet \"update check\" scheduled task that beacons for days before receiving a payload, then deploys a JSON-manifest-driven migration that swaps in a differently named task and binary. The campaign exfiltrated victims' Chrome browsing history to attacker-controlled cloud storage in under two minutes. Affected organizations were concentrated in education, local government, and healthcare, mostly in the U.S. Defenders should hunt for every scheduled task pointing to AppData, not just the task tied to a detected binary, and should treat an antivirus file-cleaned verdict as a lead rather than a resolution.",
+      "completeness": "Medium",
+      "threats": [
+        "Quartzline",
+        "Caira",
+        "Ironbark",
+        "Sharkel"
+      ],
+      "geo": [
+        "Asia",
+        "Middle east",
+        "Africa"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "PDF viewer",
+        "Chrome",
+        "e's norm",
+        "are at a fre",
+        "Task Scheduler",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "sha1",
+        "md5",
+        "zip",
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "taskRegistered"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "1505cb99104d4f6b8afb0c19a3329a20",
+          "e9a90379a1d163fa48c55ed520b7a729"
+        ],
+        "domain": [
+          "westbeavers[.]com",
+          "topsmagnificentgrade[.]com",
+          "biggerworldclassstandard[.]com",
+          "guessgooseberries[.]com",
+          "motherotters[.]com"
+        ],
+        "url": [
+          "hxxps://motherotters[.]com/quarry/sinter"
+        ]
+      },
+      "links": [
+        "https://www.trendaisecurity.com/en/resources-insights/trendai-security-blog/quartzline-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "The spies left the door open: two years of China-linked espionage commands against at least 23 countries, left readable on GitHub",
+      "completeness": "Medium",
+      "threats": [
+        "Plugx_rat",
+        "Gitdoor",
+        "Socktail_tool",
+        "Tailscale_tool",
+        "Dll_sideloading_technique",
+        "Copyfail_vuln",
+        "Antino",
+        "Graphdoor",
+        "Cobalt_strike_tool",
+        "Vshell"
+      ],
+      "geo": [
+        "Taiwan",
+        "China",
+        "Namibia",
+        "Italy",
+        "Peru",
+        "Asia",
+        "Vietnam",
+        "Uganda",
+        "Mexico",
+        "Latin america",
+        "Beirut",
+        "Philippine",
+        "Afghanistan",
+        "Thailand",
+        "Japan",
+        "Cambodia",
+        "Philippines",
+        "Chinese",
+        "United states",
+        "Asian",
+        "Zambia",
+        "Brazil",
+        "India",
+        "Argentina"
+      ],
+      "software": [
+        "Windows kernel",
+        "Slack",
+        "WeChat",
+        "Telegram",
+        "WhatsApp",
+        "Linux",
+        "Outlook",
+        "Windows registry",
+        "Claude",
+        "Claude Code",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64",
+        "zip",
+        "aes-256"
+      ],
+      "functions": [
+        "Kaspersky"
+      ],
+      "languages": [
+        "rust",
+        "swift"
+      ],
+      "links": [
+        "https://apiiro.com/blog/gitdoor"
+      ]
+    }
   }
 ]

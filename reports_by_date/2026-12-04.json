@@ -170,5 +170,90 @@
         "https://huntback.io/blog/ncentral-4everable2shell-three-weeks-on"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-04",
+      "title": "Your PC is on their to-do list",
+      "summary": "A malicious zip file named Details.zip contains a Windows shortcut that runs PowerShell to download and execute staged scripts, showing a fake \"download failed\" error while the backdoor starts. The lure is a fake \"PersonaQuest\" relationship personality test, and victims who downloaded files like YourPersona_Report.zip were infected, mostly in India. The backdoor uses the ClickUp API as its command-and-control channel, so each infected computer becomes a task and the attacker sends commands as comments. Defenders should watch for powershell.exe making steady HTTPS requests to api.clickup[.]com from machines that do not use ClickUp, and flag irm/iex commands with URLs.",
+      "completeness": "Medium",
+      "geo": [
+        "India"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 1,
+      "software": [
+        "Claude",
+        "Opus 5",
+        "Claude Code",
+        "Linux"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1102.002",
+          "name": "Web Service: Bidirectional Communication",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "d25d9517ee30c8d19a01ab049a3304cad762bd961011889300b9989534fb7b91",
+          "e6d4060665aa7187f940c843355c5adfe33506514043424bb5748850a2557903",
+          "f63d40c3394aeb8afba5cdf17e0c491ce3ef6c4c0e759ba034860b0a9d5f98d8",
+          "4ae0bdfc6c60f619be513784716a940a1944b34a96c2cca664ce248491375d29"
+        ],
+        "ipv4": [
+          "192.52.166[.]72",
+          "66.85.27[.]246"
+        ],
+        "domain": [
+          "personaquests[.]com",
+          "personaquest.it[.]com"
+        ],
+        "url": [
+          "hxxps://personaquests[.]com/b",
+          "hxxps://personaquests[.]com/btr"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8627e3b9-9f02-5728-87d8-6d18a6a9a39a",
+          "title": "PowerShell Network Connection to ClickUp API",
+          "attack": [
+            "T1102.002",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-04/8627e3b9-9f02-5728-87d8-6d18a6a9a39a.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://rogueauthority.org/personaquest-lnk-clickup-backdoor"
+      ]
+    }
   }
 ]
