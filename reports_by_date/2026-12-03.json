@@ -592,5 +592,134 @@
         "https://rogueauthority.org/bruegel-workshop-lnk-vs-code-tunnel-github-code"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-03",
+      "title": "SecuritySnack: BTMOB Android RAT Targeting Spanish Speakers",
+      "summary": "BTMOB is a commercial Android remote access trojan sold as a service, delivered in this campaign through a fake Spanish-language Google Chrome update site that automatically downloads a malicious APK. The dropper decrypts and silently installs a second APK that bundles the BTMOB RAT and the XMRig cryptominer. Once the victim enables accessibility permissions, the malware can read the screen, read and send texts, redirect calls, log keystrokes, display fake login screens, and mine cryptocurrency. The report links the command-and-control infrastructure to BTMOB but does not attribute the campaign to a specific actor, since the service is sold to anyone. Defenders should block installs from unknown sources on managed Android devices, as infection depends on that step and on accessibility being enabled.",
+      "completeness": "Medium",
+      "threats": [
+        "Btmob_rat",
+        "Xmrig_miner",
+        "Spysolr"
+      ],
+      "geo": [
+        "Argentina",
+        "Netherlands",
+        "Germany",
+        "Spanish"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 8,
+      "software": [
+        "Android",
+        "Google Chrome",
+        "Chrome",
+        "Cloudflare",
+        "firefox",
+        "opera",
+        "Telegram"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "aes",
+        "cbc",
+        "base64",
+        "md5",
+        "sha1",
+        "zip",
+        "hmac-sha1",
+        "pbkdf2",
+        "sha256",
+        "xor"
+      ],
+      "functions": [
+        "bytearray"
+      ],
+      "languages": [
+        "php",
+        "kotlin"
+      ],
+      "ttps": [
+        {
+          "id": "T1496",
+          "name": "Resource Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "40d240d8e35143b4beab2cfa00b7550b5f20766188d88ee66334fad9845737c6",
+          "b1878d971e14db2bbf7fe1bae957bba0d6a7ececf7fa9989d50c89013f75060c",
+          "b193e1facdce9913e187a8fb3ce586f876115465fb5cb423f5fd55f6c65df3c5",
+          "ca8b0eb8796fc7bec389e7c3c77493b600d5ef126f8ed8e1a1737f81ba5d89fa",
+          "9e52d410ec57f983e69109a1e571dd347651214417a689e53f50a54219436425"
+        ],
+        "sha1": [
+          "331ab3b481a96e859941e92340ff329080f7986e",
+          "19587fab4fc40fc76781fb773eaf43ae76585c47"
+        ],
+        "md5": [
+          "b6fff34ad4974206d4235aacb3469638",
+          "e6e3a0f5348bede40a0f3823529d4363"
+        ],
+        "ipv4": [
+          "2.59.133[.]212",
+          "195.160.221[.]203",
+          "156.67.73[.]28",
+          "2.57.91[.]91",
+          "155.138.227[.]218",
+          "155.138.232[.]69",
+          "155.138.164[.]168",
+          "195.66.213[.]55",
+          "185.222.66[.]53"
+        ],
+        "domain": [
+          "chrome-actualizar[.]shop",
+          "ns1.dns-parking[.]com",
+          "ns2.dns-parking[.]com",
+          "chrome-actualizar[.]com",
+          "chrome-browser[.]app",
+          "chrome-download[.]app",
+          "chrome-navegador[.]app",
+          "chrome-navegador[.]info",
+          "chrome-seguridad[.]com",
+          "chrome-update[.]app",
+          "chrome-actualizar[.]app",
+          "update-chrome[.]app",
+          "navegador-update[.]app",
+          "chrome-descargas[.]com",
+          "actualizar-chrome[.]app",
+          "chrome-navegador[.]com",
+          "chrome-navegador[.]online",
+          "chrome-seguridad[.]info",
+          "chrome-descargas[.]app",
+          "actualizacion-chrome[.]app",
+          "chrome-seguro[.]app",
+          "chrome-actualizar[.]info",
+          "chrome-actualizado[.]online",
+          "actualizacion-de-chrome[.]com",
+          "nueva-version-chrome[.]com",
+          "soporte-chrome[.]com",
+          "version-chrome[.]com",
+          "soporte-chrome[.]online",
+          "navegador-seguro[.]com",
+          "v37361.php-friends[.]de",
+          "v57172.php-friends[.]de",
+          "yaarsa[.]com",
+          "mykurt.zapto[.]org",
+          "ratodnew.ddns[.]net",
+          "fitnessbootcampclub[.]com"
+        ]
+      },
+      "links": [
+        "https://dti.domaintools.com/securitysnacks/securitysnack-btmob-android-rat-targeting-spanish-speakers"
+      ]
+    }
   }
 ]

@@ -393,5 +393,125 @@
         "https://github.com/burrowers/garble"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-02",
+      "title": "TRANSPARENT TRIBE (APT36)",
+      "summary": "The CYFIRMA report assesses with moderate confidence that a Windows campaign is linked to Transparent Tribe (APT36), a Pakistan-aligned group that targets Indian government and defense organizations. The campaign begins with a ZIP archive containing research.exe, a 64-bit downloader that waits about 60 seconds before contacting vayusena[.]store. It saves the retrieved systemcore32x64.exe to the temp directory and launches it. The second-stage payload could not be obtained, so its capabilities and impact remain unconfirmed. Defenders should block the identified domain and IP, hunt for download-and-execute behavior, and treat executables with invalid signatures as suspicious.",
+      "completeness": "High",
+      "threats": [
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Netherlands",
+        "India",
+        "Indian",
+        "Pakistan"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 9,
+      "software": [
+        "Linux",
+        "LibreOffice"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1106",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1497.003",
+          "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1553.002",
+          "name": "Subvert Trust Controls: Code Signing",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "ecd10815b84885333dd99b56c0e5c58c653373ede83b243947d1c4a8c64dcb12"
+        ],
+        "ipv4": [
+          "5.252.20[.]248",
+          "45.90.97[.]211",
+          "131.123.42[.]30",
+          "176.125.240[.]169"
+        ],
+        "domain": [
+          "vayusena[.]store",
+          "vayusena[.]online",
+          "mbtarjun[.]store",
+          "mmmmsys[.]space",
+          "mmmmsys[.]store"
+        ],
+        "url": [
+          "hxxps://vayusena[.]store:443/systemcore32x64.exe"
+        ]
+      },
+      "links": [
+        "https://cyfirma.com/research/transparent-tribe-apt36"
+      ]
+    }
   }
 ]

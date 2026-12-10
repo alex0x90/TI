@@ -1,0 +1,1198 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Redwire: A New Data Theft Extortion Group Turns Healthcare Vendors Into Leverage",
+      "summary": "Redwire is a newly observed data theft extortion group that appeared in early December 2026 and steals data without encrypting systems, threatening publication instead. It operates a Tor leak site, lists victims with deadlines of about two days, and has listed mainly US healthcare and insurance organizations. Several incidents, including LifeStance Health and Liberty Mutual, trace back to third party vendors, and the group also emails patients and customers directly. Only the LifeStance leak has been independently verified, and the access method is unconfirmed, with REDCap software (CVE-2026-90817) as a plausible but unproven entry point. Defenders should inventory vendor-held data, minimize retention, patch REDCap, and prepare response plans for extortion without encryption.",
+      "completeness": "Low",
+      "geo": [
+        "United states"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 7,
+      "ttps": [
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1213",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1586.002",
+          "name": "Compromise Accounts: Email Accounts",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "links": [
+        "https://cyberxtron.com/resources/blogs/redwire-a-new-data-theft-extortion-group-turns-healthcare-vendors-into-leverage-8456"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Fivetran's Release-Signing Key Exposed in CI Attack",
+      "summary": "Three GitHub accounts with write access to Fivetran's terraform-provider-fivetran and go-fivetran repositories pushed code designed to steal CI secrets in December 2025. The malicious payloads ran in GitHub Actions when branches or pull requests were pushed, without needing to be merged into main. The most serious target was the GPG key used to sign Fivetran's Terraform provider releases, which an attacker could use to sign builds that Terraform accepts as Fivetran's. The payloads encrypted stolen data and exposed it through repository commits and public job logs, so no outside server was used. No release has appeared since the attack, and how the accounts obtained write access remains unknown. Defenders should keep signing keys out of test jobs, restrict GITHUB_TOKEN permissions, and protect workflow files on all branches.",
+      "completeness": "Low",
+      "algorithms": [
+        "base64",
+        "rsa-4096",
+        "aes-gcm"
+      ],
+      "functions": [
+        "init"
+      ],
+      "links": [
+        "https://safedep.io/blog/fivetran-ci-secret-theft",
+        "https://github.com/fivetran/go-fivetran",
+        "https://github.com/fivetran/terraform-provider-fivetran",
+        "https://github.com/fivetran/terraform-provider-fivetran/commit/9fcbe10b4ead7c04d0c7d0e5c6c478fdcc282ea0"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Moon Likho Is Watching You from Torrents. Part 1",
+      "summary": "Moon Likho is a pro-Ukrainian threat group active since at least 2017 that initially distributed CortelMoney cryptocurrency miners disguised as torrents of cracked games, targeting mainly Russian-language platforms. Its toolset included the MoonTitle Node.js backdoor, which pulled and updated modules from a command-and-control server, and the HappyLink loader and agent, which handled persistence and payload delivery. Distribution relied on an affiliate program that paid torrent-site owners to push malware through fake pirated software and game cheats. From 2022 the group shifted from mining to covert monitoring and selective actions on compromised systems, including workstations in the Russian state sector. Defenders can detect the HappyLink execution chain and its network traffic using Kaspersky detection rules, and this report covers the group's activity through 2022 only.",
+      "completeness": "Medium",
+      "threats": [
+        "Cortelmoney",
+        "Moontitle",
+        "Xmrig_miner",
+        "Happylink",
+        "Moonhauler"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Node.js",
+        "Task Scheduler",
+        "Windows Task Scheduler",
+        "autocad",
+        "utorrent",
+        "solidworks"
+      ],
+      "algorithms": [
+        "sha256",
+        "xor"
+      ],
+      "functions": [
+        "getConfig"
+      ],
+      "languages": [
+        "javascript",
+        "php"
+      ],
+      "iocs": {
+        "md5": [
+          "43141e85e7c36e31b52b22ab94d5e574",
+          "9f20551a0736e1129624e0751653d131",
+          "51f3e6fcca7ab3d67364651b7caedf57",
+          "2c6bab6a53b163737404dd535a87170a",
+          "d9ec6f3a3b2ac7cd5eef07bd86e3efbc",
+          "4117eed53295f483b621606c53b75f90",
+          "780a1afadbd9c28edb4a13cf2edc6613",
+          "b21a6ccbdc40a5f206280244f1b03f3b",
+          "d3278520deacecb4cbc213db7021ce5c",
+          "299aa29138b9cf95352321255c2f10a9",
+          "ff275a097779831dd7c6d6f9d4ef2005",
+          "1d62fb784a76c369266fb6990f91d2e3",
+          "0074543ba3ac809dc255104be2db0e28",
+          "010800a947339ca7c949b21dab1dac24",
+          "015b205640c4f7ede00ee96973539a1a",
+          "0f82f11ae635c0b79fe0d07a08f91dfc",
+          "14e8be88912a1d1f117271cedcdbd742",
+          "18bb215314bf55404d8539ce316634e1",
+          "1d261b8d63f536b05b7118783699421e",
+          "4956308f62ef157e8fe33dd401abc822",
+          "4dd929c0fcef6113421d86684ff70b5f",
+          "503694873dda4a324fc2b13a33376935",
+          "562435d69b5c954acc6db3a8fea9fb75",
+          "569f471eeda7ce359c7fdfd60abaa3a4",
+          "5ab467544bbf2134ab0c3b47a1798e97",
+          "79033aa36d8c6c6e42a5e438b4d5faeb",
+          "7a5bfd42c699e6e652e0c028ca4f95c6",
+          "7a9f5b438f47511da963f2c5d0bb03a9",
+          "7b09f5d6baf354a2450366b529de39cf",
+          "806f92e7b92b5e701a3e6d8955b02a90",
+          "80749d943491a696128a4f2442984497",
+          "81bf90cbedb90532d68802fbf3a21fba",
+          "866d5028bfd5f3cd2ae618bb8ea061ce",
+          "2bbd48cf43ba0b12a0b864a4d9d8d9d9",
+          "38cfa999ff68d3a8bc5c0eaa2c5e96b2",
+          "9c69e4a20de0f8fdc55bc2d276ab8ddc",
+          "9ff242daaf2f3e6cc6ed4c104954fa31",
+          "a8df801688beddd169a6385ba0908a28",
+          "89d6b3bd2072ca137a23399985ea1971",
+          "add773002b60945b5763e34b75e4e24a",
+          "b816d25e0e56e4df9840cadc38588259",
+          "bb37440ecfedae6cf4a0c5c0357ec17f",
+          "bd6625ffe14948ad2434ba8a9ec4197f",
+          "c53d6f8696785d326939a11e5ad56eb7",
+          "c7c0d2e06047345f21857c08f596a429",
+          "d0739cd4c73d243a8fc743c70776510e",
+          "d6e7987fb6591de1c62a581a0edd0383",
+          "d7621ef7c4fb9d9a8e7f68c4fbf3a993",
+          "da2ac5c3b9e9cb400ddf70e3393f1beb",
+          "da7b119cd678d3cbce46a9d21f209a98",
+          "dd9b3e38930a69f3cf69cf2444fe41d5",
+          "e3a972c00422f901be566fd5f1d4ac92",
+          "e44676622617625fd211dd96bdca8b4a",
+          "e79ba917b7f4a6ff1f1e78d2241626b6",
+          "f1a9719a211238faadd947eab83bed54",
+          "f659b55f5c1b341f5814d254c770dddb",
+          "fd90fd8f430c6e9fb3f8cefeb08d30f8",
+          "e13a9f34214402bc2be1b7245ba0da74",
+          "d137c8902ae14b763cc8afb96354068c",
+          "c07c0eec7b726aee44902e6d1961b10b",
+          "c2329458f3f94db1dea926b5de35bf64",
+          "b47cf96d5b7420d8ea83380f2a19a471",
+          "97f963b90131167b031234abbbdda574",
+          "a903c9e49c98da822b348f5236bbeffe",
+          "47b4eaf73b596db34040b6ab38989c81",
+          "47cc6603e8443869d931174e95e9dd3b",
+          "2bf8a1322c13b984a4980e2b1028f56d",
+          "89c45ae8746ccc155d1a70c2513f8321",
+          "64f40c8a014644fa4bf1323d3b7cbe65",
+          "7192f52b6fe0cf22bbbacde797efde8b",
+          "784424759807d46830909057b4c6964c",
+          "1e48d6bde451040914822fe84b52ce71"
+        ],
+        "ipv4": [
+          "185.251.25[.]243",
+          "45.66.9[.]127"
+        ],
+        "domain": [
+          "cs-amba[.]ru",
+          "proplaying[.]ru",
+          "fasrworm[.]ru",
+          "monster.corteli[.]com",
+          "torrent-gamerrs[.]org",
+          "soft-portal[.]club",
+          "1lovephoto[.]ru",
+          "s44571fu.bget[.]ru",
+          "d-mr[.]ru",
+          "t1000-heal[.]xyz",
+          "cherry-pot[.]top"
+        ],
+        "url": [
+          "hxxp://torrent-gamerrs[.]org/engine/download.php?id=4902&password=torrent-gamerrs.org&uid=10&sid1=3&sid2=2894&charset=%27Windows-1251%27",
+          "hxxps://1lovephoto[.]ru/get.php?name=pcunlocker-winpe-2016-3.8.0.iso.torrent&path=https://soft-portal.club/engine/download.php?id=6716&force=1&source=",
+          "hxxps://soft-portal[.]club/engine/download.php?id=6716&force=1&source=",
+          "hxxp://1lovephoto[.]ru/getFileLink?id=",
+          "hxxp://t1000-heal[.]xyz"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8d717e0d-9cf0-5f59-8b93-ab01a79c4afd",
+          "title": "Node.js Executed from happyLink Directory with Script Arguments",
+          "attack": [
+            "T1059.007",
+            "T1204.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/8d717e0d-9cf0-5f59-8b93-ab01a79c4afd.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "3cdeb5a8-f4cd-5c02-80fd-f3a083dbf4f9",
+          "title": "MoonTitle Scheduled Task Created as SYSTEM",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/3cdeb5a8-f4cd-5c02-80fd-f3a083dbf4f9.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://securelist.ru/tr/moon-likho-part-1-miners-and-moontitle/117968/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Real Bylines, Fake News, Stolen IDs: Anatomy of a Philippine Investment Scam",
+      "summary": "A Philippines-based operator is running an investment scam that impersonates South Korean food chains, a real retail company and a prominent news outlet, using a cloned news site with planted articles under real reporters' bylines. Victims are directed to a Laravel-based Ponzi portal that promises 0.7–0.9% daily returns and collects government IDs, selfies and bank details, which can enable identity fraud. Deposits go by QR Ph codes to mule accounts, and forged SEC and local-government documents are used to appear legitimate. After a takedown of the primary repository and domains, the actor rebuilt within weeks on the same code, and new lures are already staged. Defenders should treat fixed-return investment offers promoted through news-style content as high risk, especially for brands with Philippine consumer followings.",
+      "completeness": "Low",
+      "geo": [
+        "Philippines",
+        "South korean",
+        "Philippine"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 6,
+      "software": [
+        "Laravel",
+        "Gmail",
+        "TradingView",
+        "Cloudflare"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1585.002",
+          "name": "Establish Accounts: Email Accounts",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.005",
+          "name": "Stage Capabilities: Link Target",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1665",
+          "name": "Hide Infrastructure",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1598",
+          "name": "Phishing for Information",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1656",
+          "name": "Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.cloudsek.com/blog/philippines-investment-scam-fake-news-identity-theft"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Article title Beware of information-stealing malware distributed through ClickFix attacks impersonating AI services Malware Analysis Report by Alyac Dec. 7, 2026, 4:34 PM",
+      "summary": "ESRC (AhnLab-style Korean report by ALYac) identified three ClickFix/InstallFix-style campaigns impersonating AI services, including a cloned Claude site, a typosquatted Midjourney domain, and a fake Claude Code download page. Victims are tricked into copying malicious commands into the Windows Run dialog (Win+R), so no file download passes browser warnings or reputation checks. Each chain runs multi-stage loaders in memory, ultimately executing information-stealing malware such as Remus Stealer that targets saved browser credentials, encryption keys, and cryptocurrency wallets. The report notes that the fake pages were largely not flagged as dangerous by most security products, so visual inspection alone is insufficient. Defenders should block users from pasting commands into Run, PowerShell, or terminal windows and install AI tools only from official sources.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Typosquatting_technique",
+        "Remus",
+        "Installfix_technique",
+        "Process_injection_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Midjourney",
+        "Cloudflare",
+        "Claude Code",
+        "Telegram",
+        "curl",
+        "Anthropic",
+        "Steam",
+        "Roblox",
+        "Chrome",
+        "have more..."
+      ],
+      "algorithms": [
+        "rc4",
+        "md5",
+        "aes-256",
+        "lzma"
+      ],
+      "languages": [
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "276e47958af8d8bcdcf7ac047a871a7d",
+          "1e14adbe16b26f9ec1c6e70b1a8d3a77",
+          "159a1beb1a42e72b37e1bd11f92c0ff9",
+          "183afc424c89a3ab9f37fb8cafe3c141",
+          "4719a5d45f1535495dd88af5e351deb8",
+          "32c74cfa0a227d44172da0a6c4f1d6b1",
+          "cb0daa07a29a8dcdf1525ccb6b4fb9c0",
+          "b5717b686a145a2f989dd2d0bd60f61f",
+          "09d894724d5db9316b0ec666bf6ca5da",
+          "3f20b28c60bbb258d8529d33321a870c",
+          "db94b7182089db1bdd259b841e51c302"
+        ],
+        "ipv4": [
+          "93.94.52[.]29"
+        ],
+        "domain": [
+          "ney[.]com",
+          "sadsad[.]xyz",
+          "claude-********[.]com"
+        ],
+        "url": [
+          "hxxps://claude-********[.]com/x|cmd"
+        ]
+      },
+      "detections": [
+        {
+          "id": "f6cce2ce-df31-5a19-a942-bbef7fb4e1e2",
+          "title": "Renamed MSBuild Executing csproj from User-Writable Local AppData Path",
+          "attack": [
+            "T1127.001",
+            "T1036.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/f6cce2ce-df31-5a19-a942-bbef7fb4e1e2.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.alyac.co.kr/5800"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Threat Intelligence \\| DocSend Document Phishing: Stealing Wallet Mnemonics and Passwords",
+      "completeness": "High",
+      "threats": [
+        "Clickonce_tool",
+        "Procmon_tool",
+        "Process_hollowing_technique",
+        "Shadow_copies_delete_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Dropbox",
+        "Telegram",
+        "SlowMist",
+        "Electron",
+        "Chrome",
+        "SQLite",
+        "Firefox",
+        "Outlook",
+        "docker",
+        "Vercel",
+        "have more..."
+      ],
+      "wallets": [
+        "ledger_wallet",
+        "trezor"
+      ],
+      "algorithms": [
+        "aes-gcm",
+        "base64",
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "javascript",
+        "php"
+      ],
+      "links": [
+        "https://slowmist.medium.com/threat-intelligence-docsend-document-phishing-stealing-wallet-mnemonics-and-passwords-20c65a864821"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Mass exploitation of NemesIIS (CVE-2026-142748) against IIS servers",
+      "summary": "CVE-2026-142748, dubbed NemesIIS, is a pre-authentication remote code execution flaw in classic ASP.NET on .NET Framework that lets an unauthenticated attacker run code as the IIS application pool identity with a single HTTP request. Field Effect MDR observed mass, opportunistic exploitation of internet-facing IIS servers across unrelated organizations beginning one day after Microsoft's December 8, 2026 patch and public proof-of-concept release. Activity began as validation tests but has progressed to web shell deployment attempts, payload delivery such as the TDGate remote access trojan, persistence attempts, and credential and machine key harvesting. Defenders should apply the December 2026 .NET Framework update and check IIS servers for exploitation, since patching does not remove access an attacker already has. Treat any command execution from w3wp.exe as server compromise requiring rotation of machine keys and secrets, and rebuilding where activity went beyond discovery.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 6,
+      "software": [
+        "NET Framework",
+        "Microsoft Exchange",
+        "Microsoft Exchange Server",
+        "Outlook",
+        "Remote Desktop Web Access"
+      ],
+      "functions": [
+        "Remove-Item"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1027.010",
+          "name": "Obfuscated Files or Information: Command Obfuscation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.004",
+          "name": "Obfuscated Files or Information: Compile After Delivery",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.002",
+          "name": "Unsecured Credentials: Credentials in Registry",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016.002",
+          "name": "System Network Configuration Discovery: Wi-Fi Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.001",
+          "name": "Account Discovery: Local Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1012",
+          "name": "Query Registry",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1074.001",
+          "name": "Data Staged: Local Data Staging",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1496",
+          "name": "Resource Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "92e0ef107b8f1091b57d552075417d246cb2ece5abef48c85da58d63c4bb7bbd",
+          "f004643fe2538eae4051661e0a567498d46c81c934bf0e0a8ea2ed454e39cc41",
+          "848b00a1917641c94c516f7df6f76cd15430067227fdcb8dbefb75645c8f2259",
+          "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+          "9783cdd475c54ec21a035b5035c80329fa14be830c71c7c133de06ed98ad86d8",
+          "a976f0d51770b827dc18a34203d5553d09c95834183e8a614b648ce5f8963e01"
+        ],
+        "ipv4": [
+          "23.166.88[.]6",
+          "38.114.120[.]119",
+          "45.248.9[.]172",
+          "45.86.68[.]64",
+          "179.43.175[.]22",
+          "129.226.91[.]205",
+          "149.104.111[.]71",
+          "132.243.175[.]158",
+          "38.102.85[.]181",
+          "45.39.198[.]18"
+        ],
+        "domain": [
+          "filebin[.]net",
+          "179.43.175.22.nip[.]io",
+          "888317[.]xyz",
+          "td-pool-01.f1push-eino.workers[.]dev",
+          "gulf.moneroocean[.]stream",
+          "kaquanhao.oss-cn-hongkong.aliyuncs[.]com",
+          "c05.45-39-198-18.sslip[.]io"
+        ],
+        "url": [
+          "hxxp://149.104.111[.]71/x",
+          "hxxp://149.104.111[.]71/nw.exe",
+          "hxxp://149.104.111[.]71/hit",
+          "hxxps://179.43.175.22.nip[.]io/dl/avkiller_2d.zip",
+          "hxxps://179.43.175.22.nip[.]io/dl/v8agent.exe",
+          "hxxp://45.248.9[.]172:8518/image/tools/cve.exe",
+          "hxxp://45.86.68[.]64/1.ps1",
+          "hxxps://filebin[.]net/nemesiis2026/",
+          "hxxp://149.104.111[.]71/hit?h="
+        ]
+      },
+      "links": [
+        "https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Farfli RAT Malware Hides Encrypted Code in Signed Executables to Infect Windows PCs",
+      "completeness": "Low",
+      "threats": [
+        "Valleyrat",
+        "Dll_sideloading_technique",
+        "Donut",
+        "Upx_tool",
+        "Gh0st_rat"
+      ],
+      "geo": [
+        "Chinese",
+        "China"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "links": [
+        "https://gbhackers.com/farfli-rat-malware-campaign/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "How a Threat Actor Bypassed the Industry's Fraud-Prevention Giants: Inside a Chinese Operator's Bot-and-Fraud Bypass Platform",
+      "summary": "CloudSEK describes a commercial bypass-as-a-service platform, reportedly run by a small China-based team, that defeats enterprise bot managers, fraud engines and CAPTCHA systems across 17 vendors for a pay-as-you-go fee. Customers top up a cryptocurrency balance and submit tasks that return valid protection tokens and cleared session cookies, which can make stolen passwords usable at scale. The operators' own logs show high success rates against production systems, including a travel brand where one buyer ran 17,166 attempts in 11.5 hours. CloudSEK says the platform targets 94 companies across travel, retail, payments and gaming, naming ten, including Turkish Airlines, Walmart and Western Union. Defenders should add server-side controls such as rate limiting, velocity checks and step-up authentication, since edge bot defences alone are no longer sufficient.",
+      "completeness": "Low",
+      "threats": [
+        "Residential_proxy_technique",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Turkish",
+        "Canada",
+        "Australia",
+        "Chinese"
+      ],
+      "software": [
+        "Telegram",
+        "Cloudflare",
+        "Vercel"
+      ],
+      "wallets": [
+        "coinbase"
+      ],
+      "links": [
+        "https://www.cloudsek.com/blog/china-linked-fraud-bypass-platform-targets-94-global-companies"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Inside an Exposed RMM Infrastructure: Hidden RDP, Keylogging, MFA Grabber and .NET Native AOT Malware",
+      "summary": "Cyderes Howler Cell uncovered a remote management malware operation hosted at studiogalaktika[.]com, which exposed roughly 200 real infected Windows hosts and over 30,000 registered agents including sandboxes. The primary payloads were compiled with .NET Native AOT, which strips metadata and complicates reverse engineering. The operator panel offered hidden RDP, VNC, HVNC, RustDesk deployment, keylogging, credential harvesting, screenshots, webcam capture, and remote shell access for long-term, interactive control. A secondary screen locker, PhoneLinkSyncNotice.exe, disguised as a Microsoft Phone Link error, could pair with the RMM agent to intercept SMS and authenticator prompts and bypass MFA. Russian-language strings embedded in the malware suggest Russian-speaking developers or operators. Defenders are advised to block the listed IOCs, audit RDP configurations, restrict remote access software, and reconsider reliance on SMS-based MFA.",
+      "completeness": "High",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Hvnc_tool",
+        "Rustdesk_tool",
+        "Anydesk_tool",
+        "Rdp_wrapper_tool",
+        "Splashtop_tool"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 15,
+      "software": [
+        "Windows Defender",
+        "VirtualBox",
+        "QEMU",
+        "Xen",
+        "Hyper-V",
+        "Windows security",
+        "Microsoft Defender",
+        "TightVNC",
+        "Windows Service"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "zip"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1497.001",
+          "name": "Virtualization/Sandbox Evasion: System Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "481fd55b229b858aeb0569152019b764f0726c7436939f22f5f4d59bc674a089"
+        ],
+        "md5": [
+          "27cf700c6b0d4d45873f47be7d9eaddd",
+          "baa5ac1a35a173ead70b522377a98092",
+          "85036483305b3514371024466b9658d1"
+        ],
+        "domain": [
+          "studiogalaktika[.]com"
+        ]
+      },
+      "links": [
+        "https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Fake GitHub Game Cheats Use ClickFix to Drop an Infostealer",
+      "summary": "Fake GitHub repositories posing as game cheats, Roblox executors, cracked software and AI tools use ClickFix to deliver a Windows infostealer. The repositories contain no software; their download links lead to fake release pages on hacked small-business websites that copy a hidden PowerShell command to the clipboard for the victim to run. That command installs a loader that fetches a packed executable, which decrypts its payload in memory only on real Windows and resists sandbox analysis. The payload can take screenshots, open a hidden desktop, decrypt saved credentials and upload data over HTTPS. SafeDep flagged 171 repositories, and its infrastructure overlaps with JFrog's Hugging Face and GitHub campaign, suggesting a shared operator. Defenders should watch for suspicious Run-box and address-bar commands, and check GitHub READMEs and homepage fields for portal links.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Filefix_technique",
+        "Motw_bypass_technique",
+        "Cloaking_technique",
+        "Etherhiding_technique",
+        "Mopsstealer"
+      ],
+      "software": [
+        "Roblox",
+        "Hugging Face",
+        "Valorant",
+        "DeepSeek-R1",
+        "Mistral",
+        "curl",
+        "Steam",
+        "claude",
+        "Discord",
+        "Chrome",
+        "have more..."
+      ],
+      "algorithms": [
+        "fnv-1a",
+        "sha256",
+        "poly1305",
+        "zip",
+        "chacha20-poly1305",
+        "xor"
+      ],
+      "functions": [
+        "Windows"
+      ],
+      "languages": [
+        "php",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "1adce50988e21bdb0ece4b7d27190e0ce4ba3dc1b556a8f9cf33869c6b37694a",
+          "785c70fcdd82813983cb4fa69e82f5e0a88ae1da8f5f8ba1f542a48e53654f7b",
+          "6edc10179631b295ade4dbaed42888d7d673ecc09d8030fe0817e5d7628a0356"
+        ],
+        "ipv4": [
+          "93.152.211[.]32"
+        ],
+        "domain": [
+          "simpol[.]info",
+          "theabctribe[.]com",
+          "rateclue[.]com",
+          "abbouwen[.]nl",
+          "admin.lexantix[.]ro",
+          "afmotorsrent[.]it",
+          "apriloil-ci[.]com",
+          "backend-dev.lexantix[.]ro",
+          "blog.terrasphere.com[.]ng",
+          "church.dleading[.]com",
+          "climodo[.]com",
+          "denspaulelectric[.]com",
+          "eraamimarlik[.]com",
+          "ertiic-afrique[.]com",
+          "evolvemarketinggroup[.]com",
+          "frontend-dev.lexantix[.]ro",
+          "geoergasia[.]gr",
+          "inventory.helynhillinteriors[.]com",
+          "jkhealth[.]in",
+          "labycare[.]com",
+          "racinefeminine[.]org",
+          "rivasco-traiteur[.]com",
+          "solihome[.]ge",
+          "sowcommunity[.]com",
+          "whatai.latan8[.]com",
+          "wiredevelop[.]pt",
+          "buggergame[.]onl",
+          "tefhvibe[.]com",
+          "voltolse[.]com",
+          "devpse[.]wiki",
+          "gitapp[.]click"
+        ],
+        "url": [
+          "hxxps://climodo[.]com/r/lost-castle-trainer",
+          "hxxps://geoergasia[.]gr/r/dead-by-daylight-unlocker|iex",
+          "hxxps://geoergasia[.]gr/r/dead-by-daylight-unlocker?f=1|powershell",
+          "hxxps://geoergasia[.]gr/install/dead-by-daylight-unlocker.ps1",
+          "hxxps://gitapp[.]click/app/",
+          "hxxps://geoergasia[.]gr/r/dead-by-daylight-unlocker",
+          "hxxps://inventory.helynhillinteriors[.]com/r/blue-lock-rivals-script",
+          "hxxps://apriloil-ci[.]com/r/tiny-rogues-mod-x64",
+          "hxxps://inventory.helynhillinteriors[.]com/r/five-nights-at-trainer-v3",
+          "hxxps://theabctribe[.]com/r/pacific-drive-trainer",
+          "hxxps://apriloil-ci[.]com/r/dayz-cheat",
+          "hxxps://geoergasia[.]gr/r/pubg-cheat",
+          "hxxps://climodo[.]com/r/pubg-cheat",
+          "hxxps://rivasco-traiteur[.]com/r/gzdoom-trainer",
+          "hxxps://blog.terrasphere.com[.]ng/r/valorant-colorbot",
+          "hxxps://inventory.helynhillinteriors[.]com/r/brookhaven-script",
+          "hxxps://denspaulelectric[.]com/r/heroes-might-trainer",
+          "hxxps://jkhealth[.]in/r/shift-at-midnight-mod",
+          "hxxps://climodo[.]com/r/ltx-2-3-portable",
+          "hxxps://apriloil-ci[.]com/r/monster-hunter-wilds-trainer",
+          "hxxps://rivasco-traiteur[.]com/r/fake-sick-script-portable",
+          "hxxps://geoergasia[.]gr/r/fisch-script"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/github-clickfix-cheat-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "A ClickFix Campaign Installed a Browser Stealer and an AI Task Runner",
+      "summary": "A ClickFix lure imitating reCAPTCHA on a compromised cryptocurrency-price page tricked visitors into pasting a PowerShell command into the Windows Run dialog. The script installed an unpacked \"PDF Viewer\" extension into Chromium-based browser profiles, which could return cookies and history, capture screenshots and form fields, and inject remote JavaScript. A separate local runner launched the OpenCode AI agent with attacker-supplied prompts and automatic approval, and a fallback task requested system details and Chrome and Edge cookie databases for staging and upload. An hourly scheduled task, PDFViewerMaintenance, refreshed both components, so defenders must remove the extension, the runner and the task before assessing exposed sessions and credentials.",
+      "completeness": "Low",
+      "threats": [
+        "Clickfix_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "PDF Viewer",
+        "Chrome",
+        "Opera",
+        "PDFViewer",
+        "Chromium"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "powershell",
+        "javascript"
+      ],
+      "links": [
+        "https://www.codeaintel.com/p/a-clickfix-campaign-installed-a-browser"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "LawfulRAT Malware Could Let Hackers Secretly Control Macs and Steal Passwords and Crypto Wallet Data",
+      "completeness": "Low",
+      "threats": [
+        "Lawfulrat",
+        "Launchagents_tool",
+        "Hvnc_tool",
+        "Weevilproxy",
+        "Jsceal"
+      ],
+      "software": [
+        "macOS",
+        "TradingView",
+        "Gatekeeper",
+        "Cloudflare",
+        "Chrome",
+        "Chromium",
+        "Firefox",
+        "1Password",
+        "Bitwarden",
+        "KeePassXC",
+        "have more..."
+      ],
+      "wallets": [
+        "electrum",
+        "trezor",
+        "metamask"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "links": [
+        "https://gbhackers.com/lawfulrat-malware-attack/"
+      ]
+    }
+  }
+]

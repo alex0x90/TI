@@ -1,0 +1,1260 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "SCMBANKER - Analysis of PowerShell Toolkit",
+      "summary": "SCMBANKER is a modular PowerShell toolkit that Elastic observed targeting customers of Mexican banks, fintech companies, and cryptocurrency platforms. Infections begin with ClickFix lures that trick users into pasting a curl command into the Windows Run dialog, which downloads a batch script. The script displays a fake Windows update in a kiosk-mode browser, uses UAC consent bombing to obtain elevated rights, and establishes persistence through registry Run keys and Startup folder entries. The toolkit captures banking-session screenshots, keystrokes, and clipboard data, and swaps CLABE and card numbers to redirect payments. Remote configuration updates and a 30-second C2 beacon let the operator change behavior without a new payload. The modules appear to have been written with an LLM, which researchers say may lower the barrier for future attackers. Defenders should deploy ClickFix mitigations, detect clipboard access, and enable PowerShell Script Block Logging.",
+      "completeness": "High",
+      "threats": [
+        "Scmbanker",
+        "Clickfix_technique",
+        "Socgholish_loader",
+        "Clipboard_hijacking_technique",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Mexican",
+        "Mexico"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 23,
+      "software": [
+        "curl",
+        "Microsoft Edge",
+        "Telegram"
+      ],
+      "algorithms": [
+        "sha1",
+        "md5",
+        "sha256",
+        "zip"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.002",
+          "name": "Phishing: Spearphishing Link",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.001",
+          "name": "User Execution: Malicious Link",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1548.002",
+          "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1197",
+          "name": "BITS Jobs",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.001",
+          "name": "Hide Artifacts: Hidden Files and Directories",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1112",
+          "name": "Modify Registry",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1010",
+          "name": "Application Window Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102",
+          "name": "Web Service",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1529",
+          "name": "System Shutdown/Reboot",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "b30cb0aa977aacdab94d2ef503186c8f0b2fc10d7cf0d7c7c0ada70c127dc7e8"
+        ],
+        "sha1": [
+          "f223f4740addb3f22a8ecc637c4a86d6b4880c89"
+        ],
+        "md5": [
+          "6ce2f72814962be481683972770f3feb"
+        ],
+        "ipv4": [
+          "68.211.161[.]46",
+          "216.250.112[.]100",
+          "185.242.246[.]169"
+        ],
+        "domain": [
+          "fakeupdate[.]net",
+          "negratomasa2026[.]online",
+          "api.ipify[.]org",
+          "bancaporinternetbbmx[.]online",
+          "ratonvaquero2026[.]online",
+          "monteviral2026.duckdns[.]org",
+          "osogransd[.]online",
+          "gestionmontelavaria2026[.]online",
+          "ww.ssinvestigaciones[.]com"
+        ],
+        "url": [
+          "hxxp://68.211.161[.]46/validation.txt",
+          "hxxps://fakeupdate[.]net/win10ue",
+          "hxxps://api.ipify[.]org",
+          "hxxp://68.211.161[.]46/files/",
+          "hxxp://68.211.161[.]46/driver.html?off",
+          "hxxp://216.250.112[.]100/validation.txt",
+          "hxxps://ww.ssinvestigaciones[.]com/login3.php",
+          "hxxps://negratomasa2026[.]online/dashboard2/recData.php",
+          "hxxps://negratomasa2026[.]online/dashboard2/avisos2.php",
+          "hxxps://negratomasa2026[.]online/dashboard2/imagenes.php",
+          "hxxps://negratomasa2026[.]online/dashboard2/logs.php",
+          "hxxps://negratomasa2026[.]online/a/teleavisos.txt",
+          "hxxps://negratomasa2026[.]online/a/telekeylogger.txt",
+          "hxxps://negratomasa2026[.]online/b/listadebancos.txt",
+          "hxxps://negratomasa2026[.]online/b/keysnegativas.txt",
+          "hxxps://negratomasa2026[.]online/b/urlsscams.txt",
+          "hxxps://negratomasa2026[.]online/b/clabes.txt",
+          "hxxps://negratomasa2026[.]online/b/tarjetas.txt",
+          "hxxps://negratomasa2026[.]online/b/editor.php",
+          "hxxps://gestionmontelavaria2026[.]online/dashboard2/recData.php",
+          "hxxps://gestionmontelavaria2026[.]online/b/editor.php",
+          "hxxps://185.242.246[.]169/b/editor.php",
+          "hxxp://185.242.246[.]169/dashboard2/recData.php"
+        ]
+      },
+      "detections": [
+        {
+          "id": "520b7987-aa04-587b-a9fb-eafc2fb25669",
+          "title": "Edge Kiosk Mode Launched With Fake Windows Update Page",
+          "attack": [
+            "T1204.004",
+            "T1036"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/520b7987-aa04-587b-a9fb-eafc2fb25669.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "A Multi-Platform RAT and C2 Framework with Botnet Capabilities",
+      "summary": "C3 is a multi-platform remote access trojan and command-and-control framework, found through a management panel on port 9090 branded \"C3\" and referencing \"SmallYu.\" The infrastructure includes five consecutive IP addresses, with the callback service on port 8443 directly observed on only one of them. The framework supports Windows, Linux, Android and iOS-related payloads, and its agents offer command execution, keylogging, screenshots, credential material collection and TCP tunneling. The PowerShell, Python and Java agents share a common beaconing architecture with encrypted HTTP POST traffic and a hardcoded key. The researcher classifies C3 as a framework with botnet capabilities but has not confirmed any active botnet, DDoS functionality or worm-like spread. Defenders can watch for the listed ports, the C3-prefixed detection strings and the theme-themed persistence artifacts.",
+      "completeness": "Medium",
+      "threats": [
+        "Java_rat",
+        "Uac_bypass_technique"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "Android",
+        "Windows PowerShell",
+        "Microsoft Defender",
+        "Windows registry"
+      ],
+      "algorithms": [
+        "xor",
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "java",
+        "powershell",
+        "javascript",
+        "php",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "d8c85f83d36c8f2ac7c8cf4d09514fcd73b00840e05085ced2c9b00504cf3649",
+          "fea27949328ba5b7bde681289d13f42d49bbeec76e830e4aca0a2fdced5bb74c",
+          "8cefc2b5bb47d8ead60fc6f8b8ffbc0bf3f9ce8d54d3a30f304435db4d3122b3",
+          "b8a8d5da2a20e6d3395f5a160483d5e4e780acdcd9f6cef91c8de9c6738cdcfa",
+          "c9b4f1105d9af3335e1b732d055dc13a84285b0cc65851f5ae9f3f23ca5fc2d9",
+          "b85fdf4a3119ea3a408e7f80b75b1474fc7fc44933a60b1305ef690e174e75f7",
+          "70af5dcde02a1a364e701e1f24d30f861b244d326c40d9a7c9950e8096316c8b",
+          "709f836a8fd94b44527fff9f1949bb7da29749af92d88b86a6868abefd4f6f2b",
+          "a38bd18b1cab4121d4bf87c1e73b464506e5b089255cc34e335f93eebdbe46e3"
+        ],
+        "ipv4": [
+          "103.40.114[.]214",
+          "103.40.114[.]210",
+          "103.40.114[.]211",
+          "103.40.114[.]212",
+          "103.40.114[.]213"
+        ],
+        "domain": [
+          "smallyu.us[.]ci",
+          "www.smallyu.us[.]ci"
+        ]
+      },
+      "links": [
+        "https://malwr-analysis.com/2026/12/09/a-multi-platform-rat-and-c2-framework-with-botnet-capabilities/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Fast (Loud) and Furious: ARTEX Intrusions Leave Behind a Noisy Trail",
+      "summary": "ARTEX is an LLM-driven open source pentesting framework, published on GitHub by developer \"Autumn-27\" in July, that builds a graph of discovered assets and explores multiple attack paths in parallel. Threat actors quickly adopted it, and the FBI warned that it lowers the bar to entry for low-skill actors running campaigns against organizations globally. Huntress SOC assessed ARTEX activity in at least four incidents since November 15, marked by very fast, high-volume command execution, such as 270 commands in under an hour. The attacks are also noisy, with repetitive test commands, nonsensical encoded PowerShell output, and SQL Server Agent job failures. Defenders can look for ARTEX-linked artifacts including zz-prefixed files, leaked intent IDs, artx-named files, and LLM delimiters. The report stresses that standard controls such as limiting internet-facing assets, patching, MFA, and network segmentation remain essential.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool",
+        "Cairn_tool",
+        "Pentagi_tool",
+        "Hexstrike_tool",
+        "Cyberstrikeai_tool"
+      ],
+      "software": [
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "Tomcat"
+      ],
+      "functions": [
+        "Write-Output"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "domain": [
+          "strandintelligence[.]com"
+        ],
+        "url": [
+          "hxxps://strandintelligence[.]com/blog/anatomy-of-artex-infrastructure-indicators-and-implications",
+          "hxxps://cloud.google[.]com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        ]
+      },
+      "links": [
+        "https://www.huntress.com/blog/detecting-artex-intrusions",
+        "https://github.com/jiwoochris/artex-global"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "HashiCorp GitHub Breach Exposes Keys Used to Publish Software",
+      "summary": "A breach disclosed by Aikido on December 7 exposed production and staging release-signing keys for HashiCorp's Terraform, Vault, Packer, and Consul, along with several tokens. On December 5, attackers used two HashiCorp bot accounts to push branches with malicious GitHub Actions workflows to 12 repositories, running credential-harvesting code on HashiCorp's own build runners. Secrets were exfiltrated from at least six repositories, and encoded values were used to slip past GitHub's log masking. The stolen material includes an Artifactory token, a Terraform Registry token, GitHub tokens, and a Vercel token tied to the developer portal. Aikido found no malicious code in release artifacts or the developer website as of its report, but signed releases should not be trusted until the keys are rotated. Neither HashiCorp nor IBM had issued a public statement at publication.",
+      "completeness": "Low",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Supply_chain_technique",
+        "Smuggling_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 6,
+      "software": [
+        "HashiCorp Vault",
+        "Vercel"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "ttps": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.secureblink.com/threat-feeds/hashi-corp-git-hub-breach-exposes-keys-used-to-publish-software/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "[\\][Operation Dark Poll: How APT10051 Used ZabLoader to Build a Hidden Mesh Network on Top of Zabbix\\]",
+      "summary": "Researchers describe ZabLoader, a previously unknown Linux backdoor orchestrator used by the threat group in a hidden mesh network inside a victim's segmented infrastructure. The malware injects its payloads into legitimate processes such as sshd, crond, and Zabbix components, using a shellcode injector that relies on ptrace. Its ZabTunnel component wraps encrypted traffic in Zabbix-style messages on the standard ports 10050 and 10051, so communications look like normal monitoring. Attackers abused the allowed Zabbix channels to cross network segmentation. Defenders should map process behavior to expected roles, watch for unexpected local IPC and ptrace activity, monitor systemd generators, and apply stricter monitoring to monitoring and management hosts.",
+      "completeness": "Low",
+      "threats": [
+        "Zabloader",
+        "Zabtunnel_tool",
+        "Zabbix_agent_tool",
+        "Jaxloader"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Zabbix",
+        "Unix",
+        "abbix co",
+        "Linux",
+        "abbix mo",
+        "abbix pr",
+        "bix agen"
+      ],
+      "algorithms": [
+        "chacha20"
+      ],
+      "functions": [
+        "select",
+        "accept"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://habr.com/ru/companies/pt/articles/1117360/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "QuickBooks Tech Support Scam Gives Attacker Persistent Access via Hidden Account",
+      "summary": "A phone-based tech support scam impersonating Intuit QuickBooks used a PIN-based LogMeIn Rescue session, elevated to SYSTEM, to install three custom tools branded \"QB Premium Support.\" The scammer used the session to stage a fake subscription renewal and created an additional user account in the victim's QuickBooks Online company. A Chrome extension, loaded in Developer Mode, hid that account from the Manage Users and Accountants pages so the victim would not notice it. The fake billing app, signed with a valid Microsoft Trusted Signing certificate, pushed victims toward card payments and e-signature agreements to deter chargebacks. Defenders should note that removing the endpoint tools does not remove the account access held at Intuit, so QuickBooks user lists must be audited directly.",
+      "completeness": "High",
+      "threats": [
+        "Tech-support-scam_kit_tool",
+        "Logmein_tool",
+        "Spear-phishing_technique"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 17,
+      "software": [
+        "QuickBooks",
+        "Chrome",
+        "Supabase",
+        "Windows Service",
+        "Vercel"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "hideRows",
+        "hideAccountantCount",
+        "Function"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.004",
+          "name": "Phishing: Spearphishing Voice",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1176.001",
+          "name": "Software Extensions: Browser Extensions",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1098.003",
+          "name": "Account Manipulation: Additional Cloud Roles",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1548.002",
+          "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1553.002",
+          "name": "Subvert Trust Controls: Code Signing",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564",
+          "name": "Hide Artifacts",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1087",
+          "name": "Account Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102",
+          "name": "Web Service",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "45c2031993c80d83727c8f9f2b4387e354adda84b94ae3c4d80e3ddc1b1065ac",
+          "82defebabd7f3d2fd18c6c90cbd7141302abc0118d1ca844f7d95729e958cf4d",
+          "fab4797ffcc5d7a06bec29298ebe41d2f0605375b0312d6a703e3f15a3b822af",
+          "b6388c1bf3a98aff4c58d1a9dff4030c49ba82be61d64b5113c075eebf3632a8",
+          "319b59afc903ab547516a6cd1e3ee65b258e1053d98395a82b19d3ef65c4edd4",
+          "bb0fe17bd6987ec56309479cc1acd550ac5f83159f6a0596e35793ece4b18c4a",
+          "d6ee32f302513eec72c656bd82dec65fd5beeff373cef3f827fc72c2dca8a596",
+          "f862c8a65a5927e7e1f2b5886958d7f37e8e086c605013ad07dbdfb1b9d0d718",
+          "0bf642bd6feb5f4945760f91b6728f4f4435c0ad235d16b71ad5a08710dfe861"
+        ],
+        "sha1": [
+          "01d1567b6bdf2f5a85b98fa065ffb0b849bfa3d7",
+          "c8f9fd413909ff7c3760d57deb20465eed8819e8"
+        ],
+        "domain": [
+          "support[.]me",
+          "supportmanager.vercel[.]app",
+          "clover[.]com",
+          "qbhelp.gmceltd[.]com",
+          "hqmjhwongtcvlojarsbm.supabase[.]co",
+          "owqzankmhocqvadnenyk.supabase[.]co",
+          "gmeltdus[.]com",
+          "secure.logmeinrescue[.]com"
+        ],
+        "url": [
+          "hxxp://support[.]me/",
+          "hxxps://support[.]me/",
+          "hxxps://secure.logmeinrescue[.]com/Customer/Code.aspx"
+        ],
+        "email": [
+          "l3support[@]intuit[.]com",
+          "l4support[@]intuit[.]com",
+          "l5escalations[@]intuit[.]com",
+          "test[@]gmeltd[.]com",
+          "nikhil[@]qbpremiumsupports[.]com",
+          "tech[@]qbpremiumsupports[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "ebb10d90-7984-5e4f-b1ea-d64732d6265c",
+          "title": "Executable Run Key Autostart Pointing to Drive Root with --agent Argument",
+          "attack": [
+            "T1547.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/ebb10d90-7984-5e4f-b1ea-d64732d6265c.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.huntress.com/blog/quickbooks-tech-support-scam"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Kimsuky Attacks Targeting Japanese Organizations in 2026",
+      "summary": "Kimsuky, a threat group, conducted attacks against organizations in Japan that JPCERT/CC observed in October 2026. The group sent spear-phishing emails with spoofed sender information containing links to a cloud storage service that hosted a compressed archive. The archive contained a shortcut file disguised with a PDF icon, which started a chained infection that downloaded scripts, displayed a decoy PDF, and added persistence through the Startup folder and a scheduled task. The final stage ran a PowerShell script that launched AnyDesk to give the attacker remote control of the system. Similar attacks have been reported in South Korea, and Kimsuky has also been seen abusing Chrome Remote Desktop, so defenders should watch for unauthorized remote access tools and suspicious file types.",
+      "completeness": "Medium",
+      "threats": [
+        "Spear-phishing_technique",
+        "Anydesk_tool"
+      ],
+      "geo": [
+        "South korea",
+        "Japanese",
+        "Japan"
+      ],
+      "software": [
+        "Task Scheduler",
+        "Chrome"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "6502bf0b73202c633b82513e13fa9654f8c5ac14a3b20aced73aaa437175b653",
+          "39479e33254781c0716f4a205676986d8c6242fa6e7846d31a8f3b75ea4f365a",
+          "322353355ad6d3adfc486ad268a630a6d160882c0ab2e76ea35a3907d4fab513",
+          "fc2d46b472354eeae5fa0731355b22e7a3e13b1bcaccf3a1af0b892e7b6950c3",
+          "72676932ca5fb1bfdf74b265479d16be53adb5f0a7e5798916da48c9fa2653a3",
+          "71a926da2998ea4052aafaf5a933858b193eae21c7a1d705ad4c233a827a1e39",
+          "7da540e25c30aa36d1c5187547c9c7b1cfd44f8c1aa09d1db6816b3f45167a5b",
+          "4b0ce33807da81f69dccb8d4c58456d3990b9fa5ee7c9a5c617e9880883c6d41",
+          "9dd4fee647b62d02ade742ee453f80d6ea8fadbbcdcb56991e332f417960c98e",
+          "50e2e8c73fb0329ac0ce26796fadff7d0270e419680ead7b66a729bc4ae36e11",
+          "7964a27511ee4d0c4ffe1921f59e9129be31caddef21bf0aa37d004c64936b2c",
+          "0f40af41fed8afa2cdf929137feda6adc693d1a7c48cd44396bde3a3130e46a8",
+          "b9ad79eaf7a4133f95f24c3b9d976c72f34264dc5c99030f0e57992cb5621f78"
+        ],
+        "ipv4": [
+          "103.65.234[.]235",
+          "103.77.242[.]187",
+          "13.140.166[.]117",
+          "160.187.147[.]119",
+          "85.155.224[.]121",
+          "124.46.130[.]180"
+        ],
+        "domain": [
+          "gitlab[.]com"
+        ],
+        "url": [
+          "hxxps://api.github[.]com/repos/bormanye/chseirfkks/",
+          "hxxps://api.github[.]com/repos/pcy55/asai/",
+          "hxxps://github[.]com/bormanye/chseirfkks/",
+          "hxxps://gitlab[.]com/kickball12/bahubali/"
+        ]
+      },
+      "links": [
+        "https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Hidden in Plain Sight: StormStealer’s MP4 Steganography Infection Chain",
+      "summary": "StormStealer is a Windows information stealer delivered through an infection chain that hides its payload inside a playable MP4 video. A malicious website serves obfuscated PowerShell that profiles the host, reports to Telegram, and installs an official Python 3.12.7 runtime from python[.]org. That Python worker downloads wp1.mp4 and extracts an XOR-encrypted, gzip-compressed executable from a uuid box that media players skip. The stealer targets browser credentials and cookies, 186 browser extension IDs, desktop cryptocurrency wallets, and password managers, and it exfiltrates data to a C2 server. The report notes that using trusted services and a valid video may evade controls based on file type or domain reputation.",
+      "completeness": "High",
+      "threats": [
+        "Stormstealer",
+        "Steganography_technique",
+        "Credential_harvesting_technique",
+        "Procmon_tool"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 8,
+      "software": [
+        "Telegram",
+        "Chrome",
+        "Cloudflare",
+        "url.ex",
+        "Process Explorer",
+        "Discord",
+        "Chromium",
+        "vivaldi",
+        "opera",
+        "operagx",
+        "have more..."
+      ],
+      "wallets": [
+        "metamask",
+        "rabby",
+        "solflare",
+        "trezor"
+      ],
+      "algorithms": [
+        "base64",
+        "xor",
+        "gzip",
+        "zip"
+      ],
+      "functions": [
+        "GetConsoleWindow"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1204",
+          "name": "User Execution",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1027.003",
+          "name": "Obfuscated Files or Information: Steganography",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.005",
+          "name": "Credentials from Password Stores: Password Managers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "a9d7a8a62c271f9c0de20dd056abc219952f0c31618877d60a47885e8650070a",
+          "031f6de77e27b282f11f74564acff3c64145315bfbac25820e822bdbeb97e03e"
+        ],
+        "ipv4": [
+          "13.143.167[.]42",
+          "196.251.122[.]23"
+        ],
+        "domain": [
+          "cloudflare2protection[.]com"
+        ],
+        "url": [
+          "hxxp://cloudflare2protection[.]com",
+          "hxxp://13.143.167[.]42/wp1.mp4"
+        ]
+      },
+      "detections": [
+        {
+          "id": "f875f5df-c5dd-5798-b87d-2c146226af0f",
+          "title": "Python Embedded Runtime Staged in Hidden Dot-Named LocalAppData Folder",
+          "attack": [
+            "T1059.006",
+            "T1105"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/f875f5df-c5dd-5798-b87d-2c146226af0f.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "ClickFix campaign targets crypto users with AI coding agent",
+      "summary": "Microsoft Threat Intelligence reported a ClickFix campaign targeting cryptocurrency users that uses a fake CAPTCHA to trick victims into pasting a PowerShell command into the Windows Run dialog. The command installs a malicious browser extension named PDF Viewer, which contains no PDF-rendering code, into Chrome, Edge, Brave, and Opera profiles. The extension can steal cookies and history, take screenshots, capture form data, and inject remotely supplied JavaScript into web pages. The campaign also abuses OpenCode, a legitimate AI coding agent, to run attacker-supplied prompts on the device and copy browser cookie databases for upload. An hourly scheduled task repeatedly reinstalls the components, so removing the extension alone is insufficient; defenders should also remove the AI task runner and scheduled task and assess exposed sessions or credentials.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Motw_bypass_technique"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 8,
+      "software": [
+        "Microsoft Defender",
+        "PDF Viewer",
+        "Chrome",
+        "PDFViewer",
+        "Google Chrome",
+        "Microsoft Edge",
+        "Opera",
+        "Windows Terminal",
+        "Microsoft 365",
+        "Office 365",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "zip",
+        "hmac"
+      ],
+      "languages": [
+        "powershell",
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1176.001",
+          "name": "Software Extensions: Browser Extensions",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1553.005",
+          "name": "Subvert Trust Controls: Mark-of-the-Web Bypass",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1056.003",
+          "name": "Input Capture: Web Portal Capture",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1074.001",
+          "name": "Data Staged: Local Data Staging",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "138386e8b4363a5fed9e2cb4a0614589241172633439c6f970abccc6b23eccd4",
+          "64cf02d9ee87bf0748fc8f7d9a6d7fb741e5f68c2644186c3bc29719decdc998",
+          "4066a01d6bd9119bc2f99812e2c9d4824d1679103686f5dc25f5bee66deda2ee",
+          "ba8ca9e5dd7a27baeef6eb94a08dd0ba8d8f8a01d945c987f656b53f522acd57",
+          "0d0ec67ee49d35e22089ec55abffb62ed4a86ef2d2941a87af5a315e2a581de7"
+        ],
+        "domain": [
+          "wln[.]ink",
+          "pt.macbookboost[.]pro",
+          "pt.macosboost[.]pro",
+          "c.doghodl[.]com"
+        ],
+        "url": [
+          "hxxps://wln[.]ink/u?id=",
+          "hxxps://wln[.]ink/i",
+          "hxxps://wln[.]ink/p"
+        ]
+      },
+      "detections": [
+        {
+          "id": "3f5cc1e9-5be6-58b7-8a5f-968153b65004",
+          "title": "Headless Browser with Remote Debugging Port and Junctioned User Data Dir via PowerShell",
+          "attack": [
+            "T1176.001",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/3f5cc1e9-5be6-58b7-8a5f-968153b65004.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Mops Stealer Wants Your \\~/.claude Folder: How to Detect It on Developer Machines",
+      "summary": "Mops Stealer, also tracked as RedHive Stealer, is a Windows infostealer that copies the entire .claude, .codex and .gemini folders from a victim's profile, along with browser credentials, crypto wallets and other sessions. Since July it has reached developers through trojanized Claude Code skills, fake GitHub repositories, a fake libcurl.dll, and more than 3,500 GitHub repositories mapped in late November. Its operators regularly change lures, domains and servers, but the install path, C2 ports and fixed WebSocket handshake recur across published analyses. Defenders should alert on RuntimeBroker*.exe under C:\\ProgramData\\Windows\\Microsoft and on outbound TCP 406, 408 and 1488. Recent Mops servers sit in AS211381 or AS214351. If Mops is found, treat every credential on the machine as stolen and reimage it.",
+      "completeness": "Medium",
+      "threats": [
+        "Mopsstealer",
+        "Redhivestealer",
+        "Anydesk_tool",
+        "Clickfix_technique",
+        "Uac_bypass_technique",
+        "Dll_hijacking_technique"
+      ],
+      "geo": [
+        "Poland"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "claude",
+        "codex",
+        "Claude Code",
+        "Telegram",
+        "Steam",
+        "Discord",
+        "Microsoft Defender",
+        "WinRAR",
+        "macOS",
+        "Linux",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "functions": [
+        "AIR",
+        "Get-MpPreference"
+      ],
+      "languages": [
+        "powershell",
+        "rust"
+      ],
+      "iocs": {
+        "sha256": [
+          "eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1",
+          "8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef",
+          "d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6",
+          "c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514",
+          "548bf4f4baf538e7edab61afa5d56aa0e7fd1b55c23dae3b0670b1a9a66d6a53",
+          "9cfbc29f6d8e2487da7a477186963b8c1074b506e1251902c00b87f027af6b3a",
+          "83923ae73da008cd76e3691a1c69e8214651c9cf43e2eee556f6226ca7df751b",
+          "1642a0625e7ad6aee69cf63925d0cbe6cd83db70135f4e7ea88f41d93642b624",
+          "ff565ac4db4e9f02a7a8a3d584d8c2400ad668805f4cc0859a005ba7ea8277db",
+          "ed5534e1f7b1a5e3e96ba4ab19688a4bca0d9ab545ca5cb5eb2b183023eda32c",
+          "086db5a20f134eeda44f00241dec9c27d71b3b744ba4a9bbd573d3cf32053955"
+        ],
+        "ipv4": [
+          "145.63.134[.]94",
+          "45.91.202[.]47",
+          "89.105.213[.]118",
+          "196.251.122[.]57",
+          "192.162.199[.]167"
+        ],
+        "domain": [
+          "gitrm[.]sbs",
+          "mops[.]to",
+          "mopsikimilie[.]cc",
+          "mopsteam[.]cc",
+          "moooooooooooops[.]cv",
+          "lavlavlavlavlavlav.duckdns[.]org",
+          "gitview[.]sbs",
+          "viewgit[.]sbs",
+          "gitsl[.]xyz",
+          "promptreel.xo[.]je"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b2e8b078-aacc-56d2-a201-5305385d45e9",
+          "title": "RuntimeBroker Executable Created in ProgramData Windows Microsoft Folder",
+          "attack": [
+            "T1036.005",
+            "T1547.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/b2e8b078-aacc-56d2-a201-5305385d45e9.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Agentic AI framework drives web application attack",
+      "completeness": "Medium",
+      "threats": [
+        "Lolbin_technique",
+        "Godpotato_tool",
+        "Printspoofer_tool",
+        "Acunetix_tool",
+        "Cyberstrikeai_tool",
+        "Cairn_tool",
+        "Strix_tool",
+        "Hermes_tool"
+      ],
+      "geo": [
+        "Chinese",
+        "Asia"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Azure App Service",
+        "Component Object Model",
+        "Windows Print",
+        "Windows Print Spooler",
+        "MSSQL"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack",
+        "https://github.com/oritera/Cairn",
+        "https://github.com/itm4n/printspoofer",
+        "https://github.com/BeichenDream/GodPotato"
+      ]
+    }
+  }
+]
