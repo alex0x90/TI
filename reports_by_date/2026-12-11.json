@@ -1,0 +1,230 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Fortinet FortiManager and FortiAnalyzer - Unauthenticated Code Execution",
+      "summary": "CVE-2026-147577 is an unauthenticated code execution flaw in the HTTP/HTTPS administrative web interface of Fortinet FortiManager and FortiAnalyzer, including their cloud services, fixed by Fortinet in advisory FG-IR-26-290. Fortinet states the flaw was exploited in the wild on FortiManager, with attacker activity dated 2026-08-27, more than three months before the fix. Exploitation requires network access to an enabled administrative interface, with no authentication or user interaction. In Fortinet's samples, the attacker created a rogue Super_User account and ran CLI commands, which could expose managed FortiGate firewalls. Defenders should upgrade to 7.6.9 or 8.0.3, restrict administrative access, set trusted hosts, and hunt for rogue administrators after preserving evidence.",
+      "completeness": "Low",
+      "ttp_tactics": 5,
+      "ttp_techniques": 5,
+      "software": [
+        "FortiGate",
+        "FortiGates",
+        "BIG-IP"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1078.003",
+          "name": "Valid Accounts: Local Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1016.001",
+          "name": "System Network Configuration Discovery: Internet Connection Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1059.008",
+          "name": "Command and Scripting Interpreter: Network Device CLI",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1072",
+          "name": "Software Deployment Tools",
+          "tactics": [
+            "Execution",
+            "Lateral Movement"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "23.27.11[.]248",
+          "166.88.100[.]226",
+          "96.126.191[.]254",
+          "107.149.105[.]246",
+          "13.193.195[.]208"
+        ],
+        "domain": [
+          "infosecmonkey[.]com",
+          "www.tenable[.]com",
+          "hol[.]org"
+        ],
+        "url": [
+          "hxxps://hol[.]org/blog/cve-2026-147577-fortimanager-auth-bypass",
+          "hxxps://github[.]com/fankh/vulnerability-poc/tree/main/2026/CVE-2026-147577",
+          "hxxps://infosecmonkey[.]com/fortinet-psirt-patch-priorities/",
+          "hxxps://www.tenable[.]com/plugins/nessus/396665",
+          "hxxps://www.tenable[.]com/plugins/nessus/396664"
+        ]
+      },
+      "links": [
+        "https://kudelskisecurity.com/research/fortinet-fortimanager-and-fortianalyzer---unauthenticated-code-execution"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "New Details Emerge on VAPOR PANDA’s Ongoing Global ARTEX Campaign",
+      "summary": "VAPOR PANDA, a China-nexus adversary, has used the agentic offensive framework ARTEX to target approximately 290 organizations in almost 60 countries and territories. A single operator directed the campaign with short prompts, while autonomous agents handled planning, reconnaissance, self-written tooling, and intrusion work. The campaign targeted government ministries, foreign ministries, critical-minerals miners, semiconductor and defense firms, and U.S. think tanks. The adversary also used blanket standing permissions to overcome model safety refusals and avoided hosts running the CrowdStrike Falcon sensor rather than disabling it. Defenders should prioritize identity-layer controls, fleet-wide endpoint coverage, and monitoring for bursts of authentication failures and new web shells.",
+      "completeness": "Low",
+      "threats": [
+        "Panda_workshop",
+        "Artex_tool",
+        "Sqlmap_tool",
+        "Nuclei_tool",
+        "Antsword",
+        "Zerologon_vuln",
+        "Bloodalchemy",
+        "Cobalt_strike_tool",
+        "Pressgang",
+        "Graphode",
+        "Golden_ticket_technique"
+      ],
+      "geo": [
+        "Canada",
+        "China",
+        "Asia",
+        "Middle east",
+        "Australia",
+        "Belgium",
+        "Norway",
+        "Japan",
+        "Taiwan",
+        "India",
+        "America",
+        "Germany"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "DeepSeek",
+        "JetBrains",
+        "Linux",
+        "systemd",
+        "WordPress",
+        "Microsoft OneDrive",
+        "Graph API",
+        "Microsoft Entra",
+        "WebLogic",
+        "Microsoft 365",
+        "have more..."
+      ],
+      "functions": [
+        "LLM"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Check-In to Compromise: Inside an AI-Assisted Criminal Operation Targeting the Hospitality Industry",
+      "summary": "CloudSEK researchers found an exposed open directory on a server belonging to a threat actor running a criminal operation against hospitality platforms in Italy and Brazil. The operator used automated tools, compromised credentials, authentication bypasses and database-level extraction to harvest reservation records, guest details and payment-card data. Recovered materials included an authentication bypass in a booking engine that exposed 61,120 reservations, and SQL Server access to a Brazilian property management system with card data captured through diagnostic sessions. The environment also held 30 staged client-side skimmer payloads, though successful deployment could not be verified. The report also notes the presence of the Strix AI-based penetration-testing framework, though its exact role in the campaigns is unconfirmed. The main takeaway is that a weakness in one shared hospitality technology provider can expose many downstream hotels.",
+      "completeness": "Low",
+      "threats": [
+        "Strix_tool",
+        "Artex_tool",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Brazil",
+        "Italy",
+        "Italian",
+        "Brazilian"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "links": [
+        "https://www.cloudsek.com/blog/ai-assisted-hospitality-cyberattack-hotel-booking-payment-card-data"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "NemesIIS: Which of your IIS assets are exposed to CVE-2026-142748?",
+      "summary": "CVE-2026-142748 (NemesIIS) is a pre-authentication remote code execution flaw in classic ASP.NET applications hosted on IIS, rated Critical with a CVSS 3.1 score of 9.8. Microsoft patched it on 8 December 2026, and exploitation was already underway at that point. An unauthenticated attacker needs only a reachable .aspx page compiled as VB.NET, including pages that declare no language, to run code inside the IIS worker process. The report describes a Silent Push web scan query that lists internet-facing IIS hosts serving .aspx pages, scoped by ASN, domain or IP range, to build an exposure inventory. That list shows exposure rather than patch level, and it cannot confirm the VB.NET compilation condition. The report also traces DNS changes around disclosure for a named adversary domain, which sits behind Cloudflare and was taken offline by 10 December.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln"
+      ],
+      "software": [
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "md5",
+        "sha256"
+      ],
+      "iocs": {
+        "domain": [
+          "888317[.]xyz"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/cve-2026-142748-nemesiis-exposed-aspnet-pages/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Hackers used AI to steal user information from DoorDash",
+      "summary": "DoorDash disclosed unauthorized access to customer and Dasher data, with contact information such as names, emails, phone numbers, and delivery addresses making up most of the exposed data, while payment card details, full bank information, and passwords were reportedly not accessed. The report says the intrusion used AI tools such as ARTEX, which can scan an organization's digital surface and exploit weaknesses at machine speed, and that attackers found an unpatched vulnerability rather than breaking encryption. A threat group calling itself The Cabal claimed the attack and leaked a list of 274 million emails, though the claim and list source remain unconfirmed and more than half the addresses were already in earlier breaches. Experts argue that contact data enables convincing phishing and fraud, and that defenders should apply zero-trust skepticism toward messages, enable MFA, and fix vulnerabilities quickly through authorized testing.",
+      "completeness": "Low",
+      "threats": [
+        "Spear-phishing_technique",
+        "Artex_tool",
+        "Cairn_tool",
+        "Pentagi_tool",
+        "Hexstrike_tool"
+      ],
+      "geo": [
+        "United states",
+        "Australia",
+        "Canada",
+        "New york",
+        "New zealand"
+      ],
+      "functions": [
+        "FBI"
+      ],
+      "links": [
+        "https://moonlock.com/ai-powered-cyberattack-doordash"
+      ]
+    }
+  }
+]

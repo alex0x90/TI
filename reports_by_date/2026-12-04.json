@@ -255,5 +255,139 @@
         "https://rogueauthority.org/personaquest-lnk-clickup-backdoor"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-04",
+      "title": "Black-Eris Ransomware Operations and Its Growing Focus on Data Driven Extortion",
+      "summary": "Black-Eris is an emerging extortion-first group that operates a Tor leak site and recruits affiliates, with encryption described as optional and not observed. Its only listed victim is a Saudi Arabian hospital, for which it claims 9 TB of clinical, identity and infrastructure data. A proof archive shows endpoint, network and storage visibility, supporting claimed access breadth but not the stated volume. When negotiations fail, affiliates can move cases to a public sale, and the group advises victims to split large payments. Initial access and tooling remain unconfirmed. Defenders, especially in healthcare, should prepare for data-theft extortion, close endpoint coverage gaps, and protect backups.",
+      "completeness": "Medium",
+      "geo": [
+        "Saudi arabia",
+        "Saudi arabian"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 6,
+      "software": [
+        "Telegram",
+        "Telegram c",
+        "ESXi"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "ttps": [
+        {
+          "id": "T1650",
+          "name": "Acquire Access",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1039",
+          "name": "Data from Network Shared Drive",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "0f8294c19373403d5c64d73f4c29ec7c10d038142b1906f45a54f76b3c75fde6"
+        ],
+        "domain": [
+          "storage[.]to"
+        ]
+      },
+      "links": [
+        "https://cyberxtron.com/resources/blogs/black-eris-ransomware-operations-and-its-growing-focus-on-data-driven-extortion--8435"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-04",
+      "title": "The GoLibs Front: Six Go Libraries, One Backdoored base58",
+      "summary": "A backdoored Go module, golibs[.]io/base58, was published on 2026-12-03 by a two-day-old GitHub organization called base-encode, alongside five unmodified clones of trusted Go libraries meant to lend credibility. The base58 package is a fork of mr-tron/base58, which 1,038 modules import, and it hides a dropper in its decode path that triggers only for strings of 30 characters or fewer. When triggered, it unpacks an encrypted archive and runs it with the caller's input as the decryption key, so the second stage stays hidden unless the attacker supplies the correct string. The malicious payload runs only where the Go toolchain is installed, such as developer workstations and CI runners. The report links the design to earlier Graphalgo-attributed packages, and defenders should audit module graphs for both module paths, check for alphabet.a and GOENC1 markers, and rotate credentials on hosts that ran short decodes.",
+      "completeness": "Low",
+      "threats": [
+        "Dead_drop_technique"
+      ],
+      "software": [
+        "Slack",
+        "Unix",
+        "Outlook"
+      ],
+      "crypto": [
+        "arbitrum",
+        "bitcoin",
+        "ethereum"
+      ],
+      "algorithms": [
+        "aes-256-gcm",
+        "sha256",
+        "curve25519",
+        "base62",
+        "base58",
+        "zip"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "62c0ff85dfbc03a5b345ea28e26dba53857c06b78c88f18ed90cb21f76e8dadc",
+          "5a695ace0b649484425b7b4cb74906b295fc5500516010d58c93127e40e8d2a9",
+          "6ea28e3b32d14c5de30a5983b82f4a00d64be57050fb300755c1df5f185bb7ca",
+          "e97c827c92e7fa9428a8d02ccf80ed59ba5290977a0db58b07c2638cd4c25852",
+          "bd0f2636e00fe3e440ae08aa0fa7c3c8f8821ceb374d54c0eebaefe6bf9de216",
+          "4a37d47ab85f037c14eaa942496e217eeed51644cef864732819ac6653401343",
+          "ac58c00ea35c91ced5851836353c8d046f1e8793ac093750fed201c4898f26e3",
+          "7ba7e1bf04d9dbf3bec687fb93defdb7c84716512bf6ed314d41e1ce668d5b26",
+          "c823577280dadf99731298f83444c96094b3a1985e0f26b4ecdcf928cab9e067",
+          "461a7706b375d96571ccef741da7da782b45e6c468588d48169acb2e3618154f",
+          "7599942c2ce6bfa19f1d98a44de16c66133553929e5026ae2e139b82c7f50f67"
+        ],
+        "domain": [
+          "golibs[.]io",
+          "pkgscan[.]dev"
+        ]
+      },
+      "links": [
+        "https://yeethsecurity.com/blog/2026-12-04-Golibs-Base58-Go-Module-Backdoor",
+        "https://pkgscan.dev/pkg/golang/github.com/base-encode/base58@v1.3.3",
+        "https://pkgscan.dev/pkg/golang/github.com/base-encode/base58@v1.4.1",
+        "https://pkgscan.dev/pkg/golang/github.com/base-encode/base58@v1.4.0"
+      ]
+    }
   }
 ]

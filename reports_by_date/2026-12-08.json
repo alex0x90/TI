@@ -1256,5 +1256,129 @@
         "https://github.com/BeichenDream/GodPotato"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "LawfulRAT: a Rust-based macOS RAT that labels its remote control sessions as lawful support",
+      "summary": "LawfulRAT is a Rust-based macOS remote access trojan and infostealer disguised as a TradingView-branded installer distributed as an unsigned disk image. It installs persistence through a LaunchAgent, a shell profile line, global Git hooks, and a repair job that restores the components if removed. Its second-stage agent connects through a Cloudflare-fronted WebSocket to a mutually authenticated hub and waits for operator commands. The report describes capabilities including credential and wallet theft, clipboard address replacement, keylogging, and hidden virtual display and browser control for working inside a victim's session. Defenders should note that the report identifies the \"com.apple.updateservice\" naming and the lack of a Developer ID signature as distinguishing traits.",
+      "completeness": "Medium",
+      "threats": [
+        "Lawfulrat",
+        "Macc_stealer",
+        "Amnesia_stealer",
+        "Launchagents_tool",
+        "Hvnc_tool"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "macOS",
+        "TradingView",
+        "Gatekeeper",
+        "Mac OS",
+        "Cloudflare",
+        "Chromium",
+        "Chrome",
+        "Microsoft Edge",
+        "Opera",
+        "Opera GX",
+        "have more..."
+      ],
+      "wallets": [
+        "trezor",
+        "electrum",
+        "bitcoincore",
+        "wassabi",
+        "daedalus",
+        "zcash",
+        "metamask"
+      ],
+      "crypto": [
+        "monero",
+        "dogecoin",
+        "litecoin",
+        "ethereum"
+      ],
+      "algorithms": [
+        "zip",
+        "xor",
+        "sha256"
+      ],
+      "languages": [
+        "applescript",
+        "javascript",
+        "rust"
+      ],
+      "iocs": {
+        "domain": [
+          "support.serevantaitalio[.]pro"
+        ]
+      },
+      "links": [
+        "https://www.jamf.com/blog/lawfulrat-macos-rat/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "Pavin’ the way for a Snappy Arrival: Unmasking a new PavinLoader variant",
+      "summary": "PavinLoader, a .NET loader previously seen in ClickFix campaigns, has a new variant that delivers the SnappyClient (SilabRAT) C2 implant, which was previously usually delivered by HijackLoader. The chain begins with a trojanized Iced.dll executed through MSBuild proxy execution, using a renamed MSBuild executable and a .csproj file, and the infection vector remains unconfirmed, though ClickFix and malvertising are possibilities. The new variant adds ArmDot protection, HeavensGate, and indirect call obfuscation, and it retrieves payloads through a network-based downloader instead of EtherHiding. Later stages use Anti-VM checks, an LZMA-compressed DLL download, and a scheduled task for persistence, with copies placed under sihost directories and an in-memory loader that runs SnappyClient. The report notes that the infrastructure overlap with HijackLoader does not establish definitive attribution.",
+      "completeness": "Medium",
+      "threats": [
+        "Pavinloader",
+        "Snappyclient",
+        "Silabrat",
+        "Hijackloader",
+        "Clickfix_technique",
+        "Heavens_gate_technique",
+        "Etherhiding_technique"
+      ],
+      "geo": [
+        "Netherlands"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "VirtualBox",
+        "QEMU",
+        "Xen",
+        "Hyper-V",
+        "Windows registry",
+        "Windows Scheduled Task",
+        "Microsoft Defender"
+      ],
+      "algorithms": [
+        "xor",
+        "base64",
+        "lzma"
+      ],
+      "functions": [
+        "GetDelegateForFunctionPointer"
+      ],
+      "iocs": {
+        "domain": [
+          "fepomviemp[.]cfd"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8c3b64c6-4a99-5663-82f0-ca073caeaaa8",
+          "title": "Renamed MSBuild Executing Project File From User-Writable Sihost Directory",
+          "attack": [
+            "T1127.001",
+            "T1036.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-08/8c3b64c6-4a99-5663-82f0-ca073caeaaa8.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.gdatasoftware.com/2026/12/38525-pavinloader-variant-snappyclient",
+        "https://github.com/icedland/iced"
+      ]
+    }
   }
 ]

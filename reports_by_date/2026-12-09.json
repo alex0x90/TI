@@ -1194,5 +1194,1557 @@
         "https://gbhackers.com/lawfulrat-malware-attack/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "NESTLE: TARGETED BY EMPERADOR & THE CABAL RANSOMWARE",
+      "summary": "Nestlé was listed on the data leak sites of two ransomware-linked groups, Emperador and The Cabal, in December 2026. The Cabal released a partial 369MB sample, and Emperador's sample, which the report says mirrors it, holds more sensitive data, with a full 17GB leak scheduled for later. The leaked material includes employee and guest directory records, customer PII, internal chat and procurement files, and payment-platform JWT logs. Researchers also reported findings showing unauthenticated NestPay portal endpoints exposing secret inventories, AppConfig write access, and payment telemetry. Defenders should authenticate those endpoints, rotate exposed secrets, and stop logging PII and tokens. The report also advises against paying the ransom.",
+      "completeness": "Low",
+      "threats": [
+        "Emperador",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Germany",
+        "Georgia",
+        "Canada",
+        "Cameroon",
+        "Bahrain",
+        "Morocco",
+        "Ecuador",
+        "Asia",
+        "Australia",
+        "Nigeria",
+        "Nicaragua",
+        "Egypt",
+        "Sweden",
+        "Romania",
+        "Hungary",
+        "Czechia",
+        "Denmark",
+        "India",
+        "Jordan",
+        "Chile",
+        "Belarus",
+        "Mexico",
+        "Austria",
+        "South africa",
+        "Panama",
+        "Peru",
+        "Brazil",
+        "Latin america",
+        "Bolivia",
+        "Estonia",
+        "Indonesia",
+        "France",
+        "Philippines",
+        "Ukraine",
+        "Colombia",
+        "Vietnam",
+        "Poland",
+        "Netherlands",
+        "Lebanon",
+        "Bulgaria",
+        "Japan",
+        "Spain",
+        "Guatemala",
+        "China",
+        "Venezuela",
+        "Dominican republic",
+        "Africa",
+        "Italy",
+        "Israel",
+        "Argentina",
+        "Malaysia",
+        "Middle east",
+        "Saudi arabia",
+        "Thailand",
+        "Russia",
+        "Hong kong",
+        "Sri lanka",
+        "Greece",
+        "Switzerland",
+        "Bangladesh",
+        "Ghana"
+      ],
+      "software": [
+        "Microsoft Entra",
+        "Unix",
+        "SALESFORCE",
+        "Gmail",
+        "ProtonMail",
+        "Outlook",
+        "Azure AD"
+      ],
+      "algorithms": [
+        "sha256",
+        "hmac"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "ced20fcb55f32063feae148001135991dcfb12bf9e5e7a12a45d50a98c7cfc88"
+        ],
+        "domain": [
+          "nestle[.]com",
+          "itecor[.]com",
+          "itecor[.]ch",
+          "wyethnutrition[.]com",
+          "nestle-waters[.]com"
+        ]
+      },
+      "links": [
+        "https://theravenfile.com/2026/12/09/nestle-targeted-by-emperador-the-cabal-ransomware/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities",
+      "summary": "The CrowdStrike report describes three intrusions between October 4 and October 9, 2026, against Apereo CAS, an open-source single sign-on solution widely used in enterprises, all carried out with LLM-assisted workflows. The likely initial vector was an unauthenticated Spring Expression Language injection flaw with no assigned CVE, which made it harder for scanners and patch programs to detect or prioritize. The threat actor's activity showed rapid, adaptive behavior with pauses and strategic pivots, suggesting a human-guided agentic attack rather than a purely manual or fully autonomous one. Operational tooling differed substantially across the three cases, which complicated attribution, and the actor relied heavily on living-off-the-land techniques that reduced the effectiveness of signature- and IOC-based detection. Follow-on activity included credential harvesting and lateral movement, consistent with initial access broker operations, and CrowdStrike does not currently attribute the activity to a named adversary.",
+      "completeness": "Medium",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Jshell",
+        "Kerberoasting_technique"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "Alpine",
+        "BusyBox",
+        "Docker",
+        "Kubernetes",
+        "Microsoft Defender",
+        "Active Directory",
+        "sudo",
+        "Ubuntu",
+        "openssl",
+        "have more..."
+      ],
+      "algorithms": [
+        "ed25519",
+        "base64",
+        "zip",
+        "sha256"
+      ],
+      "functions": [
+        "defineClass"
+      ],
+      "languages": [
+        "java",
+        "groovy",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b"
+        ],
+        "ipv4": [
+          "84.75.40[.]95"
+        ],
+        "domain": [
+          "apereo.github[.]io",
+          "www.apereo[.]org"
+        ],
+        "url": [
+          "hxxps://www.apereo[.]org/programs/software/cas",
+          "hxxps://apereo.github[.]io/2026/09/08/vuln/",
+          "hxxps://github[.]com/Markakd/Container_escape/tree/master/pocs/CVE-2026-52910"
+        ]
+      },
+      "links": [
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Access granted: Backstage at an ARTEX financial campaign",
+      "completeness": "High",
+      "threats": [
+        "Artex_tool",
+        "Adaptixc2_tool",
+        "Credential_harvesting_technique"
+      ],
+      "geo": [
+        "Malaysia",
+        "Middle east",
+        "China",
+        "Vietnam",
+        "Africa",
+        "Indonesian",
+        "Asian",
+        "Philippines",
+        "Asia",
+        "Thailand"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 18,
+      "software": [
+        "Linux",
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "MySQL"
+      ],
+      "algorithms": [
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "languages": [
+        "c_language",
+        "javascript",
+        "python",
+        "php"
+      ],
+      "links": [
+        "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign",
+        "https://github.com/Adaptix-Framework/AdaptixC2"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "2026: The Year of AI Slop",
+      "summary": "Proofpoint's report finds that AI use by threat actors is widespread but often produces sloppy results rather than more effective attacks. Campaigns tagged as using AI content had a 0.35% click rate, compared with 0.79% for campaigns overall. The report uses TA4903, a credential phishing and business email compromise actor, as a central example, noting that its AI-assisted kits and lures contain errors such as broken QR codes, empty email bodies, and a default \"Acme Corp\" template in PDFs. Commodity malware from TA4922 and a BlueMoon exploit chain used by Chinese state-sponsored actors also showed AI-linked artifacts alongside obvious mistakes and noisy post-exploitation activity. The report concludes that attack types have changed little, so defenders should focus on fundamentals such as patching, user training, and supply chain security.",
+      "completeness": "Low",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Device_code_phishing_technique",
+        "Eviltokens_tool",
+        "Bec_technique",
+        "Mediocre",
+        "Emotet",
+        "Spark_rat",
+        "Bluemoon_exploitkit",
+        "Artex_tool",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "America",
+        "Middle east",
+        "Chinese",
+        "Iran",
+        "Asia",
+        "Africa",
+        "Spain"
+      ],
+      "software": [
+        "Cloudflare",
+        "Telegram",
+        "Chrome",
+        "Chromium",
+        "curl",
+        "Unicorn",
+        "Vercel"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "links": [
+        "https://www.proofpoint.com/us/blog/threat-insight/2026-year-ai-slop"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Supply Chain Compromise Backdoors Six WP connect Plugins, Blocked by WordPress.org’s Release Hold",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "WordPress",
+        "Brevo"
+      ],
+      "algorithms": [
+        "xor"
+      ],
+      "functions": [
+        "sync",
+        "__airwp_exec",
+        "eval",
+        "exec"
+      ],
+      "languages": [
+        "php"
+      ],
+      "links": [
+        "https://www.wordfence.com/blog/2026/11/supply-chain-compromise-backdoors-six-wp-connect-plugins-blocked-by-wordpress-orgs-release-hold/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "One Breach, Two Victims: Emperador Ransomware Group Pivots to Sister Company",
+      "summary": "Emperador is a new ransomware operation tracked by Symantec as Imperialis, active since at least August 2026 with over 60 claimed victims, mostly centered in Asia in the investigated cases. In one intrusion, attackers breached a financial institution and used it to reach an affiliated high-tech manufacturer under the same corporate group. Four days before deploying ransomware, they tested credentials from the first network against the second company's VPN and firewall management logins. The group used SystemKiller, a custom BYOVD tool extending the public DefenderKiller project, to terminate security software from at least 30 vendors. Encryption at both organizations was scheduled to occur simultaneously, highlighting risks from shared administrator credentials and remote access across corporate groups.",
+      "completeness": "Medium",
+      "threats": [
+        "Emperador",
+        "Defenderkiller_tool",
+        "Byovd_technique",
+        "Shadow_copies_delete_technique",
+        "Junk_code_technique",
+        "Smbexec_tool",
+        "Wmiexec_tool",
+        "Atexec_tool",
+        "Passthehash_technique",
+        "Bitsadmin_tool",
+        "Netbird_tool",
+        "Chisel_tool",
+        "Impacket_tool",
+        "Remcom_tool",
+        "Av-killer"
+      ],
+      "geo": [
+        "Asia",
+        "Kazakhstan",
+        "Azerbaijan",
+        "Turkmenistan",
+        "Uzbekistan",
+        "Russian",
+        "Kyrgyzstan",
+        "Tajikistan",
+        "Belarus",
+        "Russia",
+        "Chinese",
+        "Georgia",
+        "Moldova",
+        "Armenia",
+        "Ukraine"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Microsoft Defender",
+        "Windows firewall",
+        "Huorong",
+        "Cloudflare",
+        "GlobalProtect",
+        "PAN-OS",
+        "FileZilla",
+        "Jenkins",
+        "Zabbix",
+        "PsExec",
+        "have more..."
+      ],
+      "crypto": [
+        "monero",
+        "bitcoin"
+      ],
+      "algorithms": [
+        "xor",
+        "chacha20",
+        "fnv-1a"
+      ],
+      "languages": [
+        "rust",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "46e1dbba4a2fecc48c5f9208b7af92fb37f5fa2f15a81a82c10b2ea79c838c09",
+          "697ee40f82162ad7564b783b448d5a5dfcc15831de33cddd259a06b87486e37e",
+          "bda90aee9f42ba50180dba54da51ca2ef626827c04098b327dbfd0f7ef9a1499",
+          "f08ebe99b6231af171634a818528d5c5a5ea905168b0a9abfed45d11076ba5c5",
+          "3ff95641a592d3e22361b6ebf3961eb05003dc1405429c2f35fe9c2c576665aa",
+          "d336264a61c9931a4309b195b7c438884b3bdb367387ccd9970eb2b8760eda29",
+          "e7ab5096638ae37fd4aff9fd88246545dc0114c2cfe196315cad697ab266f209",
+          "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645",
+          "67efd370b6507d86faccc5dc1e7cae5a292c0bd9d233d057270ab42d1eebd834",
+          "86270d5238e50291a0d7eee02f8b0ca7d5f46acb12e19193276fbe84be3835e0",
+          "e548f29d613f1122e3825f9c7df1b9d737ba8762b1601b4cd87712dc7e50174b",
+          "e788f829b1a0141a488afb5f82b94f13035623609ca3b83f0c6985919cd9e83b",
+          "0341ea3547026e11c08588cb4b9b6dc9169addc68a593ade7beba57c8a6d9d96",
+          "9cd466213a2b2e34bc2383376513c029214564965d4a5697aac73a7c7b2c87e5",
+          "09077c552fa94b02c9396b9a2fefa4b8051688b8c6e7b1c22e3ffebd61451444",
+          "347af99d39406f413365f48e25040a46c6df2da6cba7374b87de9450d2fdd704",
+          "d26e18cff41a2da66930608ff32af38d32ec9a394e5c26c453167b2a74d7be57",
+          "a31004863e9a8bcf57cdf3a9a235053b23a4698969554f423715a96d99e1312c",
+          "f854c1ff1d5054cb776f868fd7bde05ea1ae9cbc172d47692a2c29bd4cc45ade",
+          "181485298c81ea3f7ae87bb6ed21cb7332095ec61f0564d87c898afaf6ebed30",
+          "224855163fdea724362aa6662ae326219e8259966f2cc7e505441d5c6132992e",
+          "a1af2240f36f98a03ae1a0640dda065053145f16f74f75bc37d6927f33d5bea7",
+          "863efda421830bdbead4d1ca075a81a1b7f7a2aca4b66cac4fa56631c6859402",
+          "3c52d148996a9e666b1906fbb85f7d4690aae8126c1af9d012f56ecb53e90522",
+          "91fe3f9a08edccae401f318bdfcca90b1307cd72b9652ba2f925af786c0e1ed6",
+          "a721db30b9d6df796aa3249aca6e0990da66d9b9da93b8d04c1e6621ec6a68f3",
+          "f9f16a36f2c13b6764aaee0ce8b71fdfd7f277f1501cdaddc729493dafe2fb1f",
+          "65ec3a21ec039f2c9bf6593eebf4332549650fb53c00281d9629ec3bf706c445"
+        ]
+      },
+      "detections": [
+        {
+          "id": "ac1a0829-a876-5468-99f1-858c7fa1e228",
+          "title": "Scheduled Task Created as SYSTEM Running Binary from Windows Temp Subfolder",
+          "attack": [
+            "T1053.005",
+            "T1486"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/ac1a0829-a876-5468-99f1-858c7fa1e228.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate",
+        "https://github.com/redteamfortress/DefenderKiller"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Recent Trends and Tactics of Agentic AI Attacks",
+      "summary": "Unit 42 tracked more than 10 campaigns between July and September 2026 in which attackers used autonomous AI agents to speed up intrusions, compressing the attack lifecycle to hours. The campaigns targeted government, logistics, hospitality, manufacturing, agriculture and education organizations, and every one gained initial access through web shells on vulnerable web applications. A human operator typically set objectives and handed off to the agent, which ran hundreds of unique commands in minutes, adapted when techniques failed, and used known open-source tools and CVEs. The agents left fingerprints such as section headers, chain-of-thought comments and Base64-encoded payloads, and some probed or evaded security products. Defenders should hunt for these artifacts and expect rapid, cross-platform compromise.",
+      "completeness": "High",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Supply_chain_technique",
+        "Nmap_tool",
+        "Nikto_tool",
+        "Masscan_tool",
+        "Nuclei_tool",
+        "Copyfail_vuln",
+        "Pwnkit_tool",
+        "Cyberstrikeai_tool",
+        "Gsocket_tool"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "NGINX",
+        "nessus",
+        "Microsoft Defender",
+        "Microsoft Defender for Endpoint",
+        "cURL"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "powershell",
+        "php",
+        "python"
+      ],
+      "iocs": {
+        "ipv4": [
+          "204.194.54[.]240",
+          "150.242.254[.]199",
+          "206.123.152[.]217",
+          "38.253.224[.]12"
+        ],
+        "domain": [
+          "webhook[.]site"
+        ]
+      },
+      "detections": [
+        {
+          "id": "2cf0c9b7-f98c-5d48-b2ca-b653ab2e7199",
+          "title": "IIS Worker Process Spawning Shell With Base64 Decode or Encoded Command",
+          "attack": [
+            "T1505.003",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/2cf0c9b7-f98c-5d48-b2ca-b653ab2e7199.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+        "https://github.com/AIPentest/CyberStrikeAI/blob/main/README.md",
+        "https://github.com/notselwyn/cve-2024-1086",
+        "https://github.com/xeloxa/copyfail-exploit"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Microsoft .NET Framework ASP.NET Runtime Compilation Code Injection Leading to Unauthenticated RCE - Actively Exploited",
+      "summary": "NemesIIS (CVE-2026-142748) is a code-injection flaw in the ASP.NET runtime compilation pipeline of Microsoft .NET Framework that lets an unauthenticated attacker run code on the server with the web application's permissions. A single specially crafted HTTP request can trigger it, with no user interaction required. Researchers report that default IIS installations with ASP.NET enabled are exploitable, and that products such as Exchange, WSUS, SharePoint and RD Web Access may be in scope. Exploitation began within hours of the fix and is widespread, with Huntress counting 2,261 affected hosts by 2026-12-10. The CVE is in CISA's KEV catalog with a due date of 2026-12-12. Defenders should install the December 2026 .NET Framework update, restart affected servers, and prioritize internet-facing IIS hosts.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Lolbin_technique"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 4,
+      "software": [
+        "Microsoft Exchange",
+        "Microsoft Exchange Server",
+        "Azure App Service",
+        "NET Framework",
+        "NET Core",
+        "OpenAI",
+        "Mastodon",
+        "Firefox",
+        "Cloudflare",
+        "Nessus",
+        "have more..."
+      ],
+      "functions": [
+        "Get-ItemPropertyValue",
+        "Get-HotFix"
+      ],
+      "languages": [
+        "visual_basic",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.002",
+          "name": "Unsecured Credentials: Credentials in Registry",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1496",
+          "name": "Resource Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+          "9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5",
+          "1a7e72ba208a6bf250530ff5b7796fda7aa23fb7db9ddcde0f894675b48529c0",
+          "1e2d3265e4b6eb47f79a5b0aa7c81e809aece78f302b328054dce44be4e11e96",
+          "3759c83512fb5e5012177285393a5ddcc3b221ca426373da997d5dd7dc029adb",
+          "5ca0e85ccae777ee3e0ffcf3588bc7fe03229753f4e9e49331426ef7a28c1257",
+          "904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9",
+          "90a17fd47fe1042cd86ae32fba8d9a5ccdef6162578d9c384fe534112700fb64",
+          "92e0ef107b8f1091b57d552075417d246cb2ece5abef48c85da58d63c4bb7bbd",
+          "99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820",
+          "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+          "9b37d451a5ff56a337a5398713326e98b07f70c672e3a1fd642dfc68a016d97b",
+          "a50d9954c0a50e5804065a8165b18571048160200249766bfa2f75d03c8cb6d0",
+          "7ae476e5512cfc5a1b8e43047ffd4e9d04b0e5d4ba80db5e1c0f3c99f655ebfe",
+          "0d3f761873a729132988c52770e8aa379724e582bf37fc917c07e05bed1a7fa3",
+          "30f1d6969e87afd2412be26dcd1bf2327345a76f718c40bddd5691f6123d28a2",
+          "29034afdc04c9ba19b0c14c4f62ac3adecebd161366f4dcb511f170b47bc4faa"
+        ],
+        "ipv4": [
+          "192.236.152[.]52",
+          "23.95.230[.]28",
+          "188.253.112[.]109",
+          "47.103.211[.]180",
+          "69.48.229[.]121",
+          "69.8.136[.]156",
+          "92.118.204[.]235",
+          "146.0.236[.]50",
+          "43.167.217[.]64",
+          "146.70.14[.]25",
+          "38.107.226[.]234",
+          "23.166.88[.]228",
+          "68.168.29[.]23",
+          "67.220.7[.]79",
+          "23.166.88[.]28",
+          "38.114.120[.]119",
+          "38.91.106[.]108",
+          "38.75.137[.]171",
+          "68.168.29[.]21",
+          "23.166.88[.]129",
+          "169.197.142[.]15",
+          "67.220.73[.]34",
+          "38.143.66[.]60",
+          "67.220.85[.]202",
+          "68.164.5[.]119",
+          "38.91.107[.]112",
+          "38.33.137[.]165",
+          "129.226.91[.]205",
+          "38.102.85[.]181",
+          "45.39.198[.]18",
+          "104.243.43[.]115",
+          "149.104.111[.]71",
+          "149.56.17[.]168",
+          "132.243.175[.]158",
+          "134.255.225[.]217",
+          "38.242.137[.]130",
+          "180.71.194[.]241",
+          "59.96.60[.]100"
+        ],
+        "domain": [
+          "asp[.]net",
+          "c05.45-39-198-18.sslip[.]io",
+          "kaquanhao.oss-cn-hongkong.aliyuncs[.]com",
+          "td-pool-01.f1push-eino.workers[.]dev",
+          "www.slcyber[.]io",
+          "cyberplace[.]social",
+          "www.tenable[.]com",
+          "blog.previdian[.]com"
+        ],
+        "url": [
+          "hxxp://38.33.137[.]165:30858/Wmdrb",
+          "hxxp://149.104.111[.]71/x",
+          "hxxp://149.104.111[.]71/nw.exe",
+          "hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc.ps1",
+          "hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/EfsRuntime.cs.gz",
+          "hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ps1",
+          "hxxp://132.243.175[.]158:8008/FinalNimAgent.exe",
+          "hxxp://134.255.225[.]217:8082/get/IQUdpHFmpA/tesst.json",
+          "hxxp://134.255.225[.]217:8082/get/uicaNWXeUJ/netsrv.exe",
+          "hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe",
+          "hxxp://180.71.194[.]241:4999/s",
+          "hxxp://59.96.60[.]100:6767/f",
+          "hxxps://www.slcyber[.]io/research/nemesiis",
+          "hxxps://blog.previdian[.]com/nemesiis-cve-2026-142748-what-we-know-so-far/",
+          "hxxps://github[.]com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-142748.yaml",
+          "hxxps://github[.]com/dinosn/CVE-2026-142748",
+          "hxxps://cyberplace[.]social/@GossiTheDog/117752655440523140",
+          "hxxps://github[.]com/GossiTheDog/ThreatHunting/blob/master/AdvancedHuntingQueries/NemesIIS.ahq",
+          "hxxps://cyberplace[.]social/@",
+          "hxxps://www.tenable[.]com/cve/CVE-2026-142748"
+        ]
+      },
+      "links": [
+        "https://kudelskisecurity.com/research/nemesiis"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Nine Lives of a Stolen Token",
+      "summary": "Threat actors abused a GitLab personal access token exposed through the Nx Console supply chain compromise from May 2026, roughly four months after the initial infection. The token was stored in plaintext in shell history, Claude configuration, and Cursor history files. The actor cloned nearly 300 repositories in about an hour, read CI/CD variables, and used AWS credentials to access services and invoke Amazon Bedrock models over 25,000 times, causing about $4,300 in unauthorized charges. A BigQuery job then exported internal billing data before a LAPSUS$-signed extortion note was left, with TeamPCP likely connected. Defenders should rotate and scope credentials, avoid long-lived AWS keys, enable GuardDuty, and keep logs long enough to trace exposed tokens months later.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Llmjacking_technique",
+        "Launchagents_tool"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 19,
+      "software": [
+        "macOS",
+        "Claude",
+        "curl",
+        "Boto3",
+        "Anthropic",
+        "OpenAI",
+        "Opus 5",
+        "GuardDuty"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "GetCallerIdentity"
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1195.001",
+          "name": "Supply Chain Compromise: Compromise Software Dependencies and Development Tools",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1176.002",
+          "name": "Software Extensions: IDE Extensions",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1543.001",
+          "name": "Create or Modify System Process: Launch Agent",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1059.006",
+          "name": "Command and Scripting Interpreter: Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552.003",
+          "name": "Unsecured Credentials: Shell History",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1526",
+          "name": "Cloud Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1619",
+          "name": "Cloud Storage Object Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.004",
+          "name": "Account Discovery: Cloud Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1213.003",
+          "name": "Data from Information Repositories: Code Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1537",
+          "name": "Transfer Data to Cloud Account",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1496.004",
+          "name": "Resource Hijacking: Cloud Service Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "1a4afce34918bdc74ae3f31edaffffaa0ee074d83618f53edfd88137927340b8",
+          "b0cefb66b953e5184b6adb3035e9e267335ac5eabfe1848e07834777b9397b74"
+        ],
+        "ipv4": [
+          "146.70.184[.]68",
+          "69.10.60[.]39",
+          "91.200.212[.]202",
+          "47.90.213[.]10",
+          "47.251.70[.]7",
+          "47.90.211[.]61",
+          "47.77.228[.]173",
+          "47.251.93[.]244",
+          "47.251.254[.]86",
+          "47.251.141[.]107",
+          "85.255.177[.]4",
+          "47.77.182[.]232",
+          "47.77.202[.]180",
+          "43.110.37[.]34",
+          "47.89.255[.]86",
+          "47.254.41[.]25",
+          "91.200.214[.]139",
+          "47.251.32[.]200",
+          "43.110.33[.]231",
+          "47.251.253[.]248",
+          "198.11.182[.]125",
+          "47.251.80[.]131",
+          "85.255.179[.]144",
+          "178.94.167[.]73",
+          "72.240.235[.]96",
+          "49.0.204[.]172",
+          "166.108.233[.]191",
+          "94.74.82[.]151",
+          "111.119.201[.]8",
+          "110.238.107[.]149",
+          "190.92.210[.]191",
+          "188.239.44[.]54",
+          "124.243.184[.]75",
+          "119.8.183[.]63",
+          "188.239.61[.]47",
+          "159.138.104[.]183",
+          "124.243.179[.]139",
+          "124.243.146[.]118",
+          "190.92.221[.]32",
+          "159.138.88[.]49",
+          "119.8.184[.]231",
+          "111.119.239[.]189",
+          "111.119.232[.]143",
+          "73.138.32[.]130",
+          "190.92.218[.]19"
+        ]
+      },
+      "links": [
+        "https://www.invictus-ir.com/blog/nine-lives-of-a-stolen-token"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "NemesIIS (CVE-2026-142748) and iis2bleed (CVE-2026-145705): Remote Code Execution Risk on Microsoft IIS",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical remote code execution flaw in classic ASP.NET on the .NET Framework that Microsoft fixed on December 8, 2026. An unauthenticated attacker can run code on an affected IIS server with a single crafted request. It is being actively exploited at scale, and attackers are stealing ASP.NET machine keys, which patching does not change. Reported post-exploitation activity includes cloud credential theft, Cobalt Strike, web shells, cryptomining, and attempted Mallox ransomware deployments. Defenders should take internet-facing IIS servers offline, install the December 8 and December 10 updates, restart, and rotate machine keys and stored credentials. A related flaw, iis2bleed (CVE-2026-145705), can leak machine keys through HTTP.sys but has no reported exploitation.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Xmrig_miner",
+        "Nukerat",
+        "Godpotato_tool",
+        "Targetcompany",
+        "Cobalt_strike_tool",
+        "Artex_tool",
+        "Credential_harvesting_technique"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 0,
+      "software": [
+        "OpenAI",
+        "Windows kernel",
+        "Outlook",
+        "SharePoint",
+        "SharePoint Server",
+        "Firefox",
+        "NET Framework",
+        "Microsoft Defender",
+        "Microsoft Defender for Endpoint"
+      ],
+      "languages": [
+        "powershell",
+        "golang",
+        "rust"
+      ],
+      "iocs": {
+        "ipv4": [
+          "129.226.91[.]205",
+          "38.102.85[.]181",
+          "45.39.198[.]18",
+          "179.43.175[.]22",
+          "149.104.111[.]71",
+          "45.248.9[.]172",
+          "45.86.68[.]64",
+          "132.243.175[.]158"
+        ],
+        "domain": [
+          "kaquanhao.oss-cn-hongkong.aliyuncs[.]com",
+          "c05.45-39-198-18.sslip[.]io",
+          "179.43.175.22.nip[.]io",
+          "filebin[.]net"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b0935b1e-6c8f-5326-a4ff-868152ec6214",
+          "title": "IIS Worker Process Spawning Compiler Then PowerShell or Shell Discovery/Download Commands",
+          "attack": [
+            "T1190",
+            "T1105",
+            "T1505.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/b0935b1e-6c8f-5326-a4ff-868152ec6214.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "fe95135e-5def-5ec0-bb0b-167143cadcf4",
+          "title": "IIS Worker Process Spawning vbc.exe Followed by PowerShell Stager",
+          "attack": [
+            "T1190",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/fe95135e-5def-5ec0-bb0b-167143cadcf4.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://binarydefense.com/resources/blog/nemesiis-cve-2026-142748-remote-code-execution-in-classic-asp-net-on-iis"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Tracking C2 Infrastructure When Fingerprints Change",
+      "summary": "Team Cymru describes a method for tracking command-and-control infrastructure using external NetFlow analysis, even when servers rotate certificates, banners, or other static fingerprints. The report examines three offensive tools, Ligolo-ng, VShell, and Sliver, observed on C2 servers in 2026. One Ligolo-ng server held sustained multi-week sessions with Fortinet FortiGate VPN devices, consistent with access via stolen credentials or exploitation. Public reporting links these tools to Iranian-associated actors, Russia- or CIS-based ransomware groups, and Chinese-speaking actors such as UNC5174. The report's main takeaway is that defenders should pair fingerprinting with flow-based detection of session duration, port, and peer count, since adversaries rarely change their traffic patterns.",
+      "completeness": "Low",
+      "threats": [
+        "Polymorphism_technique",
+        "Ligolo_tool",
+        "Ligolo-ng_tool",
+        "Vshell",
+        "Sliver_c2_tool",
+        "Akira_ransomware",
+        "Medusa_ransomware",
+        "Cobalt_strike_tool"
+      ],
+      "geo": [
+        "Singapore",
+        "Netherlands",
+        "Poland",
+        "Iranian",
+        "China"
+      ],
+      "software": [
+        "FortiGate",
+        "Linux",
+        "BIG-IP",
+        "WireGuard"
+      ],
+      "iocs": {
+        "ipv4": [
+          "31.169.126[.]32",
+          "168.100.8[.]179",
+          "178.128.63[.]20"
+        ]
+      },
+      "links": [
+        "https://www.team-cymru.com/post/c2-tracking-changing-fingerprints",
+        "https://github.com/nicocha30/ligolo-ng"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "The Gentlemen Pointed at NVIDIA. One Certificate Pointed Back at Their DcRat Cluster",
+      "summary": "The Gentlemen ransomware group escalated its extortion listing against NVIDIA on December 8, 2026, claiming initial access, though NVIDIA says it found no indication its own systems were affected and is investigating a third-party partner. Researchers confirmed the clearnet leak mirror linked in the post as Gentlemen infrastructure through an Onion-Location header pointing to the group's leak-site onion. Pivoting on a shared TLS certificate and domain A-record history mapped an operator cluster across several bulletproof-hosted IPs. The current operator node runs a live DcRat command-and-control server, and the staged payload, hidden as reversed base64, calls back to the pivot domain. The leaked domain-controller enumeration matches the group's documented tradecraft, but whether NVIDIA's own network was reached is not established. The report advises defenders to pivot from exposed hosts through certificates and open directories to the malware behind them.",
+      "completeness": "Medium",
+      "threats": [
+        "Dcrat",
+        "Asyncrat",
+        "Cobalt_strike_tool",
+        "Adaptixc2_tool",
+        "Nltest_tool"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 11,
+      "software": [
+        "Nginx",
+        "NET Framework"
+      ],
+      "algorithms": [
+        "sha256",
+        "aes",
+        "pbkdf2",
+        "base64",
+        "aes-256",
+        "aes-256-cbc"
+      ],
+      "languages": [
+        "visual_basic",
+        "powershell",
+        "vbscript"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.004",
+          "name": "Acquire Infrastructure: Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1587.001",
+          "name": "Develop Capabilities: Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1482",
+          "name": "Domain Trust Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1071",
+          "name": "Application Layer Protocol",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "9143a4ee868d96749135890abed280d8d3b9174d697b2b7bfdb72c97ebf41855",
+          "705470720b0bd8917272f4036cbf7d919dbfc403e94f033bd8bcc841c7947809",
+          "a57ba04a22adb89366ba4bfa2d806c459f5f74f7a351fe98127841813eafbf2b",
+          "cefdccd2093fb81138607ad90e5896c3c941f6b4ccf77b6368d807f8912b0904",
+          "cb49538776c8fffba0b79ab6c563d53c427ceb0ad366f4249d47176c7188e218"
+        ],
+        "ipv4": [
+          "193.143.1[.]142",
+          "85.193.68[.]173",
+          "193.143.1[.]247",
+          "91.215.85[.]155",
+          "91.215.85[.]42"
+        ],
+        "domain": [
+          "cduserly[.]com",
+          "thegentlemen[.]st"
+        ],
+        "url": [
+          "hxxp://cduserly[.]com/win64.txt"
+        ]
+      },
+      "links": [
+        "https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Caspian Raven Targets Energy and Defense Across the Caucasus",
+      "summary": "Caspian Raven is a suspected state-aligned espionage actor, tracked by Check Point Research since April 2026, targeting government, energy, defense, and aviation organizations across the Caspian region, with a focus on Kazakhstan and Uzbekistan. The actor gains initial access through password spraying against Outlook Web Access, spear-phishing, and internet-facing Fortinet FortiGate devices. Its phishing Word documents use persistence and response-checking techniques that overlap with TAG-110, which overlaps with UAC-0063, linked to APT28. Once inside, it uses legitimate tools such as Plink for reverse SSH tunnels and cloudflared for persistent access, and it routes traffic through up to three VPS hops. The primary objective appears to be collecting Exchange mailbox email, which may also support follow-on phishing. Defenders should monitor Word launching command shells and cloudflared installed as a Windows service.",
+      "completeness": "High",
+      "threats": [
+        "Cloudflared_tool",
+        "Putty_tool",
+        "Plink_tool",
+        "Password_spray_technique",
+        "Spear-phishing_technique",
+        "Omnispray",
+        "Passthehash_technique"
+      ],
+      "geo": [
+        "Bulgaria",
+        "Romania",
+        "Pakistan",
+        "Bangladesh",
+        "Uzbekistan",
+        "Asia",
+        "Russian",
+        "Bulgarian",
+        "Saudi arabia",
+        "Poland",
+        "Bhutan",
+        "Ukraine",
+        "India",
+        "Armenia",
+        "Kazakhstan",
+        "Georgia",
+        "Azerbaijan",
+        "United states"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Cloudflare",
+        "Microsoft Exchange",
+        "FortiGate",
+        "Starlink",
+        "Outlook",
+        "Microsoft Word",
+        "Windows service",
+        "Microsoft 365",
+        "OpenVPN"
+      ],
+      "algorithms": [
+        "base64",
+        "md5",
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "md5": [
+          "5dfa47b84bb4738e7ec7b38c9bf853bb",
+          "4cd50ab93b32ec271abf5d7248a31d8f",
+          "aad3b435b51404eeaad3b435b51404ee",
+          "63680900b42bf3f41f71c3a4cff80e15",
+          "bccf1142ac13d64ffcdc03524654dce6"
+        ],
+        "ipv4": [
+          "5.180.20[.]229",
+          "45.11.181[.]125",
+          "185.32.124[.]201",
+          "185.120.78[.]88",
+          "143.20.97[.]146",
+          "145.224.109[.]36",
+          "46.30.188[.]124"
+        ],
+        "domain": [
+          "regiontoday[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b8e62444-5c58-537b-b677-732f90bfdd25",
+          "title": "Office Application Spawning Command Shell That Runs Plink SSH Reverse Tunnel",
+          "attack": [
+            "T1059.003",
+            "T1572",
+            "T1204.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/b8e62444-5c58-537b-b677-732f90bfdd25.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/",
+        "https://github.com/0xZDH/Omnispray"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "JANET#LEDGER Fake Bank Statement, Rare Language: Turkish Phishing Chain Hides a VIP Keylogger Inside the Janet Interpreter",
+      "summary": "The JANET#LEDGER campaign uses a spoofed Halkbank account-statement email to deliver a multi-stage infection chain ending in the VIP Keylogger information stealer. The initial payload is an obfuscated batch file hidden inside a ZIP attachment disguised with a .z extension. The chain runs through a legitimate Janet interpreter and a LuaJIT DLL renamed chrome_elf.dll, which patches AMSI and executes Donut shellcode. The stealer runs only in memory and targets browser credentials, email, FTP, Discord tokens, Wi-Fi keys, keystrokes and clipboard contents. Securonix assesses the activity as opportunistic phishing aimed at Turkish banking users, not a supply chain attack. Defenders should monitor the HKCU\\Environment\\UserInitMprLogonScript value and the %APPDATA%\\SystemUpdate directory, and rely on behavior-based detection across the chain.",
+      "completeness": "High",
+      "threats": [
+        "Vipkeylogger",
+        "Donut",
+        "Nobrella",
+        "Supply_chain_technique",
+        "Snake_keylogger",
+        "Amsi_bypass_technique",
+        "Uac_bypass_technique",
+        "Fodhelper_uac_bypass_technique",
+        "Lolbin_technique",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Turkey",
+        "Turkish"
+      ],
+      "ttp_tactics": 8,
+      "ttp_techniques": 28,
+      "software": [
+        "Firefox",
+        "Discord",
+        "Telegram",
+        "Chrome",
+        "NET Framework",
+        "Chromium",
+        "Opera",
+        "Opera GX",
+        "Vivaldi",
+        "CocCoc",
+        "have more..."
+      ],
+      "algorithms": [
+        "xor",
+        "zip",
+        "bcrypt",
+        "base64",
+        "aes-gcm",
+        "sha256"
+      ],
+      "functions": [
+        "and",
+        "E",
+        "r",
+        "SetWindowsHookEx"
+      ],
+      "languages": [
+        "vbscript",
+        "lua",
+        "powershell",
+        "cscript",
+        "visual_basic"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1036.008",
+          "name": "Masquerading: Masquerade File Type",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1656",
+          "name": "Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.013",
+          "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1037.001",
+          "name": "Boot or Logon Initialization Scripts: Logon Script (Windows)",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1574",
+          "name": "Hijack Execution Flow",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1112",
+          "name": "Modify Registry",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1548.002",
+          "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1614",
+          "name": "System Location Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1114",
+          "name": "Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1048",
+          "name": "Exfiltration Over Alternative Protocol",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "983995d1244705e312ad774a2fb716eba45adb33bc9e8b33468a086b9df69b7c",
+          "443550ad95014955abfbde1e77aa1ed0a44157d0e97e2902468b557496de84f3",
+          "4d97fceb33c30ea363c488a5b2e56570a22f2f08a171f26a37fe2ff82f5e0b2e",
+          "418448ef44f3fc32556cfda911824ddb3f0850586d67238fb1b59a6e53fff2f0",
+          "8554015d61ed7c7c664cd1a2736ca85d4b0fc466251d352f12733455b05d611c",
+          "ea3a3c8a734352e1f5bb188c73104616906a75deeaaec6d1470dbc40d326455b",
+          "85c8a14504d181cb69149b543689e611b42049bc29546da42e184df84ca1f573",
+          "40ee51ab5228752c7140696711489d9684b0b854a92ce13a078bac6d14d7f12b",
+          "9f1f511663dff95a5dee8a5df3dffeb3098b0a3eae339186657c70dcf2b9cf47",
+          "5ed969d85b5c184b88a74ebccfa9a5d750724513b93f454de5256437a022c4ca",
+          "8647c5cc4f583e19b1ff78799711c35be422bc71c409a2b6aa801af5502710be"
+        ],
+        "ipv4": [
+          "36.255.97[.]185",
+          "51.38.247[.]67",
+          "89.208.29[.]130",
+          "69.55.5[.]249",
+          "141.226.236[.]91",
+          "3.23.155[.]57"
+        ]
+      },
+      "detections": [
+        {
+          "id": "122bb633-4da3-5a31-a3f5-5be91066d790",
+          "title": "UserInitMprLogonScript Set to Batch or Script in User Profile",
+          "attack": [
+            "T1037.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-09/122bb633-4da3-5a31-a3f5-5be91066d790.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.securonix.com/blog/janet-ledger-turkish-phishing-vip-keylogger/"
+      ]
+    }
   }
 ]

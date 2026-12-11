@@ -791,5 +791,149 @@
         "https://socket.dev/go/package/github.com/JisungDiaz447/blox-fruits-script-keyless-2026?section=files&version=v1.2.1-0.20261124203739-96226fb2a4dd&path=docs%2Findex.html"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "ios88.my: a fake Cloudflare check that serves a WebKit exploit chain",
+      "summary": "The report analyzes ios88[.]my, a fake Cloudflare challenge page that acts as a delivery gate for an iOS exploit kit related to DarkSword and Coruna. The gate selects an exploit chain based on the iPhone's reported version, serving WebKit exploit modules to iOS 18.x Safari clients, with offset tables covering 18.4 to 18.6.2. iOS 26 clients are instead redirected to a clipboard reader that attempts to capture cryptocurrency wallet seed phrases. The final collector harvests keychain data, messaging stores, cookies and wallet files, and uploads them over a channel that does not validate certificates. Defenders should treat devices on iOS 18.4 to 18.6.2 that visited the domain as exposed, and should rotate credentials and move any funds if a seed phrase may have been copied. No persistence mechanism was found, so the main loss is data copied during the session.",
+      "completeness": "Medium",
+      "threats": [
+        "Darksword_tool",
+        "Coruna_tool"
+      ],
+      "geo": [
+        "Hong kong"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Cloudflare",
+        "iMessage",
+        "WhatsApp",
+        "Telegram",
+        "Chromium",
+        "Instagram",
+        "GoDaddy"
+      ],
+      "wallets": [
+        "metamask"
+      ],
+      "algorithms": [
+        "xor",
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "redirect",
+        "main",
+        "getJS",
+        "VM"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "1124e1e7255b3eea67bab9908dae16ecd687531ebf95d7893c49767fc825c7c7",
+          "7bf8b412a8249210c9927def562e1875901761c39bdcb43839fb6b4527308a41",
+          "b78d83767bef3bc73ba844f06639ae9a1e33c25dca840cfa38f887ee117ec56e",
+          "7abf49c2cc353b54db152543e20ac1134a1a315f8a331ab5567fd0c3e050f0d6",
+          "0f7db28dd72dca3a2964d30ff7b4f28cd97016fb6a738c8a7c58bbe5896a9cfb",
+          "1d3734079bc317dbf56f5c8eba3e532f85ea7d55f4c53da4b3db979ded62d961",
+          "aa79621a27989b09b9396e17a3e9c9b152975f6246f2931f8d30501bc7cec6b2",
+          "4c221f9c5a64100c63442d08b21d9f91651e5a0cd57ceb3fdb97324ea5d48cc6",
+          "49a7d3ff49f5ac00323df549fd0b4ade0ce72ed273861d930e8bd25c6c1c5d38",
+          "ce899c6ec6a9475bfb0d389247fc1d8da8dbd6ba7ed1064f58819e43b09aca4f",
+          "76ff24efe09241ad2aacc269ec645feec8dc436abc57d3cc5493275389094835",
+          "d1b3167b1ca812b2a0f38284f885e6d18e061706d011c33982a1abaa6dbfa0b2",
+          "ef541e1138680c1fa252b894c831c29138aea45bec326a0d4addb64195bbc442",
+          "8f58f1f65151761d22c8fa180b152d62b0fc3e763d341515b3c532ac4e87ec4e",
+          "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+          "66ef5567a06b967274fe5f535b12a1036f771071254810e31dab9af56deee65b"
+        ],
+        "md5": [
+          "78acca7caaac22abe5b6c506287bb371",
+          "7f34836f959001e80007a450303a0623",
+          "8b53567b1cd17d6582a27d8ce4c212ff",
+          "b6370a63769ad85a8f09bb7e32ab9270",
+          "c6b18407988e513453a4932fe379b07a",
+          "d50ec17b9da23b6bf54f395209070ef1",
+          "d7e1006d30c0d1acc2e8a7853860d055"
+        ],
+        "ipv4": [
+          "103.45.68[.]101",
+          "202.146.222[.]253"
+        ],
+        "domain": [
+          "ipv4.icanhazip[.]com",
+          "www.ios88[.]my",
+          "i.131422[.]com"
+        ]
+      },
+      "links": [
+        "https://research.pelagos-intel.com/ios88-exploit-gate"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-07",
+      "title": "ZZStealer: Abusing the Software Supply Chain for Credential Theft",
+      "summary": "ZZStealer is a credential theft toolkit made of VBScript, PowerShell and native Windows components, identified by Blackpoint's Adversary Pursuit Group after a software supply chain incident involving DEUTZ's SerDia update tool. The malware was delivered through DeutzUpdateTool.exe, the legitimate updater, across multiple customer environments. It collects browser logins, cookies, Windows Credential Manager data, SSH keys, VPN configurations, cloud and developer tool credentials, and remote administration settings, and it also targets DEUTZ configuration and licensing files. Stolen credentials and sessions could enable access to corporate networks, cloud services and business-critical applications. Blackpoint assesses that threat actors will likely continue abusing trusted software update channels over the next 12 months. Defenders should inventory SerDia and the DEUTZ updater, rotate exposed credentials, and revoke affected sessions.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Zzstealer",
+        "Ikonrat"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Chrome",
+        "Firefox",
+        "Chromium",
+        "Windows authentication",
+        "WinSCP",
+        "FileZilla"
+      ],
+      "languages": [
+        "vbscript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "881dfd4e1504982d55dafff440b1ca139a8a8b704b9bd3eef1bea09660aa2a88",
+          "e740dc93a49c28a83fe722648a4d88e41a2258ef951082c0b31ad087a82a815e",
+          "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+          "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+          "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+          "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb"
+        ],
+        "domain": [
+          "deutz-diagnose[.]de"
+        ],
+        "url": [
+          "hxxps://deutz-diagnose[.]de/zz9911b/c.php"
+        ]
+      },
+      "detections": [
+        {
+          "id": "a0439d96-707f-5524-baf7-528eb0446a15",
+          "title": "DEUTZ Update Tool Spawning Script Interpreter",
+          "attack": [
+            "T1195.002",
+            "T1059.005",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-07/a0439d96-707f-5524-baf7-528eb0446a15.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/"
+      ]
+    }
   }
 ]

@@ -115,5 +115,225 @@
         "https://github.com/apiiro/miou-detection"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-05",
+      "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+      "summary": "The FBI warns that threat actors are using Super Intelligence (SI) frameworks, including one called ARTEX, to automate multiple phases of cyber intrusions, from reconnaissance through data exfiltration. Since at least October 2026, SI-enabled campaigns have targeted organizations across multiple critical infrastructure sectors, including government and law enforcement. Attackers chain low-level misconfigurations to gain administrative control and hijack non-human identities, service accounts, and API tokens that blend into normal operations. Defenders are advised to minimize internet exposure, restrict administrative interfaces, and use short-lived, task-specific machine credentials. Core containment actions such as revoking compromised credentials should be automated, and internal SI tools must not perform payments or record changes based on untrusted external input without human validation.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Password_spray_technique",
+        "Bloodalchemy",
+        "Wisp",
+        "Vshell",
+        "Adaptixc2_tool"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "ADFS",
+        "Playwright",
+        "Azure AD"
+      ],
+      "iocs": {
+        "ipv4": [
+          "103.158.45[.]246",
+          "185.152.181[.]15",
+          "193.86.97[.]83",
+          "220.134.98[.]202",
+          "80.78.226[.]43",
+          "109.120.37[.]30",
+          "185.160.21[.]61",
+          "193.86.97[.]86",
+          "220.174.100[.]46",
+          "81.177.186[.]247",
+          "109.237.233[.]52",
+          "185.19.2[.]152",
+          "193.86.97[.]89",
+          "220.83.251[.]183",
+          "84.245.108[.]83",
+          "112.120.34[.]17",
+          "185.25.249[.]207",
+          "194.1.227[.]97",
+          "23.227.197[.]229",
+          "87.229.96[.]242",
+          "121.143.99[.]191",
+          "185.52.173[.]122",
+          "197.248.143[.]246",
+          "23.227.198[.]206",
+          "87.255.201[.]8",
+          "122.117.135[.]202",
+          "185.67.78[.]178",
+          "202.126.93[.]163",
+          "31.31.226[.]238",
+          "89.203.148[.]103",
+          "122.45.170[.]63",
+          "185.74.60[.]80",
+          "211.21.221[.]71",
+          "34.156.218[.]56",
+          "89.28.166[.]14",
+          "128.0.182[.]166",
+          "185.90.164[.]218",
+          "211.73.189[.]137",
+          "45.161.237[.]184",
+          "91.103.248[.]111",
+          "146.70.100[.]98",
+          "185.90.164[.]4",
+          "211.73.189[.]140",
+          "45.172.90[.]130",
+          "91.205.93[.]210",
+          "149.255.35[.]138",
+          "185.93.93[.]158",
+          "211.75.35[.]49",
+          "45.5.45[.]97",
+          "91.234.162[.]115",
+          "151.237.57[.]129",
+          "187.103.56[.]47",
+          "212.158.152[.]157",
+          "45.71.45[.]246",
+          "91.92.103[.]116",
+          "167.250.91[.]129",
+          "187.15.92[.]155",
+          "212.158.152[.]61",
+          "46.167.234[.]222",
+          "93.183.128[.]31",
+          "172.82.66[.]119",
+          "187.15.95[.]47",
+          "212.49.22[.]46",
+          "46.175.172[.]34",
+          "146.70.143[.]155",
+          "176.121.7[.]75",
+          "188.120.212[.]214",
+          "212.81.208[.]106",
+          "46.23.55[.]118",
+          "89.40.206[.]70",
+          "176.226.140[.]53",
+          "188.130.130[.]111",
+          "213.184.245[.]27",
+          "46.23.55[.]171",
+          "178.77.217[.]52",
+          "176.62.228[.]82",
+          "188.75.131[.]212",
+          "213.191.117[.]153",
+          "46.33.102[.]18",
+          "181.188.202[.]22",
+          "176.62.229[.]206",
+          "188.75.152[.]58",
+          "213.81.174[.]19",
+          "49.238.57[.]250",
+          "193.228.206[.]214",
+          "177.129.204[.]54",
+          "189.1.185[.]123",
+          "216.183.125[.]200",
+          "59.126.49[.]238",
+          "193.86.97[.]133",
+          "177.52.118[.]155",
+          "190.47.106[.]10",
+          "216.183.125[.]201",
+          "60.249.180[.]219",
+          "220.132.193[.]35",
+          "178.72.246[.]229",
+          "191.187.225[.]252",
+          "220.117.140[.]186",
+          "66.165.246[.]73",
+          "220.133.207[.]128",
+          "80.250.56[.]25",
+          "80.253.237[.]154"
+        ]
+      },
+      "links": [
+        "https://www.ic3.gov/PSA/2026/PSA261205"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-05",
+      "title": "A font with no letters",
+      "summary": "Install_Reader_En.exe is a signed Windows loader whose only resource is a TrueType font containing an encrypted payload in a glyph field. The loader injects shellcode into a running RuntimeBroker.exe, which then launches a hidden PowerShell process. That process installs the Deno JavaScript runtime with winget and creates a logon scheduled task that runs a remote script. The script acts as a backdoor that polls a command server over encrypted HTTPS and runs whatever PowerShell the operator sends. The same build was signed with two SSL.com certificates, the first of which was revoked, suggesting fraudulent issuance. The authors found no code overlap with the DinDoor family, only the publicly documented Deno launch method. Defenders should alert on conhost.exe launching deno.exe with a remote script and on PowerShell spawned by RuntimeBroker.exe.",
+      "completeness": "Medium",
+      "threats": [
+        "Dindoor",
+        "Donut",
+        "Process_injection_technique"
+      ],
+      "software": [
+        "Claude",
+        "Opus 5",
+        "Claude Code",
+        "speakeasy",
+        "Task Scheduler",
+        "Windows Error Reporting"
+      ],
+      "algorithms": [
+        "sha256",
+        "aes-256"
+      ],
+      "languages": [
+        "javascript",
+        "powershell",
+        "typescript"
+      ],
+      "iocs": {
+        "sha256": [
+          "b767ade896b0e8b1d5e68e109ed1df96b6c7b130e47d012a1701395d3b23aef1",
+          "b6f5b8800ffa82385a0b010e189b9e96e974b9fbb43d647496a7f67a832ae7dd",
+          "26e7cfcc3160e8a8fa0179927a46101ef071bb28ed2e703e8c76c300872bce33",
+          "b99bdf61a77b5a81d396d45f8e450e1d57b90fd514d702d4225da474796c9287",
+          "acc1dd704ba3bceb10def175a831e84bbf34383ae523d1180e21ca658fe969b9"
+        ],
+        "md5": [
+          "1604bf5d07a780df6b16f53d30651ce4",
+          "18a12e18ce140db8397c579297c01be0"
+        ],
+        "ipv4": [
+          "89.124.77[.]46",
+          "146.103.109[.]195"
+        ],
+        "domain": [
+          "anythinggdm[.]com",
+          "dns-loop.b-cdn[.]net",
+          "fassstpandomm[.]com"
+        ],
+        "url": [
+          "hxxps://fassstpandomm[.]com/up-soli.ts",
+          "hxxps://anythinggdm[.]com/api/v1/agent/report",
+          "hxxps://dns-loop.b-cdn[.]net/OrdersSales/up-soli.ts",
+          "hxxps://fassstpandomm[.]com/localtrf2.mm",
+          "hxxps://dns-loop.b-cdn[.]net/update/localtrf2.mm"
+        ]
+      },
+      "detections": [
+        {
+          "id": "f4840a23-8fb3-5628-9cb0-3b4c166b91b5",
+          "title": "Conhost Headless Launching Deno With Remote Script",
+          "attack": [
+            "T1059.007",
+            "T1053.005",
+            "T1218"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-05/f4840a23-8fb3-5628-9cb0-3b4c166b91b5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "99aa4b8d-a693-5ceb-8b45-c1d56074512b",
+          "title": "PowerShell Spawned by RuntimeBroker",
+          "attack": [
+            "T1055.003",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-05/99aa4b8d-a693-5ceb-8b45-c1d56074512b.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://rogueauthority.org/signed-reader-installer-font-donut-deno-backdoor",
+        "https://github.com/TheWover/donut"
+      ]
+    }
   }
 ]
