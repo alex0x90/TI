@@ -4148,6 +4148,18 @@
           "hxxps://www.dropbox[.]com/scl/fi/i18s1ajfwpbbajqrr40q3/GTA6_PS5_X.rar"
         ]
       },
+      "detections": [
+        {
+          "id": "67adda79-493b-5f0a-87ce-87bb7c4abc98",
+          "title": "AutoIt Interpreter Running Script from User AppData or Temp via Scheduled Task Persistence",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-10/67adda79-493b-5f0a-87ce-87bb7c4abc98.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
       "links": [
         "https://www.huntress.com/blog/gta-vi-malware-1"
       ]
@@ -4214,6 +4226,19 @@
           "iniiniiniiniiniini.duckdns[.]org"
         ]
       },
+      "detections": [
+        {
+          "id": "abe98586-2f35-59e5-af81-d68775786d2a",
+          "title": "Module DLL Chunks Stored in HKCU WinRAR Libs Registry Key",
+          "attack": [
+            "T1112",
+            "T1620"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-10/abe98586-2f35-59e5-af81-d68775786d2a.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
       "links": [
         "https://www.huntress.com/blog/gta-vi-malware-2"
       ]
