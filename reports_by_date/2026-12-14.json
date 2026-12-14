@@ -1,0 +1,478 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Swipe Right for SILENTLOOP: Inside UAC-0244’s “Ukrainian Queens” Campaign",
+      "summary": "UAC-0244's \"Ukrainian Queens\" campaign uses a fake dating and modelling platform lure to deliver SilentLoop, a PowerShell RAT that receives its C2 addresses from Telegram channels. The Windows dropper also installs a Python reverse SOCKS5 implant (socks_tunnel) that can be controlled through Dropbox and performs domain reconnaissance. The Android variant, CamelSpy, steals contacts, call logs, location, Wi-Fi details and images. The author attributes the campaign to UAC-0244 on technical grounds, linking SilentLoop and CamelSpy to CERT-UA's spring 2026 reporting. Defenders can hunt for the fake scheduled tasks, conhost.exe --headless launches of PowerShell, AMSI registry tampering, and the Telegram and Dropbox traffic. The operator's carelessness, including a bundled server codebase and a static AES key, gives analysts substantial visibility.",
+      "completeness": "High",
+      "threats": [
+        "Silentloop",
+        "Camelspy",
+        "Trurat",
+        "Agingfly",
+        "Ligolo-ng_tool",
+        "Chisel_tool"
+      ],
+      "geo": [
+        "Russian",
+        "Ukrainian"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Telegram",
+        "Dropbox",
+        "Android",
+        "Cloudflare",
+        "Unix",
+        "Pastebin",
+        "Adobe Acrobat",
+        "Linux"
+      ],
+      "algorithms": [
+        "zip",
+        "cbc",
+        "xor",
+        "aes-192-cbc",
+        "sha256",
+        "aes-256-cbc",
+        "aes-256-gcm",
+        "aes-gcm",
+        "base64",
+        "hmac",
+        "aes"
+      ],
+      "functions": [
+        "Get-ServerAddressFromLastMessage",
+        "GetModuleHandle",
+        "GetProcAddress"
+      ],
+      "languages": [
+        "python",
+        "cpython",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "aed6e30e941acecc94d7612e35a31e4127880b477352f50656985c9fee6fdf73",
+          "1a744e80544c37ba1787005d8fb3123f70fd1834c9be82abf794949fbd90dcaf",
+          "962232bf1910817b20cbdc86266f889efd3b3294ede698285089774887e9baa5",
+          "53606df5d07aef53e9a8480ccc6899d3317f0bd3f5e1372c72565f59ba872f8b",
+          "989c6e3831fb918843f4a7eedd3fbbe8e2433894f6bcb0a8749e1429ce8fd0fb",
+          "7a9e4ee74ceee57e8022a4d979374a024f4ba9a7d7a67b1d88c19d99c3c85861",
+          "d735e80ba9aa6528f7e8e7d6b38c40fcc4be2ca8c2917c45260078ab4e7e8aa8",
+          "700a21467f0d8c6d9d0cb6f033f0d2b8767fe3a28c26542362700eced62e7082",
+          "cf0f120af0c83ac887cd560b890e60e31d7a2d01ba76a081d4b71be858a0f0b7",
+          "0bf6b985c6b81e771a61ba0401dc5e449e886fad429296bb64a47f6592a9b4e7",
+          "1c59be898aeaa90081cdb2253a5d75ecce0f80c327ead52ee5a113f20e382c74"
+        ],
+        "md5": [
+          "fcfe0d46aa0edd292de18c3ed07ed046"
+        ],
+        "ipv4": [
+          "46.8.229[.]17",
+          "92.223.84[.]254"
+        ],
+        "domain": [
+          "ukrainian-queens[.]com",
+          "fdghertherthrthertherthert[.]shop",
+          "akgdsakfnsdkfgnsdgnjanfjabgjsdnfkdsagjdanfsanf[.]top",
+          "mdm-server-update-telemetry-bbestlite[.]sbs"
+        ],
+        "url": [
+          "hxxps://ukrainian-queens[.]com/ref?src=DcLSerSc65sEyHCAKXgH",
+          "hxxps://mdm-server-update-telemetry-bbestlite[.]sbs"
+        ]
+      },
+      "detections": [
+        {
+          "id": "16975ffd-612b-51dc-b3de-b8c28e1b8994",
+          "title": "Conhost Headless Launching PowerShell With Bypass From ProgramData",
+          "attack": [
+            "T1053.005",
+            "T1059.001",
+            "T1564.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-14/16975ffd-612b-51dc-b3de-b8c28e1b8994.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Microsoft IIS Remote Code Execution Vulnerability (CVE-2026-105519) Advisory",
+      "summary": "Microsoft released an out-of-band emergency update for CVE-2026-105519, a CVSS 8.1 remote code execution flaw in IIS. The vulnerability stems from a logic flaw in how IIS resolves path equivalence, letting unauthenticated attackers send crafted requests that bypass configuration-based access restrictions. Successful exploitation can lead to information disclosure, unauthorized access, or denial of service, and under specific conditions remote code execution. The flaw affects Windows Server 2016 through 2025 and multiple Windows 10 and 11 versions, specifically where ASP.NET Forms Authentication restricts protected endpoints by configuration. Public PoC code exists and exploitation in the wild has been detected, so defenders should apply Microsoft's patches promptly and verify installation.",
+      "completeness": "Low",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "functions": [
+        "Get-ComputerInfo",
+        "Get-ItemProperty"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://nsfocusglobal.com/microsoft-iis-remote-code-execution-vulnerability-cve-2026-105519-advisory/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Cairn AI Agent Campaign Targets Cloud Credentials",
+      "summary": "A two-week campaign, disclosed by Perplexity, used the open-source Cairn AI agent framework to hunt for Amazon Bedrock credentials that would let an attacker run frontier AI models at a victim's expense. The autonomous agent tried SSRF against cloud metadata services, API path enumeration, object storage key guessing and privilege escalation, but Perplexity's controls blocked every attempt and no internal services or customer data were reached. Its rotating disposable accounts and proxies were supplied by a disposable-email service, whose shared mail server handled the campaign's email domains during the attack. Perplexity also found an exposed attacker server holding live workspaces for two other organizations with the same credential goal. Defenders should block sign-ups from disposable email domains, enforce IMDSv2 and least-privilege IAM for Bedrock workloads, and monitor for SSRF against 169.254.169.254.",
+      "completeness": "Low",
+      "threats": [
+        "Cairn_tool",
+        "Keitaro_tds_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Keitaro"
+      ],
+      "iocs": {
+        "ipv4": [
+          "185.87.121[.]140",
+          "95.216.182[.]84",
+          "38.244.177[.]131",
+          "38.180.65[.]153",
+          "147.124.211[.]248",
+          "35.73.178[.]124",
+          "14.99.110[.]22",
+          "159.86.136[.]5",
+          "38.244.176[.]235",
+          "38.244.176[.]26",
+          "38.180.65[.]147"
+        ],
+        "domain": [
+          "marchslurp[.]com",
+          "arcadehearth[.]com",
+          "roomsranked[.]com",
+          "rensumo-bot.rensumo[.]com",
+          "a9fea9fe.rbndr[.]us",
+          "a9feaa02.rbndr[.]us",
+          "nip[.]io"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/cairn-ai-agent-campaign-cloud-credentials/",
+        "https://github.com/oritera/Cairn"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Weekly Threat Infrastructure Investigation(Week50)",
+      "summary": "This weekly report from DiscoNinja tracks publicly exposed infostealer administration login panels, identifying 42 instances worldwide between December 7 and 13, 2026. The detections span many infostealer families, with Shadow HVNC / Stealer v7 the most common at seven. Most panels sit on hosting and VPS providers in the United States, with several also in Europe and Brazil. The stated purpose is to give visibility into the distribution and activity of adversary infrastructure used to collect and manage stolen data. No specific defensive recommendations are given.",
+      "completeness": "Low",
+      "threats": [
+        "Shadow_hvnc",
+        "Batibat",
+        "Crave_stealer",
+        "Shaga",
+        "Amethyst",
+        "D3gg",
+        "Bloody_nova",
+        "Hvnc_tool"
+      ],
+      "geo": [
+        "Qatar",
+        "Brasil"
+      ],
+      "iocs": {
+        "ipv4": [
+          "102.220.161[.]226",
+          "130.210.40[.]252",
+          "135.119.16[.]127",
+          "137.184.152[.]117",
+          "140.82.46[.]229",
+          "151.241.99[.]102",
+          "165.232.60[.]112",
+          "200.9.154[.]68",
+          "20.121.67[.]207",
+          "216.158.94[.]75",
+          "217.69.174[.]96",
+          "45.63.17[.]151",
+          "84.75.130[.]60",
+          "85.137.252[.]216",
+          "86.109.75[.]6",
+          "87.58.197[.]121",
+          "89.144.32[.]218",
+          "91.92.34[.]93",
+          "92.118.230[.]55",
+          "96.62.218[.]172",
+          "193.239.84[.]190",
+          "144.172.103[.]26",
+          "162.252.198[.]99",
+          "192.166.82[.]213",
+          "38.97.60[.]137",
+          "45.153.34[.]121",
+          "47.94.77[.]68",
+          "91.92.34[.]122",
+          "206.189.215[.]249",
+          "212.43.147[.]164",
+          "87.76.159[.]61",
+          "45.153.127[.]249"
+        ]
+      },
+      "links": [
+        "https://disconinja.hatenablog.com/entry/2026/12/13/135241"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure",
+      "summary": "JPCERT/CC reports on tracking attack infrastructure used in campaigns that abuse agentic offensive frameworks (AOFs), AI-powered penetration testing tools such as ARTEX, to conduct rapid data theft and intrusions against organizations in Japan and abroad. Attackers investigate each target individually, using web applications, APIs, email services, and N-day vulnerabilities such as a Metabase SQL injection, followed by tools like Webshell and Mimikatz and lateral movement. The attack servers are often live for only two to three days and are often launched directly or routed through rotating VPNs and proxies, which makes sharing IP-based indicators of little practical value. Attackers sustain this infrastructure through LLMjacking and leaked LLM API keys at very low cost. The report concludes that conventional victim-reported response models cannot keep pace, and that defenders should focus on disrupting attacks at the network or product level and on preventing LLM abuse.",
+      "completeness": "Low",
+      "threats": [
+        "Mimikatz_tool",
+        "Artex_tool",
+        "Interactsh_tool",
+        "Llmjacking_technique"
+      ],
+      "geo": [
+        "Japan"
+      ],
+      "software": [
+        "Metabase"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "104.223.55[.]96",
+          "176.65.144[.]71",
+          "207.241.172[.]54"
+        ]
+      },
+      "links": [
+        "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "NemesIIS leads to multiple strains of ransomware",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Weaxor",
+        "Xmrig_miner",
+        "Edr-killer",
+        "Credential_harvesting_technique",
+        "Meshagent_tool"
+      ],
+      "geo": [
+        "Asia-pacific",
+        "Americas"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 2,
+      "software": [
+        "NET Framework",
+        "MySQL",
+        "Microsoft Edge",
+        "Microsoft Edge update",
+        "pastebin"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "sha1",
+        "sha256",
+        "aes-gcm",
+        "aes",
+        "zip"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "links": [
+        "https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware",
+        "https://github.com/sophoslabs/IoCs/blob/master/NemesIIS\\_IOCs\\_Dec2026.csv"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "A case of exploiting a .NET Framework vulnerability (CVE-2026-142748) using AI agents",
+      "summary": "The JPCERT/CC report describes exploitation of CVE-2026-142748, a remote code execution vulnerability in .NET Framework, which was exploited shortly after its public disclosure, including against organizations in Japan. Attackers used an Agentic Offensive Framework (AOF) that relies on AI agents to find, exploit, and operate within victims' networks. Prompts and target lists found on attacker servers used FOFA and ZoomEye to locate Japanese IIS servers, with one case listing 10,000 IP addresses and another covering 145 servers, with a few successful compromises. In one intrusion, the attacker moved from initial access to credential theft, NAS discovery, and database exfiltration within about four hours, using common tools such as Mimikatz and Rubeus. Defenders are urged to act quickly, as EDR tools could have detected the lateral movement earlier.",
+      "completeness": "Low",
+      "threats": [
+        "Strix_tool",
+        "Mimikatz_tool",
+        "Rubeus_tool",
+        "Lsadump_tool",
+        "Hashcat_tool",
+        "Plink_tool"
+      ],
+      "geo": [
+        "Japan"
+      ],
+      "software": [
+        "NET Framework",
+        "ZoomEye",
+        "DeepSeek",
+        "PsExec",
+        "PostgreSQL"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "95.214.181[.]14",
+          "103.213.248[.]178"
+        ]
+      },
+      "links": [
+        "https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "CyberXTron Uncovers Emerging AI-Assisted RatHat Campaign Using Gemini to Target Indian Oil Consumers",
+      "summary": "CyberXTron reports an Android campaign that uses a fake IndianOil \"Fuel Gift Card\" lure, promoted through social media ads, to deliver the RatHat remote-access and banking trojan to users in India. The dropper shows a fake Google Play update screen and uses a VPN to block Play Protect during installation. The RAT self-pairs with the phone's wireless debugging, deploys a shell-level Go agent that persists after uninstall, and can delete accounts, force Device Owner status, and wipe the device. It also uses Google's Gemini model as a fallback for navigating unfamiliar Settings menus. The infrastructure is a cluster of about 31 hostnames across three related domains, and defenders are advised to block it, hunt for on-device artefacts, and treat VPN, Accessibility, and ADB requests with caution.",
+      "completeness": "High",
+      "threats": [
+        "Rathat",
+        "Panda_workshop",
+        "Java_rat",
+        "Phantomkiller_tool",
+        "Promptspy",
+        "Frpc_tool",
+        "Smishing_technique",
+        "Blackcat",
+        "Toxicpanda",
+        "Redhook"
+      ],
+      "geo": [
+        "Latin america",
+        "China",
+        "Hong kong",
+        "South-east asia",
+        "Indian",
+        "India",
+        "Chinese",
+        "Netherlands"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 29,
+      "software": [
+        "Android",
+        "Google Play",
+        "Instagram",
+        "nginx",
+        "Telegram",
+        "Ubuntu",
+        "MySQL",
+        "Debian",
+        "WhatsApp",
+        "WeChat",
+        "have more..."
+      ],
+      "algorithms": [
+        "gzip",
+        "zip",
+        "sha256",
+        "base64",
+        "aes-gcm",
+        "xor"
+      ],
+      "languages": [
+        "golang",
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "d132370075498e87ffc35f17ae29a06e450ef3877289f36c94050bee4c6aa631",
+          "5852664299c5433d0042048d95cc705f84350eacd1222f172c3327df0720f222",
+          "9528b99c34f4200f29f5f6681833bd1879f6d2c9ab5f00a690a777abc48b00cb",
+          "aa8f5cfdcf1de040e31f5aa90d870c7eca1f1b0708868e7d04ad9402c143e7a4",
+          "e4e414e1f06fb6b13e42a3018162a1312e1fc995099b20d20a006c99a42240db",
+          "345306f87195d1e9e407d46b5988728271ce2dafd3d9d904572495a96c25a99a",
+          "f3a4dae1cfddbc18733f4a8ef2c9de008c902cb73194136d0b1dd299f8f17a86",
+          "838a28a2e923944962061d690a5e1abbf91de585a01c99f8e5b174770413f2da",
+          "7774fb0194bd81df7abb4144a15643bc5ff8c8f556b330e468277482be6a5bb7",
+          "c5497e0e694e8e5728630ab738d4e6fcc5a0fea03e857eec9a724c0401ae36de",
+          "022a1ed9feb0e6c9826df99c58350b7789a71ad51f142f40449f91d58c0278c1",
+          "c081890cf2a1adf13e56d7b50a4f3d8edb35b7c46d6ccc732dd997b7e433be1d"
+        ],
+        "ipv4": [
+          "45.148.60[.]162",
+          "45.200.16[.]53",
+          "79.109.34[.]11",
+          "45.200.16[.]56",
+          "103.117.145[.]118",
+          "111.68.5[.]134",
+          "103.117.145[.]106",
+          "151.158.134[.]173",
+          "103.199.106[.]46",
+          "207.56.30[.]158",
+          "207.56.119[.]51",
+          "148.66.13[.]174",
+          "148.66.59[.]66",
+          "103.117.145[.]222",
+          "43.128.141[.]183",
+          "216.118.252[.]54",
+          "207.56.28[.]70",
+          "103.117.145[.]42",
+          "207.56.28[.]208",
+          "69.72.80[.]150",
+          "148.66.48[.]206",
+          "207.56.28[.]240",
+          "216.118.252[.]50",
+          "148.66.60[.]42",
+          "182.16.82[.]202",
+          "148.66.13[.]46",
+          "156.238.120[.]249",
+          "207.56.138[.]56"
+        ],
+        "domain": [
+          "k3.hc9m8[.]cc",
+          "test.hc9m8[.]cc",
+          "hy.vm7um[.]cc",
+          "ah2.hc9m8[.]cc",
+          "k4.vm7um[.]cc",
+          "majin2.vm7um[.]cc",
+          "sys.vm7um[.]cc",
+          "chat.vm7um[.]cc",
+          "www.vm7um[.]cc",
+          "ah.hc9m8[.]cc",
+          "k2.hc9m8[.]cc",
+          "www.hc9m8[.]cc",
+          "qe2.hc9m8[.]cc",
+          "www.lyx-v80[.]shop",
+          "lambda-url.ap-south-1.on[.]aws",
+          "service[.]pid",
+          "cybercrime.gov[.]in",
+          "a7wfohti6a3huox4ft7vzx4n7u0mcafy.lambda-url.ap-south-1.on[.]aws"
+        ],
+        "url": [
+          "hxxps://a7wfohti6a3huox4ft7vzx4n7u0mcafy.lambda-url.ap-south-1.on[.]aws/IndianOilFuelCard"
+        ]
+      },
+      "links": [
+        "https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482"
+      ]
+    }
+  }
+]

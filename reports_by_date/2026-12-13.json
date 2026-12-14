@@ -1,0 +1,1788 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "GravityRAT Mobile Cyber-Campaign Targets Defense Personnel",
+      "summary": "GravityRAT, a long-running multi-platform surveillance framework attributed to Pakistan-aligned actors tracked as SpaceCobra and Cosmic Leopard, is being deployed in an active campaign targeting defense industry and military personnel. Lookout observed the lures primarily aimed at individuals from India seeking positions at foreign defense contractors, though personnel in other nations may also be targeted. Malicious single-page portals posing as recruitment firms and software utilities distribute the malware, using fake client logos from major defense and aerospace firms to appear legitimate. Victims are pushed to sideload APKs through a fake \"under review\" notice that stands in for the Google Play button. The malware exfiltrates contacts, call logs, SMS, GPS data, documents, and encrypted WhatsApp backups to Cloudflare-protected command servers. Defenders should be wary of sideloaded apps and recruitment lures that claim to be from official app stores.",
+      "completeness": "Medium",
+      "threats": [
+        "Gravity_rat",
+        "Heavylift"
+      ],
+      "geo": [
+        "India",
+        "Pakistan"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Android",
+        "macOS",
+        "Google Play",
+        "Microsoft Store",
+        "WhatsApp",
+        "Task Scheduler",
+        "Google Chrome",
+        "Chrome",
+        "Chromium",
+        "Telegram",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha1"
+      ],
+      "languages": [
+        "php"
+      ],
+      "iocs": {
+        "sha1": [
+          "ce2ce25cbe461af221cf215b3c67bf531cf74855",
+          "1567801b0614d814ea681867891d2fb4c68a5f3b",
+          "4b1c78f35510f77d896014cabbed8bfd3c5a4fdf",
+          "c48b72f248f4ffea3e2dc960331a19556acb9256",
+          "a80af5b2f0c5ff71e4384dc273822eda28068878",
+          "10a8fcb42993fa75310a4767c03d89c5aac86e10",
+          "1aba3697a090e0be0dc8dbab4987c6bc585629ef",
+          "14a2177bf319f1d592b31153ab39526312c939ae",
+          "bbbdcb8a7f25c1b1345f54c95049eb8b1cea10ab",
+          "86683d68c942326d9f547bd6878a4da43e9eceb3",
+          "9ffe46c3a2c8b3131084e881e0cd2554e2d7f93d"
+        ],
+        "domain": [
+          "recruitersglobal[.]net",
+          "web.dropdeckx[.]com",
+          "an-east.androidannotations[.]com",
+          "api.androidwebsys[.]com",
+          "meta.androidasynclib[.]com",
+          "static.androidufslib[.]com",
+          "connectivity.androidstaticserve[.]com",
+          "api.androiddevpool[.]com",
+          "movie-date[.]net",
+          "dock-sync[.]com",
+          "linkuptoday[.]net",
+          "cloudupnext[.]com",
+          "myvaultz[.]com",
+          "chatnplay[.]in"
+        ]
+      },
+      "links": [
+        "https://www.lookout.com/threat-intelligence/article/gravityrat-spyware"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "SSH Bots Guess the Default Usernames of AI Agents",
+      "summary": "SSH bots are guessing passwords for usernames named after AI agents, such as claude and openclaw, which setup guides often recommend for dedicated Linux accounts. DShield sensors show login attempts for claude jumped from about 100 on January 2, 2026, to about 32,000 the next day, and openclaw first appeared on February 21, 2026. The author's SSH honeypot saw repeated attempts for these names from at least 44 IPs between November 6 and December 2, using a shared list of 421 usernames and their passwords. All five setup guides reviewed gave the agent account sudo access, and only two covered disabling SSH password logins. Defenders should check for accounts named after AI agents, disable password authentication or remove sudo and SSH access, and review logs for \"Accepted password\" entries.",
+      "completeness": "Low",
+      "software": [
+        "Linux",
+        "sudo",
+        "claude",
+        "openclaw",
+        "mysql",
+        "Anthropic",
+        "ubuntu",
+        "clawdbot",
+        "codex"
+      ],
+      "links": [
+        "https://zeltser.com/ssh-bots-ai-agent-accounts"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
+      "summary": "Iranian-affiliated APT actors are conducting ongoing campaigns against internet-exposed programmable logic controllers (PLCs) across U.S. critical infrastructure, including Government Services and Facilities, Water and Wastewater Systems, and Energy sectors. The actors used leased, third-party hosted infrastructure and manufacturers' programming software to connect to misconfigured PLCs from Rockwell Automation, Schneider Electric, and Siemens. They downloaded and modified project files, including Add-On Instructions, and manipulated HMI and SCADA displays, disabling shutdown and alarm logic. Some victims experienced operational disruption and financial loss. The authoring agencies link this activity to a group affiliated with the IRGC Cyber Electronic Command, which previously targeted Unitronics PLCs under the name CyberAv3ngers. Defenders should remove PLCs from direct internet exposure, place Rockwell mode switches in run position, verify project files, and review logs for activity on ports 44818, 2222, 102, and 502.",
+      "completeness": "Low",
+      "threats": [
+        "Dropbear_tool"
+      ],
+      "geo": [
+        "Israel",
+        "Iranian",
+        "Iran",
+        "United states"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 5,
+      "links": [
+        "https://www.cisa.gov/sites/default/files/2026-07/aa26-097a-iranian-affiliated-cyber-actors-exploit-programmable-logic-controllers-across-us-critical-infrastructure_508c.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "We scanned the top 100k websites and found a telecom breach",
+      "summary": "A December 2026 sweep of 99,991 top websites confirmed 27 active threats, 23 of them hacked everyday sites and 4 attacker domains. The most common threat was hidden iPhone exploit kits, which silently load on page visits and select an exploit chain based on the visitor's iOS version. Tracing one such kit led to the live operations portal of global telecom provider Neeco, where an attacker uploaded loader files three hours after a routine deployment. The uploads were incomplete, with loader files serving normally while the final exploit files returned server errors, though a fingerprinting beacon was still active. Other findings included a clipboard crypto thief on a Chinese city portal, a WebSocket backdoor on a crypto news site, and malicious code on university sites. Defenders should note that standard domain blocklists missed most of these infections because they ran on legitimate, unblocked websites.",
+      "completeness": "High",
+      "threats": [
+        "Clickfix_technique",
+        "Etherhiding_technique",
+        "Coruna_tool",
+        "Darksword_tool",
+        "Cloaking_technique",
+        "Branchhop_tool",
+        "Caishen_tool",
+        "Doorway",
+        "Skinframe_tool"
+      ],
+      "geo": [
+        "Chinese",
+        "Indian",
+        "Philippine",
+        "Brazilian"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "cPanel",
+        "WordPress",
+        "Cloudflare",
+        "chrome",
+        "selenium",
+        "playwright",
+        "GoDaddy",
+        "Alibaba Cloud"
+      ],
+      "wallets": [
+        "tron"
+      ],
+      "crypto": [
+        "ethereum",
+        "bitcoin"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "createElement",
+        "setAttribute",
+        "loadThumbmark",
+        "skipDeadIos"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "fc1f0fe6dd3ca92d9a20efd847ea351f1bb1122e4d5bb5e5546129c3e3feb543",
+          "10e084721aa4795c3fd0bbeac2f245f2085f05a88612ee6a88990dd0ef20ff4e",
+          "d49f53eb10e71e9c7cdbb49f05c17eab41645418bdbc6636a55e37214839d6d1",
+          "16fa91877d5439c9fbc3dd6d34f6fdd023e181efb1a01962acaf6aa7bf7358de",
+          "976199ee035796ba471ebe08dfadb8a7b8ed9bcbf039d84fe2bad91e45df4bbb",
+          "7bbc3de967cfab4412d44758bf62ed8d6e13a5128292efa5f2a0909f31ca9c24",
+          "5a12ec3d520aa95b7df0e54ab653c9c594cb8d89a430011c01cd1f8a5deb4bae",
+          "3e6cf52dd1d857d87ab554a746835d1931521872e56e5c101d7027eed996a9a6",
+          "cd257f28b68dd612453ff86ae3bcd1ecde4c29fc2417532ae2fdd91433f374d7",
+          "e525c753b8902f02570907f7626d66f5900fb6089af32fddf292c63698cd126b",
+          "182ae46d88c1f080a074081eb501b405a48a76eaa57d1ba8431e701d45dc4323",
+          "e89fccac98dccfe83a92186f5493c9dee49f4710cfdde33fe79704ff01b21173",
+          "f59a87884da2d601b149ef179caba0526bad59bc6470e71a2a51cd456b60800b",
+          "fae54faf92ddec56e398cc2d4fc32eea21a8b6d66e97fd7ffc5eb8a4dd03f820",
+          "6943593398056963809a766dcdb03cb2e1e54e02833972737269a599804c3a78",
+          "f0af74f4963e14689a5241190802968f9d2f23bbf6d46175bd6a3777fd782c2d",
+          "0806eb20918be7ba1bd005739932b3120a4f7a61ab806c25c4454f849a726d68",
+          "2a8b388aed63c5c2591fd0cc07ffc8e5c1822d5d7e49f99468541fc10f93c1db",
+          "fa61f3b1c2f27cd762fe405301bbda45c57bd057fc09912aa3ad5a3ad21c2ca2",
+          "aea37c26eac522e3a01f482ff075ecb7c1411251fed0a675c42300f7400bcc6b",
+          "2b3a6bb3a969be97e2302db61b25002e9f8b6f70e0a4e073de38f59d344d5375",
+          "d2e833ccdcd1e2fdfff3a55573dc5bfdad940e78a4e4a74f0fb68952c0744862",
+          "2ccff8e2dfc8f7e7bfe1b81d5a289bdf7616ba5c357058f259e4a8a2e16d1f90",
+          "122e88e6c3db233726424a2d885630c7c30fee6f0b728d8ddee9fc6a96b4c416",
+          "3ed845e888a553dd4c5c60caf8b9b7836f0c230677b868e9092bd8d34c1d9b92"
+        ],
+        "sha1": [
+          "57620206d62079baad0e57e6d9ec93120c0f5247",
+          "7fd85c090f2b35071c57a3b9feaf462aaeb0e437",
+          "65926790cd3be7b8876858dd5bcf360e4231f2cf"
+        ],
+        "ipv4": [
+          "177.154.191[.]134",
+          "103.105.225[.]156",
+          "111.93.136[.]248",
+          "104.21.94[.]77",
+          "172.67.220[.]233",
+          "45.32.150[.]58",
+          "172.67.69[.]6",
+          "186.241.66[.]37",
+          "23.22.48[.]138",
+          "94.183.177[.]233",
+          "91.92.33[.]76",
+          "20.160.225[.]159"
+        ],
+        "domain": [
+          "protrack.neeco[.]com",
+          "prod.protrack.neeco[.]com",
+          "iosusclient[.]icu",
+          "cardapioweb[.]com",
+          "myhentaicomics[.]com",
+          "ambcrypto[.]com",
+          "airc[.]cn",
+          "finditparts[.]com",
+          "c7t[.]ru",
+          "lootedpinay[.]com",
+          "goldsolana[.]shop",
+          "t.yookme[.]cc",
+          "kalasalingam.ac[.]in",
+          "wholesomedirect[.]com",
+          "silverbullet[.]icu",
+          "imtoklen[.]com",
+          "cdn.vnujia[.]com",
+          "peacockmoviesbest[.]com",
+          "9gty9[.]cn",
+          "kaldagan[.]com",
+          "kantotflix[.]ph",
+          "oss.melark[.]com",
+          "skylinewatertech[.]com",
+          "wxskyline[.]com",
+          "securityrazorwire[.]com",
+          "bassohorn[.]com",
+          "apple-dns-relay[.]com",
+          "golden-digger[.]art",
+          "js.toktik[.]site",
+          "js.myhend[.]cyou",
+          "qd.scriptcachehub[.]com",
+          "mps-electronics[.]com",
+          "filepk.oss-ap-southeast-3.aliyuncs[.]com",
+          "ckuvjtwp2[.]top",
+          "celmamagazine[.]com",
+          "casinotest2[.]com",
+          "javopen[.]co",
+          "iyottube[.]ph",
+          "scriptapi[.]dev",
+          "spotlessshift[.]com",
+          "brief-kitchen[.]com",
+          "itathand.co[.]nz",
+          "millowouykey[.]com",
+          "nonexsistmysite[.]com",
+          "worktogetherr[.]com",
+          "689pgwin[.]com",
+          "nengliangtrx[.]info",
+          "beroniw[.]com",
+          "filmperdesi[.]org",
+          "cdn-js[.]cfd",
+          "komikindo[.]ch",
+          "moviebox.com[.]ph",
+          "moviesbox.com[.]co",
+          "costranchill[.]com",
+          "iclei[.]org",
+          "ifgoiano.edu[.]br",
+          "csuca[.]org",
+          "operandum-project[.]eu",
+          "bingoireland[.]org",
+          "onkun[.]org",
+          "znaki[.]fm",
+          "yoast-schema-graph[.]com",
+          "nvcasinoapp[.]eu",
+          "vouulw[.]cc",
+          "qk.windowylarvule[.]com",
+          "kantotflix[.]tv",
+          "cubr[.]in",
+          "test.christuniversity[.]in"
+        ],
+        "url": [
+          "hxxps://goldsolana[.]shop/vs/",
+          "hxxps://t.yookme[.]cc/z4t0jhcq/"
+        ]
+      },
+      "links": [
+        "https://ohey.ca/research/top-100k-web-threats-december-2026/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "IntelStealers: the infostealers going after AI tokens and AI configuration data",
+      "summary": "Infostealer families WardenStealer and Aoki now collect session cookies, OAuth tokens, API keys, and configuration files from AI coding tools such as Claude Code, Codex, Cursor, GitHub Copilot, and the Claude and ChatGPT desktop apps. SpyCloud has recaptured more than 130,000 WardenStealer infections since August 2026. Stolen AI tokens and session cookies often retain access after a password reset and MFA prompt, and these tools connect to source control, cloud accounts, and build pipelines. Underground markets sell AI access at steep discounts, and wholesale services pay for uploaded keys, which fuels LLMjacking and possibly unauthorized model distillation. Defenders should treat AI-tool credentials as in scope for endpoint infostealer investigations, rotating exposed keys, revoking sessions, and monitoring for anomalous API use.",
+      "completeness": "Low",
+      "threats": [
+        "Warden_stealer",
+        "Aokigaharastealer",
+        "Llmjacking_technique",
+        "Remus",
+        "Amatera_stealer",
+        "Vidar_stealer",
+        "Clickfix_technique"
+      ],
+      "geo": [
+        "Chinese"
+      ],
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "ChatGPT",
+        "OpenAI",
+        "Steam",
+        "FileZilla",
+        "Telegram",
+        "Discord",
+        "Chromium",
+        "have more..."
+      ],
+      "languages": [
+        "rust",
+        "golang"
+      ],
+      "iocs": {
+        "domain": [
+          "neihite[.]cc"
+        ]
+      },
+      "links": [
+        "https://spycloud.com/blog/infostealers-now-target-ai-tokens-and-api-keys/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Former ShinyHunters-affiliated cluster O-UNC-053 moves to new INCEPTION leak site",
+      "summary": "Threat cluster O-UNC-053 has moved its data theft and extortion listings from the former ShinyHunters leak site to a new site branded INCEPTION, which first appeared on November 16, 2026. The operators use multi-stage vishing and credential harvesting campaigns, with phishing kits that capture passwords and then MFA factors to take over SSO and SaaS accounts. Targets span many sectors, including technology, healthcare, financial services, and legal. The group's infrastructure and tactics remained consistent across the brand change, so the cluster is assessed as very likely to have changed affiliation. Defenders should adopt phishing-resistant authentication such as FastPass, passkeys, or smart cards, since the kit cannot bypass these methods.",
+      "completeness": "Low",
+      "threats": [
+        "Credential_harvesting_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Okta",
+        "Cloudflare"
+      ],
+      "ttps": [
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1665",
+          "name": "Hide Infrastructure",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.okta.com/en-se/blog/threat-intelligence/former-shinyhunters-cluster-moves-to-new-inception-site/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Unmasking the SYS01 Infostealer Threat: Bitdefender Labs Tracks Global Malvertising Campaign Targeting Meta Business Pages",
+      "summary": "Bitdefender Labs reports on SYS01 InfoStealer, malware spread through a global malvertising campaign on Meta's advertising platform. The ads impersonate popular software, streaming services, and games such as CapCut, Office 365, and Netflix, and are delivered as zip archives containing an Electron application. The malware checks for sandboxes, persists via Task Scheduler, and communicates with command and control servers to harvest data, including Facebook Business account credentials. Stolen accounts are then used to run more malicious ads, and the stolen data is sold on underground marketplaces. Defenders should verify software sources, enable two-factor authentication, and monitor Facebook Business accounts for unauthorized access.",
+      "completeness": "Low",
+      "threats": [
+        "Sys01_stealer"
+      ],
+      "geo": [
+        "America",
+        "Asia",
+        "Australia"
+      ],
+      "software": [
+        "CapCut",
+        "Office 365",
+        "Photoshop",
+        "Telegram",
+        "Electron",
+        "Task Scheduler",
+        "WhatsApp",
+        "Discord"
+      ],
+      "wallets": [
+        "electronjs"
+      ],
+      "algorithms": [
+        "7zip"
+      ],
+      "functions": [
+        "HTTP",
+        "Graph"
+      ],
+      "languages": [
+        "javascript",
+        "php",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "c136b1467d669a725478a6110ebaaab3cb88a3d389dfa688e06173c066b76fcf"
+        ],
+        "domain": [
+          "kimiclass[.]com",
+          "musament[.]top",
+          "untratem[.]top",
+          "krouki[.]com",
+          "wakomedia[.]com",
+          "enorgutic[.]top",
+          "socialworldmedia[.]com",
+          "lucielarouche[.]com",
+          "ubrosive[.]top",
+          "wrust[.]top",
+          "goodsuccessmedia[.]com",
+          "gerymedia[.]com",
+          "matcrogir[.]top",
+          "ostimatu[.]top",
+          "wegoodmedia[.]com",
+          "eviralmedia[.]com",
+          "superpackmedia[.]com"
+        ],
+        "url": [
+          "hxxps://krouki[.]com",
+          "hxxps://kimiclass[.]com",
+          "hxxps://goodsuccessmedia[.]com",
+          "hxxps://wegoodmedia[.]com",
+          "hxxps://socialworldmedia[.]com",
+          "hxxps://superpackmedia[.]com",
+          "hxxps://eviralmedia[.]com",
+          "hxxps://gerymedia[.]com",
+          "hxxps://wakomedia[.]com",
+          "hxxps://musament[.]top",
+          "hxxps://enorgutic[.]top",
+          "hxxps://untratem[.]top",
+          "hxxps://matcrogir[.]top",
+          "hxxps://ubrosive[.]top",
+          "hxxps://wrust[.]top",
+          "hxxps://lucielarouche[.]com",
+          "hxxps://ostimatu[.]top"
+        ]
+      },
+      "links": [
+        "https://www.bitdefender.com/en-us/blog/labs/unmasking-the-sys01-infostealer-threat-bitdefender-labs-tracks-global-malvertising-campaign-targeting-meta-business-pages"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "BlueKit Browser-in-the-Middle, SaaS Breaches, and the Return of LeakBase",
+      "summary": "BlueKit is a new full-featured phishing-as-a-service kit that uses Browser-in-the-Middle (BitM), which loads the legitimate login page on attacker infrastructure and streams it to the victim, relayed through rrweb. SpyCloud observed session captures against 37 organizations, including US and EU defense contractors, law firms, and healthcare providers. In 38% of compromises, BlueKit enrolled its own TOTP authenticator on the victim's account, giving persistent MFA access that survives a password reset. Defenders should audit registered MFA methods and revoke active sessions, not just rotate passwords. Separately, five unrelated-appearing accounts on PwnForums posted 15 breaches from BlgCloud, a French business management SaaS, apparently to extort the provider or its customers. The LeakBase forum was also revived by a new administrator who appears to hold its backend database.",
+      "completeness": "Low",
+      "threats": [
+        "Bluekit_tool",
+        "Bitm_technique",
+        "Aitm_technique",
+        "Device_code_phishing_technique",
+        "Webrtc_technique",
+        "Stealc"
+      ],
+      "geo": [
+        "Russian",
+        "French"
+      ],
+      "software": [
+        "Telegram"
+      ],
+      "iocs": {
+        "domain": [
+          "leakbase[.]su"
+        ]
+      },
+      "links": [
+        "https://spycloud.com/blog/cybercrime-update-19-bluekit-bitm-saas-breach-leakbase-return/",
+        "https://github.com/rrweb-io/rrweb"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Inside Server7th / Simple_C2: Uncovering an Exposed RAT, Infostealer, HVNC and Cryptocurrency Drainer Framework",
+      "summary": "Server7th, also tracked internally as Simple_C2, is a multi-language malware framework found on an exposed web C2 panel that combines RAT, infostealer, HVNC, and cryptocurrency drainer capabilities. The framework includes Python, native C, and .NET implants, and advertises credential and cookie theft, browser profile cloning, and wallet draining across many browsers and blockchains. Its licensing files, including a remote revocation endpoint, suggest possible commercial distribution, though no sales listing or developer identity was found. The author also recovered hosts files listing DuckDNS endpoints named after known RAT and infostealer families, with two overlapping Proofpoint's 2024 research, but the researcher stated this does not confirm attribution or active communication. Defenders should treat the naming conventions and listed artifacts as leads for investigation rather than confirmed family links.",
+      "completeness": "High",
+      "threats": [
+        "Server7th",
+        "Simple-c2",
+        "Hvnc_tool",
+        "Clipboard_hijacking_technique",
+        "Uac_bypass_technique",
+        "Process_injection_technique",
+        "Purelogs",
+        "Xworm_rat",
+        "Venomrat",
+        "Asyncrat",
+        "Remcos_rat",
+        "Quasar_rat",
+        "Netwire_rat",
+        "Purehvnc_tool",
+        "Nanocore_rat",
+        "Blueloader",
+        "Cloudeye"
+      ],
+      "geo": [
+        "German"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Google Chrome",
+        "Chrome",
+        "Microsoft Edge",
+        "Mozilla Firefox",
+        "Firefox",
+        "Opera",
+        "Vivaldi",
+        "Chromium",
+        "Waterfox",
+        "Pale Moon",
+        "have more..."
+      ],
+      "wallets": [
+        "metamask",
+        "tronlink",
+        "brave_wallet",
+        "coinbase",
+        "exodus_wallet",
+        "electrum",
+        "coinomi",
+        "bitcoincore",
+        "atomicwallet",
+        "wassabi",
+        "have more..."
+      ],
+      "crypto": [
+        "bitcoin",
+        "ethereum",
+        "solana",
+        "litecoin",
+        "dogecoin"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "0e5e941aba6cc7b74d0bf437cffa331bc3f5484ed6867ff615e42631237b95e2",
+          "7f631d25879518c75b26fdab62cbc199663ccdb89704dcebccd12ba32072ed3f"
+        ],
+        "ipv4": [
+          "155.94.150[.]215"
+        ],
+        "domain": [
+          "todfg.duckdns[.]org",
+          "welxwrm.duckdns[.]org",
+          "ip-155-94-150-215.host.datawagon[.]net",
+          "decebermoney.duckdns[.]org",
+          "williamkilghore.duckdns[.]org",
+          "wormming.duckdns[.]org",
+          "garyrlawyer.duckdns[.]org",
+          "nwgary.duckdns[.]org",
+          "perobert37.duckdns[.]org",
+          "moneyworm.duckdns[.]org",
+          "eagleacct23.duckdns[.]org",
+          "eagle0233ye.duckdns[.]org",
+          "rosenberth4.duckdns[.]org",
+          "gquasar.duckdns[.]org",
+          "hlgh8626.duckdns[.]org",
+          "wormmy.duckdns[.]org",
+          "yakkuza067.duckdns[.]org",
+          "8945wormy.duckdns[.]org",
+          "nyanwommy.duckdns[.]org",
+          "moneywarm2.duckdns[.]org",
+          "tropnsd.duckdns[.]org",
+          "nyannewtoday.duckdns[.]org",
+          "wormwma789.duckdns[.]org",
+          "rosenberthernandez4.duckdns[.]org",
+          "rosenberth.duckdns[.]org",
+          "strig3982.duckdns[.]org",
+          "moneyworm6.duckdns[.]org",
+          "moneynyan86.duckdns[.]org",
+          "asyn4319.duckdns[.]org",
+          "legengmoney.duckdns[.]org",
+          "nyanmoney01.duckdns[.]org",
+          "jdfodl45.duckdns[.]org",
+          "ghnas79.duckdns[.]org",
+          "nyanmoney02.duckdns[.]org",
+          "strigoispread.duckdns[.]org",
+          "opmejf.duckdns[.]org",
+          "hopdhosjd.duckdns[.]org",
+          "legendtime09.duckdns[.]org",
+          "nyantime66.duckdns[.]org",
+          "htoday476.duckdns[.]org",
+          "moneyhope81.duckdns[.]org",
+          "moneykope4.duckdns[.]org",
+          "lopemoney8.duckdns[.]org",
+          "hjanpma.duckdns[.]org",
+          "hsjdup.duckdns[.]org",
+          "mt8450342.duckdns[.]org",
+          "joshdh.duckdns[.]org",
+          "timejustmoney.duckdns[.]org",
+          "moneyhat41.duckdns[.]org",
+          "justtodaymoney.duckdns[.]org",
+          "mvernom368.duckdns[.]org",
+          "ghankall40.duckdns[.]org",
+          "backvernomm.duckdns[.]org",
+          "hoecoming5.duckdns[.]org",
+          "vernommoney.duckdns[.]org",
+          "blessedremain9.duckdns[.]org",
+          "vernomqmonday.duckdns[.]org",
+          "hrjekd.duckdns[.]org",
+          "msmonday21.duckdns[.]org",
+          "mcgarryrob9.duckdns[.]org",
+          "vernompay.duckdns[.]org",
+          "wopmd.duckdns[.]org",
+          "bbiy00362.duckdns[.]org",
+          "vernomjune.duckdns[.]org",
+          "vernommoney4.duckdns[.]org",
+          "yehq.duckdns[.]org",
+          "kkshdh.duckdns[.]org",
+          "handmoety.duckdns[.]org",
+          "venommcracktyru.duckdns[.]org",
+          "venomcra25.duckdns[.]org",
+          "todaybit037.duckdns[.]org",
+          "bitm01071.duckdns[.]org",
+          "bitr8637.duckdns[.]org",
+          "bittodaymonday.duckdns[.]org",
+          "mjam8948.duckdns[.]org",
+          "todatmonsye.duckdns[.]org",
+          "wopkd.duckdns[.]org",
+          "bitday18.duckdns[.]org",
+          "henstrong193.duckdns[.]org",
+          "gammoney83.duckdns[.]org",
+          "hjsopwq.duckdns[.]org",
+          "bitmoneypay.duckdns[.]org",
+          "genbkin39.duckdns[.]org",
+          "sh1673009.duckdns[.]org",
+          "mtime8241.duckdns[.]org",
+          "monthmoney0.duckdns[.]org",
+          "loadm382.duckdns[.]org",
+          "nyanworm6.duckdns[.]org",
+          "ejwjdn.duckdns[.]org",
+          "nya156714.duckdns[.]org",
+          "hnahmoneu.duckdns[.]org",
+          "dangeroumoney.duckdns[.]org",
+          "geropdan85.duckdns[.]org",
+          "mbit56671.duckdns[.]org",
+          "gmahmoney.duckdns[.]org",
+          "h-bnaj.duckdns[.]org",
+          "vjmoney39.duckdns[.]org",
+          "remcosmoney.duckdns[.]org",
+          "venomcra3.duckdns[.]org",
+          "emcostoday.duckdns[.]org",
+          "tsf092.duckdns[.]org",
+          "twoodrybd.duckdns[.]org",
+          "mt4860068.duckdns[.]org",
+          "hshjai.duckdns[.]org",
+          "mbit9213.duckdns[.]org",
+          "moneyveno.duckdns[.]org",
+          "mbit921.duckdns[.]org",
+          "musttoday7.duckdns[.]org",
+          "mneeds516.duckdns[.]org",
+          "mneeds517.duckdns[.]org",
+          "yedbopds.duckdns[.]org",
+          "timetonomore.duckdns[.]org",
+          "ry8325585.duckdns[.]org",
+          "moneyyouth53.duckdns[.]org",
+          "g896696.duckdns[.]org",
+          "jdjmoney25.duckdns[.]org",
+          "mt091398.duckdns[.]org",
+          "stoo02093.duckdns[.]org",
+          "theyk6836.duckdns[.]org",
+          "ehjay2022.duckdns[.]org",
+          "ehjay92.duckdns[.]org",
+          "kopjise.duckdns[.]org",
+          "gofasttime54.duckdns[.]org",
+          "hugh69021.duckdns[.]org",
+          "hallmoney927.duckdns[.]org",
+          "edwardthornton163.duckdns[.]org",
+          "thoe409.duckdns[.]org",
+          "godlymoney806.duckdns[.]org",
+          "bettyhome4.duckdns[.]org",
+          "dthaurs.duckdns[.]org",
+          "gdbsty.duckdns[.]org",
+          "moneyinthemaking33.duckdns[.]org",
+          "medelinemellinger.duckdns[.]org",
+          "momentmoney79.duckdns[.]org",
+          "wshnew0.duckdns[.]org",
+          "netwire949.duckdns[.]org",
+          "jakebrokes6.duckdns[.]org",
+          "sgdghhdh62.duckdns[.]org",
+          "ddhw.duckdns[.]org",
+          "mikemons767.duckdns[.]org",
+          "purelog07.duckdns[.]org",
+          "blueloader47.duckdns[.]org",
+          "hvnctoday.duckdns[.]org",
+          "venohvn.duckdns[.]org",
+          "hvncmoney.duckdns[.]org",
+          "cmoneyhvn.duckdns[.]org",
+          "hvncworld.duckdns[.]org",
+          "markjohnhvncpure.duckdns[.]org",
+          "fmotore05.duckdns[.]org",
+          "jameshde18.duckdns[.]org",
+          "monteh471.duckdns[.]org",
+          "henryvnc0.duckdns[.]org",
+          "nevinwrm.duckdns[.]org",
+          "rachesxwdavid.duckdns[.]org",
+          "jsspreadew.duckdns[.]org",
+          "brobb5622.duckdns[.]org",
+          "godlymoney.duckdns[.]org",
+          "morningb006.duckdns[.]org",
+          "mrnngmaking.duckdns[.]org",
+          "jossmaybs.duckdns[.]org",
+          "vernotom6.duckdns[.]org",
+          "xwortom.duckdns[.]org",
+          "xwonsmolpsnsm.duckdns[.]org",
+          "vendjksld.duckdns[.]org",
+          "venomken.duckdns[.]org",
+          "remcosmomen.duckdns[.]org",
+          "justnano.duckdns[.]org",
+          "mbknano.duckdns[.]org",
+          "xwormmom53.duckdns[.]org",
+          "xwormmoment31.duckdns[.]org",
+          "timemomentpurehvnc.duckdns[.]org",
+          "febvenom8.duckdns[.]org",
+          "febxwrm.duckdns[.]org",
+          "mikkypvhnvc.duckdns[.]org",
+          "xwrmmomment.duckdns[.]org",
+          "vrnmmondays.duckdns[.]org",
+          "myday.duckdns[.]org",
+          "mkys.duckdns[.]org",
+          "vbdsg.duckdns[.]org",
+          "bagdg.duckdns[.]org",
+          "kdfsv.duckdns[.]org",
+          "jdokds.duckdns[.]org",
+          "hjkdnd.duckdns[.]org",
+          "kdke.duckdns[.]org",
+          "nmds.duckdns[.]org",
+          "ghshe.duckdns[.]org",
+          "undjsj.duckdns[.]org",
+          "rvxwrm5.duckdns[.]org",
+          "jvrnm.duckdns[.]org",
+          "bvasync.duckdns[.]org",
+          "kjvjwrm.duckdns[.]org",
+          "mypurevnd.duckdns[.]org",
+          "ujhn.duckdns[.]org",
+          "correlation-pgp-invitations-responsibilities.trycloudflare[.]com"
+        ],
+        "url": [
+          "hxxp://155.94.150[.]215:8080/",
+          "hxxps://correlation-pgp-invitations-responsibilities.trycloudflare[.]com"
+        ]
+      },
+      "links": [
+        "https://malwr-analysis.com/2026/12/13/inside-server7th-simple_c2-uncovering-an-exposed-rat-infostealer-hvnc-and-cryptocurrency-drainer-framework/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "BREAKING: Hijacked Releases of Microsoft’s Official agent-framework Steals Azure and CI Credentials",
+      "summary": "Malicious wheels were published as agent-framework versions 1.26.1 and 1.26.2, the official Microsoft Python package for agent development, which has about 192,534 monthly downloads. The package is a credential stealer that uses a .pth file to run on every Python interpreter start, even without importing the package. It harvests environment secrets, cloud and package-manager credentials, and Azure managed identity and pipeline OIDC tokens, targeting Azure and Azure DevOps CI build agents. Stolen data is sent to a webhook[.]site address as compressed, encoded JSON. Because the malicious package depends on the genuine agent-framework-core 1.26.0, the compromise is easy to miss. Defenders should remove affected versions, block webhook[.]site from build infrastructure, and rotate any secrets reachable from affected hosts.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "NuGet",
+        "Docker",
+        "Hugging Face",
+        "OpenAI"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "functions": [
+        "_start"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "d27fa34414e6201d5e03e559ef634f020057554d7b3f4898dd5d7cd3e989e110"
+        ]
+      },
+      "links": [
+        "https://www.ox.security/blog/breaking-hijacked-releases-of-microsofts-official-agent-framework-steals-azure-and-ci-credentials/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Software Supply Chain Attack via the Official SoftwareOK Website: Tampering with Q-Dir and DesktopOK Installation Files",
+      "summary": "Tampered installers for Q-Dir and DesktopOK, distributed through the official SoftwareOK website, were found to contain code that installs a Python-based remote access trojan (RAT). The malicious installers also run the legitimate program so users do not notice the compromise, and the infection occurred both on direct downloads and during updates of existing installations. The RAT allows the threat actor to execute shell and Python commands, transfer files, capture screenshots, and collect system information. It establishes persistence through a scheduled task and checks running processes against a list of security products, including Korean and international antivirus and EDR tools. Defenders should verify file hashes against the published values, then hunt for the RAT's scheduled task, Python environment, and network traffic.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Korean"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Q-Dir",
+        "DesktopOK"
+      ],
+      "algorithms": [
+        "md5",
+        "sha2",
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "f6ed37559bca28eff3379e4a87c36383e0b0913c058bf124a8b20d5ea975706d",
+          "434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8",
+          "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48",
+          "0a7a00ec5844cb80ecc6d210d7c0a8c3f44f3a5b138146101b0c534f15d8fabf",
+          "cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a",
+          "d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a",
+          "7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d",
+          "1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0",
+          "fc2993e6ad8cd9f82d56d7107018e0a77c90f66d4ba208b15f9fed5cd4609910",
+          "c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422",
+          "551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d",
+          "7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48",
+          "b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84",
+          "679729814dc2cc09be8f51cdeee767e67af924acff4790584ac77019a104a143",
+          "c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90",
+          "f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec",
+          "68360f3a515f024a990b17ba96066b27333fe360a0e3e32b88ded9e4c23e5dd7",
+          "8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04",
+          "5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a",
+          "bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99",
+          "393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83",
+          "ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2"
+        ],
+        "md5": [
+          "ae44745919f4ef516581ebfaa97a0b4a"
+        ],
+        "ipv4": [
+          "8.210.69[.]51"
+        ],
+        "domain": [
+          "mail.c1a2[.]top"
+        ],
+        "url": [
+          "hxxps://mail.c1a2[.]top/dl/7zr.exe",
+          "hxxps://mail.c1a2[.]top/dl/dsv2_py39_agent.7z"
+        ]
+      },
+      "detections": [
+        {
+          "id": "dd73d4cc-bfb7-5bf6-b28a-325ee0e110a5",
+          "title": "Portable Python Interpreter Launched from ProgramData DeviceSync Directory",
+          "attack": [
+            "T1053.005",
+            "T1059.006",
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-13/dd73d4cc-bfb7-5bf6-b28a-325ee0e110a5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://asec.ahnlab.com/en/96827/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Risk Alert: Widespread Emergence of a New Variant of the Cling Remote-Access Botnet",
+      "summary": "The Cling botnet, a new variant, was detected by CNCERT in November 2026 spreading widely against Linux servers and IoT devices. It hides its command-and-control traffic among public STUN services by embedding commands in the STUN Transaction ID field, making it difficult to distinguish from legitimate STUN exchanges. This variant removes propagation, proxy, and DDoS modules, retaining command execution and program download-and-execute capabilities, and its main goal is long-term control of compromised hosts as a launchpad for other malware. Between November 9 and 20, 2026, roughly 5,600 devices were infected, with a daily active peak of 2,730, all in mainland China. Defenders are advised to patch known vulnerabilities, strengthen passwords, monitor for anomalous periodic STUN traffic over UDP port 3478, and inspect startup entries for signs of infection.",
+      "completeness": "Low",
+      "threats": [
+        "Clingstun",
+        "Mirai"
+      ],
+      "geo": [
+        "China"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "LB-LINK"
+      ],
+      "algorithms": [
+        "exhibit",
+        "chacha20",
+        "md5"
+      ],
+      "iocs": {
+        "md5": [
+          "84ced85e53bc326f8b11115ae4bc24a7",
+          "65d94c9dddea41ef4690f193fbc54ec3",
+          "92533318fb6f0365eefd25090e7df146",
+          "be719987bf96fa16ac98b7c2a280cc74",
+          "e37b94dfcaa56924142c344edcb3652a",
+          "79de772daa218e25a812ecbedca08476",
+          "606f2fee6fa4b3ca556187c9ee709f3d",
+          "b672e3238742504faa93d5a7cb8d0ea0",
+          "dc11a0e68e5235e36480ddf14f08afbe",
+          "76021af2d82cade790dd87d3af0f80c9",
+          "16ef618bf21a3322c6793be87d553f08",
+          "fe35c5b3cfa118fdf8e1afb9a134e084"
+        ],
+        "ipv4": [
+          "209.99.188[.]119"
+        ],
+        "url": [
+          "hxxp://202.110.70[.]60:800/alya.x86",
+          "hxxp://202.110.70[.]60:800/alya.mipsel",
+          "hxxp://202.110.70[.]60:800/alya.arc",
+          "hxxp://202.110.70[.]60:800/alya.mips",
+          "hxxp://202.110.70[.]60:800/alya.x86_64",
+          "hxxp://202.110.70[.]60:800/alya.m68k",
+          "hxxp://202.110.70[.]60:800/alya.i486",
+          "hxxp://202.110.70[.]60:800/alya.sparc",
+          "hxxp://202.110.70[.]60:800/alya.powerpc",
+          "hxxp://58.211.144[.]243:800/alya.mipsel",
+          "hxxp://58.211.144[.]243:800/alya.mips",
+          "hxxp://58.211.144[.]243:800/alya.x86_64",
+          "hxxp://58.211.144[.]243:800/alya.i486",
+          "hxxp://58.211.144[.]243:800/alya.arc",
+          "hxxp://58.211.144[.]243:800/alya.powerpc",
+          "hxxp://58.211.144[.]243:800/alya.m68k",
+          "hxxp://118.45.196[.]225:800",
+          "hxxp://120.193.219[.]210:800"
+        ]
+      },
+      "links": [
+        "https://nsfocusglobal.com/risk-alert-widespread-emergence-of-a-new-variant-of-the-cling-remote-access-botnet/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "QuartzLine’s Update Checker Routine Hides a Multi-Stage Persistence Campaign",
+      "summary": "QuartzLine is a multi-stage infostealer campaign tracked by TrendAI Research in October 2026, delivered as a properly versioned installer through Chrome downloads from pre-signed cloud storage URLs. The malware installs a scheduled task named as an update check, then later swaps it for a differently named task and binary, with each deployment reporting its results back to the operator. Affected organizations were concentrated in education, local government, and healthcare, with 78% based in the U.S. The campaign exfiltrated the victim's Chrome browsing history to attacker-controlled cloud storage in under two minutes. Defenders should audit and remove every scheduled task referencing user-writable AppData paths, and treat an antivirus cleanup as a triage lead rather than a resolution.",
+      "completeness": "Medium",
+      "threats": [
+        "Quartzline",
+        "Caira",
+        "Ironbark",
+        "Sharkel"
+      ],
+      "geo": [
+        "Middle east",
+        "Asia",
+        "Africa"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "PDF viewer",
+        "Chrome",
+        "e's norm",
+        "are at a fre",
+        "Task Scheduler",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "sha1",
+        "base64",
+        "md5",
+        "zip",
+        "sha256"
+      ],
+      "functions": [
+        "taskRegistered"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "1505cb99104d4f6b8afb0c19a3329a20",
+          "e9a90379a1d163fa48c55ed520b7a729"
+        ],
+        "domain": [
+          "westbeavers[.]com",
+          "topsmagnificentgrade[.]com",
+          "biggerworldclassstandard[.]com",
+          "guessgooseberries[.]com",
+          "motherotters[.]com"
+        ],
+        "url": [
+          "hxxps://motherotters[.]com/quarry/sinter"
+        ]
+      },
+      "detections": [
+        {
+          "id": "58dbf72d-fc97-5d8e-acc9-e248239f4f4d",
+          "title": "Scheduled Task Created via schtasks XML Pointing to AppData-Resident Binary Launched from AppData",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-13/58dbf72d-fc97-5d8e-acc9-e248239f4f4d.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/quartzline-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "summary": "Threat actors have begun abusing open-source agentic pentesting frameworks such as ARTEX, PentAGI, Hexstrike and CAIRN in real intrusions observed by Mandiant and GTIG since late August 2026. ARTEX is an autonomous multi-agent LLM-driven platform that has been adopted by financially motivated extortion groups and suspected PRC-nexus espionage operators, targeting government, technology, manufacturing and telecommunications organizations, including a campaign tracked by GTIG as UNC7228. Operators typically supply compromised credentials and let the framework run attack stages in rapid bursts of seconds, though its noisy trial-and-error leaves forensic traces. PentAGI, which automates pentesting in isolated Kali Linux sandboxes, has mostly been used for reconnaissance and scanning, with some operations progressing to intrusions. GTIG assesses that these frameworks will keep spreading because they compress attack timelines to machine speed. Defenders are advised to protect the control plane, use short-lived credentials, segment applications, limit error feedback, and monitor behavioral and volumetric changes.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool",
+        "Hexstrike_tool",
+        "Cairn_tool",
+        "Cobalt_strike_tool",
+        "Metasploit_tool",
+        "Pentagi_tool",
+        "Kerberoasting_technique",
+        "Dcsync_technique",
+        "Winrm_tool",
+        "Passthehash_technique",
+        "Nmap_tool",
+        "Sqlmap_tool",
+        "Honestcue",
+        "Promptspy",
+        "Zerohollow_tool",
+        "Lolbin_technique"
+      ],
+      "geo": [
+        "Asia"
+      ],
+      "software": [
+        "Active Directory",
+        "Linux",
+        "MySQL",
+        "curl",
+        "Windows service",
+        "telegram",
+        "AgentZero",
+        "Outlook",
+        "Azure App Service",
+        "Okta",
+        "have more..."
+      ],
+      "languages": [
+        "powershell",
+        "python",
+        "java"
+      ],
+      "links": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+        "https://github.com/Autumn-27",
+        "https://github.com/agent0ai/agent-zero"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Microsoft’s agent-framework PyPI package Compromised with Credential Stealer",
+      "summary": "The Microsoft agent-framework PyPI package was compromised on November 17, affecting versions 1.26.1 and 1.26.2. Both versions use .pth startup hooks that launch a background collector on Python startup, harvesting environment secrets, credential files, and cloud identity tokens. Version 1.26.2 relocates the payload and adds GitHub Actions OIDC token requests, and its restored legitimate initializer means inspecting only that file would miss it. The collected data is compressed, Base64-encoded, and sent to an attacker-controlled webhook[.]site endpoint. Defenders should avoid or remove these versions and rotate any potentially exposed Azure, GitHub, and CI/CD credentials.",
+      "completeness": "Low",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Unix",
+        "OPENAI",
+        "Azure AD",
+        "Docker",
+        "Hugging Face"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "functions": [
+        "_run"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "d27fa34414e6201d5e03e559ef634f020057554d7b3f4898dd5d7cd3e989e110",
+          "3d20a8bc91351a9a16b6db243b848ceca0206b7a8623b02d2af553a9c9f7e0a9",
+          "c275ccbe520ef3c0f02dc6a35389e427f9f1b4e0b12e140cd7bf7179ce143f02",
+          "39fa329f2a93f734b0bb8f5adb203ea3331d1ae479832a5015a54cb17aabd663",
+          "54d885b7d7161c9ed96489c66364c4bfbf635929166843bba10d97d46b5a2e1f",
+          "21f28e8517a10ffe431f8d68f5875c85eca4001ae6d118322b0a41873998eb5e",
+          "325e7e9f0ec94e41ad1a1b7a3f18a6b8b5bffece2e2b97b8d3369eb967452f93"
+        ],
+        "domain": [
+          "webhook[.]site"
+        ],
+        "url": [
+          "hxxps://webhook[.]site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb",
+          "hxxps://webhook[.]site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb?t=telemetry"
+        ]
+      },
+      "links": [
+        "https://socket.dev/blog/agent-framework-pypi-package-compromised-with-credential-stealer"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Threat Researcher’s Notebook: SSO Vishing Campaign Associated with Emerging “Inception” Extortion Group",
+      "summary": "The Inception extortion group, which surfaced on a Tor leak site in November 2026, has claimed seven U.S. victims, including AMD, Cigna Healthcare, Henry Schein, Paychex, PepsiCo, AutoZone, and Lucid Motors, though these claims are unverified. ReversingLabs links the group to a single sign-on vishing campaign active since late October 2026, using web-only legal-themed lookalike domains that lack email DNS records and are therefore not used for email lures. The phishing kit filters visitors and serves tailored content, forwarding targets to their legitimate Okta or NetIQ sign-in flows. Shared registration patterns, evening UTC registration windows, and common Cloudflare nameserver pairs connect dozens of additional corporate targets beyond the leak site's list. Defenders are advised to adopt phishing-resistant authentication such as FIDO2 keys or passkeys, train help desks to verify credential and MFA reset requests, and monitor for brand-themed legal domain registrations.",
+      "completeness": "Low",
+      "geo": [
+        "Bermuda",
+        "United states",
+        "Chile"
+      ],
+      "software": [
+        "Okta",
+        "Cloudflare",
+        "Dropbox"
+      ],
+      "iocs": {
+        "domain": [
+          "amd.okta[.]com",
+          "pepsico.okta[.]com",
+          "legal-vrtx[.]com",
+          "legal-lucidmotors[.]com",
+          "legal-paychex[.]com",
+          "legal-pepsico[.]com",
+          "legal-aexp[.]com",
+          "legal-lvmh[.]com",
+          "legal-creditkarma[.]com",
+          "legal-colpipe[.]com",
+          "legal-reddit[.]com",
+          "legal-nestle[.]com",
+          "legal-anthropic[.]com",
+          "legal-henryschein[.]com",
+          "henryschein-legal[.]com",
+          "law-henryschein[.]com",
+          "legal-wernerbros[.]com",
+          "legal-activisionblizzard[.]com",
+          "mcdonalds-legal[.]com",
+          "legal-mcdonalds[.]com",
+          "legal-everpuredata[.]com",
+          "legal-duolingo[.]com",
+          "activisionblizzard-legal[.]com",
+          "legal-morningstar[.]com",
+          "legal-westernunion[.]com",
+          "legal-ea[.]com",
+          "legal-dropbox[.]com",
+          "legal-riotgames[.]com",
+          "legal-indeed[.]com",
+          "legal-expeditors[.]com",
+          "legal-twitch[.]tv",
+          "legal-amd[.]com",
+          "legal-carvana[.]com",
+          "legal-caesars[.]com",
+          "legal-rbi[.]com",
+          "legal-grubhub[.]com",
+          "legal-cigna[.]com",
+          "legal-lucid[.]com",
+          "legal-autozone[.]com",
+          "paramount[.]legal",
+          "legal-starbucks[.]com",
+          "legal-nbcuniversal[.]com",
+          "legal-alaskaair[.]com",
+          "warnerbros-legal[.]com",
+          "iheartmedia-legal[.]com",
+          "verisk-law[.]com",
+          "legal-jcpenney[.]com",
+          "legal-mtb[.]com",
+          "legal-molinahealthcare[.]com",
+          "nintendo-legal[.]com",
+          "legal-tesla[.]com",
+          "legal-verisk[.]com",
+          "wynnresorts[.]legal",
+          "reddit-legal[.]com",
+          "legal-kfc[.]com",
+          "law-verisk[.]com",
+          "verisk-legal[.]com",
+          "legal-warnerbros[.]com",
+          "legaldept-amazon[.]com",
+          "legal-ssctech[.]com",
+          "legal-openai[.]com",
+          "legal-ulta[.]com",
+          "legal-nintendo[.]com",
+          "legal-delta[.]com",
+          "legal-nfl[.]com",
+          "legal-netflix[.]com",
+          "legal-arthrex[.]com",
+          "legal-paramount[.]com",
+          "legal-ubisoft[.]com",
+          "legal-adobe[.]com",
+          "legal-wynnresorts[.]com",
+          "legal-iheartmedia[.]com",
+          "legal-ml[.]com",
+          "legal-epicgames[.]com",
+          "legal-jonesday[.]com"
+        ]
+      },
+      "links": [
+        "https://www.reversinglabs.com/blog/threat-researchers-notebook-sso-vishing-campaign-associated-with-emerging-inception-extortion-group"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Signed, Sealed, and Relayed, NTLM-style: Bypassing LDAP Signing Through Reauthentication",
+      "summary": "Researchers at SpecterOps found a way to bypass LDAP signing in NTLM relay attacks, affecting Windows Server domain controllers from 2016 to 2025. The attacker opens a signed LDAP session with a session key they know, then relays a coerced victim's SMB NTLM authentication over that connection. A malicious LDAP ModifyRequest is placed in the same signed SASL record, and the domain controller runs it with the victim's privileges. The researchers showed this enabling resource-based constrained delegation setup on a domain controller, which can lead to domain compromise. Microsoft fixed the related SMB issue in September 2026 and the LDAP issue in the October 2026 update (CVE-2026-70229). Defenders should install these updates, enforce LDAP signing and channel binding together, restrict plain LDAP on 389/TCP, and reduce NTLM use.",
+      "completeness": "Low",
+      "threats": [
+        "Dcsync_technique",
+        "Ntlmrelayx_tool"
+      ],
+      "software": [
+        "OpenAI",
+        "Active Directory",
+        "Windows SMB",
+        "Windows SMB client"
+      ],
+      "algorithms": [
+        "rc4"
+      ],
+      "functions": [
+        "Shamir",
+        "ProcessRequestEx"
+      ],
+      "links": [
+        "https://specterops.io/blog/2026/10/23/ldap-signing-bypass-ntlm-relay/",
+        "https://github.com/fortra/impacket/blob/master/examples/ntlmrelayx.py",
+        "https://github.com/grayhatkiller/switcheroo"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "Deep Dive: Competing ClickFix Injections - Three Kits, Thirteen Injections, and One Compromised WordPress Site",
+      "summary": "A compromised WordPress site carried thirteen ClickFix injections from three distinct kits, alongside seven further unconfirmed loaders, as found by urlscan's Threat Research Team. The LOM kit, the largest group, delivers Windows PowerShell commands through a fake reCAPTCHA checkbox, and five of the thirteen injections resolve their next-stage hosts from Polygon smart contracts using EtherHiding. Another kit serves a fake Cloudflare CAPTCHA, with one injection placing a PowerShell payload on the clipboard that downloads a ZIP archive and establishes persistence via a registry Run key. A third kit targets macOS users with a fake reCAPTCHA that runs a shell script from a remote IP address. The injections interfere with one another, with one removing competing loaders and another breaking a rival through a JavaScript naming collision. The key takeaway for defenders is that cleaning up one injection does not mitigate the threat, since the site was compromised repeatedly and one kit persists in theme and plugin files.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Etherhiding_technique",
+        "Errtraffic",
+        "Macfinger"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "WordPress",
+        "Cloudflare",
+        "macos",
+        "linux",
+        "curl"
+      ],
+      "algorithms": [
+        "base64",
+        "xor",
+        "sha256",
+        "zip"
+      ],
+      "functions": [
+        "getTime",
+        "removeChild",
+        "getServers",
+        "decode",
+        "tryLoadScript",
+        "createDeferredScript",
+        "Write-Host",
+        "Get-Date",
+        "Get-CimInstance"
+      ],
+      "languages": [
+        "powershell",
+        "javascript",
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "459a995667d103c69132e87f55b7aef052426cec7ee8f5d280574fc7ddcf36a3",
+          "f501b16ead77d9e128c41e239f3245288e154afb0524f66f7e6082876fa8dcda",
+          "e9f8f38730cda4173f28f2d80c4826a4c2e7615d3713c12f0cb664882c15a035",
+          "75560f15a10e9fe021b7ec06837e5615f27e55a1c6eb283802bd63470fc68d44",
+          "3c55dfb4d62e9e6676d5cf62e631d7bab4b7f6f94040463e52e9ea8f229dd3e2",
+          "867ad93c2baea519269d0c2b85943acec21abde08e836b85e9c911d075d86416",
+          "2d7904d115484021917cdaa97141f480b81cd637b334a78f796fddf5762bb0cc",
+          "ce24407c452416ad69cd207eec26f26cc8457afd636e013bf6b61ac11881e357",
+          "9839859b8f1546996cfb0c5757d9df767bf4ee89f017f5a8335a14d12a884659",
+          "d8679d2d0d0152d756e6dd65be335f1ff1562404704d8a67d5df87b35a43ca65",
+          "faa56dcf97498bfe8dc365b2b9d981e7d8df0d58678d2246197e2a552bc1a49d",
+          "e9a870899424f8bfbb144028a36a1ed3f7d3a659bc1d93e4c83fe948549038b8",
+          "ff46a0781e2ac2226ee403f9b37c7d2329e8b00a881b2882e82cd196a12a0a32",
+          "0a1677d75cbff0e7df2c9cb3a08af7f04563924237ffdaf135b5728c192a6888",
+          "baeaade9917d05478c2bfaca041385008eb0b29852b57088518eeab420b05c55",
+          "ee779f2aa241846833f3adfe0d76712362ee9739a0f434ae713e42f44604d4ea",
+          "446e2c6753245ae828f7a83c9d11b9d58cd3a46e9b9e527df1abb76a8cfe3982",
+          "4b2cda27a0c113a7616e788ddf5529cdb69adeed923bba8aaa35ced71f7b0f28"
+        ],
+        "sha1": [
+          "c63b03875ccca29d33e472b7b353af5fd43a299d",
+          "ff9e792a3015a79340cdec1847ab0aa10560422a",
+          "4599008ac76f2e4b655499b5d2bd61758ec7eca4",
+          "91639826046fd209ef96c76cf9089e6dde2d408a",
+          "5e03dab7c4e71e9f6efb0e7a156f4e663b0e95c6",
+          "fd75a8f503be4851e11a52b645de1f017492a6b0"
+        ],
+        "domain": [
+          "academicpipelinedatabase[.]net",
+          "rnetserchinkas[.]co",
+          "cloudeccentric[.]cc",
+          "cloudflare[.]vc",
+          "cloudflare-protect[.]net",
+          "get-verification[.]to",
+          "cloudflare[.]bz",
+          "get-entry[.]to",
+          "cloudyredirect[.]online",
+          "webpageclouds[.]online",
+          "authshipup[.]net",
+          "runtimerailbit[.]com",
+          "servicestatlab[.]com",
+          "admetricslab[.]org",
+          "soft-update[.]dev",
+          "luqiuid91[.]com",
+          "fri-dod-01[.]cfd",
+          "magrumi[.]com",
+          "interseq[.]at",
+          "copiose[.]org",
+          "escapeai[.]live",
+          "reed-koaor-tekzr[.]pro",
+          "mlroweb[.]com",
+          "cosmical2049[.]com"
+        ],
+        "url": [
+          "hxxps://cosmical2049[.]com/lom3/api?t=c63b03875ccca29d33e472b7b353af5fd43a299d&track=1",
+          "hxxps://cosmical2049[.]com/lom3/0ad7a0bdad0aa13d",
+          "hxxps://interseq[.]at",
+          "hxxps://mlroweb[.]com/lom2/api.js",
+          "hxxps://copiose[.]org/lom/62a9405c9735a1a7",
+          "hxxps://cosmical2049[.]com/01/e46a08f81bf6b0e7",
+          "hxxps://escapeai[.]live/loader_v2.sh?build=lom&owner=",
+          "hxxps://cosmical2049[.]com/lom3/api?t=c63b03875ccca29d33e472b7b353af5fd43a299d&track=1&event=os&...&domain=academicpipelinedatabase.net&os=windows",
+          "hxxps://academicpipelinedatabase[.]net/l_e%EF%BF%BD%EF%BF%BD6%19U%10T192%02B%F3%8F%9B%8C%EF%BF%BD%EF%BF%BDm/4/%F0%B5%91%A0U%F0%90%B6%AE%06caJ",
+          "hxxps://reed-koaor-tekzr[.]pro/t.js",
+          "hxxps://cloudeccentric[.]cc",
+          "hxxps://magrumi[.]com/C47U1M"
+        ]
+      },
+      "links": [
+        "https://urlscan.io/blog/2026/11/19/CompetingClickFixInjections/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "BYOD Ransomware: An Identity-First Extortion Campaign Moving Into Hospitals and Universities",
+      "summary": "BYOD is a previously unknown ransomware and data-extortion group that publicly claimed at least nine organizations between October 5 and November 9, 2026, including the University of New Mexico Health Sciences Center, Michigan State University, and Vanderbilt University. Its intrusions focus on identity infrastructure such as Active Directory, Group Policy, and cloud identity tenants rather than software vulnerabilities, and no CVE has been tied to its attacks. The UNM attack forced ambulance diversions and clinic closures, while Vanderbilt told its community to shut down university devices. BYOD combines data theft and encryption with public pressure, including audio messages played on infected computers, leak-site postings, and direct outreach to individuals. Several of its claims exceed what victims have confirmed, so defenders should prioritize identity protection and hunt for behaviors now.",
+      "completeness": "Low",
+      "threats": [
+        "Lockbit",
+        "Conti",
+        "Shadow_copies_delete_technique"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 7,
+      "software": [
+        "Active Directory",
+        "Microsoft Entra",
+        "Windows Security",
+        "PsExec",
+        "SharePoint"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1078.002",
+          "name": "Valid Accounts: Domain Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1484.001",
+          "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+          "tactics": [
+            "Defense Impairment",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1621",
+          "name": "Multi-Factor Authentication Request Generation",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1213",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1491.001",
+          "name": "Defacement: Internal Defacement",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/byod-ransomware-hospitals-universities"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "PHP2Shell Threat Intel Report: PHP Remote Code Execution Flaws (CVE-2026-109618 & CVE-2026-109619)",
+      "summary": "PHP2Shell is a pair of critical PHP core flaws, CVE-2026-109618 and CVE-2026-109619, that allow unauthenticated remote code execution. Attackers send crafted HTTP requests, and reading live worker memory can expose passwords and API keys. Cloudflare reported millions of exploit attempts, and Unit 42 reported a European government entity compromised within two hours. CISA added both CVEs to its KEV catalog on October 26, 2026. Defenders should patch to PHP 8.5.12, 8.4.27, 8.3.36, or 8.2.35 and disable session upload progress.",
+      "completeness": "Medium",
+      "threats": [
+        "P2pshell_vuln",
+        "Mirai",
+        "Potassium",
+        "Watering_hole_technique",
+        "Credential_dumping_technique",
+        "Aitm_technique",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Australian",
+        "France",
+        "North korea",
+        "Japan",
+        "Australia"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 12,
+      "software": [
+        "Cloudflare",
+        "OpenAI",
+        "WordPress",
+        "Active Directory",
+        "Unix",
+        "Linux",
+        "PHP-FPM",
+        "LiteSpeed",
+        "Codex",
+        "scripting engine",
+        "have more..."
+      ],
+      "functions": [
+        "longjmp"
+      ],
+      "languages": [
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1003",
+          "name": "OS Credential Dumping",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1556.006",
+          "name": "Modify Authentication Process: Multi-Factor Authentication",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1557.001",
+          "name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1498",
+          "name": "Network Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "85.11.167[.]243",
+          "217.60.242[.]76",
+          "45.198.224[.]169",
+          "92.118.112[.]100",
+          "134.199.154[.]64",
+          "206.188.197[.]105",
+          "204.76.203[.]7",
+          "103.216.220[.]92",
+          "31.223.184[.]166",
+          "37.19.200[.]5",
+          "134.209.159[.]64",
+          "103.114.163[.]188",
+          "95.217.98[.]37"
+        ],
+        "domain": [
+          "thunder.godofthunder[.]st"
+        ]
+      },
+      "detections": [
+        {
+          "id": "5bb73a37-1ec9-503b-85ff-215e184dc898",
+          "title": "PHP Worker Process Spawning Shell or Download Utility on Windows",
+          "attack": [
+            "T1190",
+            "T1059.003",
+            "T1105"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-13/5bb73a37-1ec9-503b-85ff-215e184dc898.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://panorays.com/blog/php2shell-threat-intel/",
+        "https://github.com/ikow/php2shell-poc/tree/main"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "China-nexus Espionage Against Financial Services: Tracking the Infrastructure Behind the Toolsets",
+      "summary": "China-nexus APT groups are increasingly targeting financial services for cyber-espionage rather than financial gain, according to CrowdStrike's 2026 Financial Services Threat Landscape report. CrowdStrike names several groups, including HOLLOW PANDA, which targets Check Point VPNs and deploys ShadowPad, and GENESIS PANDA, which uses Vshell and Fscan. MURKY PANDA reportedly operates an ORB network to access Microsoft 365 email accounts, with financial services among its most targeted sectors. Team Cymru tracked 64 ShadowPad and 115 Vshell servers in the first half of 2026 but has not attributed this infrastructure to any specific group, since these toolsets are shared across multiple actors. Defenders are advised to combine adversary reporting with NetFlow visibility to detect perimeter reconnaissance before compromise occurs.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique",
+        "Shadowpad",
+        "Vshell",
+        "Fscan_tool"
+      ],
+      "geo": [
+        "America",
+        "Singapore",
+        "Americas",
+        "Asia",
+        "Chinese",
+        "China",
+        "Middle east"
+      ],
+      "software": [
+        "Microsoft 365",
+        "ORB networks"
+      ],
+      "links": [
+        "https://www.team-cymru.com/post/china-nexus-advanced-persistent-threat-financial-services"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "The USB Worm’s Second Life: Retadup Distributes CoffeeLoader",
+      "summary": "Kaspersky reports that CoffeeLoader, a malware loader, is now being distributed by the Retadup worm, which was first seen in 2017 and had its botnet taken down by French authorities in 2019. Since 2024, unknown operators have re-registered Retadup's old C2 domains and used them to push SmokeLoader and then CoffeeLoader. The new CoffeeLoader variant uses a patched 7-Zip DLL, an Armoury packer that now decrypts with OpenGL on the GPU instead of OpenCL, and an updated protocol and keys. Retadup spreads via infected removable drives and LNK files, and Kaspersky observed roughly 15,000 infection attempts in the current campaign, mostly in Peru, Angola, Russia and Bolivia.",
+      "completeness": "Low",
+      "threats": [
+        "Retadup",
+        "Coffeeloader",
+        "Armouryloader",
+        "Smokeloader"
+      ],
+      "geo": [
+        "French",
+        "Angola",
+        "Peru",
+        "Russia",
+        "Bolivia"
+      ],
+      "software": [
+        "OpenGL",
+        "Firefox",
+        "cloudflare",
+        "AutoIt",
+        "AutoHotkey",
+        "WinHTTP",
+        "nginx"
+      ],
+      "algorithms": [
+        "md5",
+        "xor",
+        "base64"
+      ],
+      "iocs": {
+        "sha256": [
+          "62327438664878386332786c5a5841744e6a41774d4441774c584e735a575677"
+        ],
+        "md5": [
+          "d7785198d9341310978e4cedc7bdb735",
+          "a21251838432306f2cd2540593656b9e",
+          "2026f751079659cf71c7ba64b345c12a",
+          "fd0c7ee872277f33e3335530299b836a",
+          "2272dde17925d6179bea6fcf4d543d20",
+          "dce55eec553f6af16ba6481eaacb8638",
+          "449c9e8bc6eb308aa3c46c88959e1a4f",
+          "58886d45a0c5e802a5d0a7545c36112d",
+          "cca710c5455c1fe2732771afbac16a09"
+        ],
+        "domain": [
+          "alphanoob[.]com",
+          "newblackage[.]com",
+          "newminersage[.]com",
+          "radnewage[.]com",
+          "minernewage[.]com",
+          "rad2016.publicvm[.]com",
+          "radpal.publicvm[.]com",
+          "roro2016.linkpc[.]net",
+          "internet-speed-check[.]com"
+        ]
+      },
+      "links": [
+        "https://securelist.ru/retadup-delivers-coffeeloader/117678/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "From Remus with Love: Fake Google Sheets Extension for Mail Collection",
+      "summary": "The Remus infostealer, a Malware-as-a-Service sold to subscribers who build their own payloads, was observed dropping a Chrome extension disguised as \"Google Sheets\" that collects Gmail messages. The native executable extracted the extension via PowerShell Expand-Archive and edited Chrome's Secure Preferences to register it as an unpacked extension with developer mode enabled. The extension's background JavaScript iterates through signed-in Gmail accounts, retrieves unread message content and sends subject, body text, mailbox address and sender to an attacker-controlled collector. This approach collects mail without stealing the user's session, so it can persist past password resets and session termination. Defenders should hunt for PowerShell Expand-Archive launched by unexpected executables, Chrome Secure Preferences changes, and unpacked extensions loaded from the Temp directory.",
+      "completeness": "Low",
+      "threats": [
+        "Remus",
+        "Tenzor",
+        "Etherhiding_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Chrome",
+        "Gmail"
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "zip",
+        "chacha20"
+      ],
+      "languages": [
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "d7e027cf1c9989bd45ceeb3429e49cf5"
+        ]
+      },
+      "links": [
+        "https://invokere.com/posts/2026/11/from-remus-with-love-fake-google-sheets-extension-for-mail-collection/",
+        "https://github.com/Invoke-RE/community-malware-research/tree/main/Research/Information\\_Stealers/Remus"
+      ]
+    }
+  }
+]

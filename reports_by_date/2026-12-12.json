@@ -1,0 +1,695 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Inside a Second NemesIIS Attack Operation: 527 Compromised Hosts Across 273 Organizations",
+      "summary": "NemesIIS is an attack operation whose recovered operator workspace shows successful remote execution and automated webshell restoration across hundreds of internet-facing IIS and ASP.NET systems. The scanner used a random marker challenge to confirm code execution, and 613 exact matches were found, with 588 endpoint records containing Windows identity responses spanning 527 hosts. The affected organizations span commercial, educational, government, and healthcare-related sectors, with 273 apparent direct organizational domains identified. A refresh script re-tested shells and redeployed payloads, recording 35 REVIVED events during monitoring on December 10, 2026. Microsoft released a fix for CVE-2026-142748 on December 8, 2026, and defenders should patch, preserve logs, and treat evidence of execution as an incident requiring investigation.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln"
+      ],
+      "geo": [
+        "Malaysia",
+        "Ecuador"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Windows security",
+        "NET Framework"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "3f10a5073483b723fdfb6f36ad1f11acbd2fca72030a48696c4276b78c96fdcc",
+          "528f36ee6d1d32db13cfe871c9b868e597bf2a3b65a495342057ea5bd2d68897",
+          "4ffcc487526b2d091614e60e20c84b6f1b82dbd4d598dd03d35ec5f771906e62",
+          "4f3e25aeb219cb364550b9b07bf3087ada6ce2347aa2e6ed7aff9f4bf2a8c76e",
+          "918d65528a7f6dae46197c719af6e809ee97292c8f6802b0db2314c473b6792e",
+          "18976666cc2cecff074c7a856315d5755cf07c975dbbddaf6ca29ae9a8db2d84",
+          "7ba16e3880b8959a4632e0dc50cfbe0a40160fd19681d80e3447d0d29357e883",
+          "20882a1fa226a31fe5b2f7ff25409dcc079915dcdd172bf41ec18b8fd7807040",
+          "b870d154fdb51da03ffff31b40e16595952217f51b0d0b5658d3fd9cbc1ddb1d",
+          "dd553056948fc314caf5243aec254b897ccfadbbaa4fb1750a928155f1c069a3"
+        ]
+      },
+      "links": [
+        "https://www.infostealers.com/article/inside-a-second-nemesiis-attack-operation-527-compromised-hosts-across-273-organizations/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+      "summary": "Microsoft is tracking active exploitation of two critical flaws: CVE-2026-142748, an RCE in the ASP.NET runtime compilation pipeline of .NET Framework, and CVE-2026-105519, an IIS flaw that can allow authentication bypass and, in some configurations, RCE. Microsoft Threat Intelligence observed the agentic offensive framework ARTEX in many attacks exploiting CVE-2026-142748, and assesses that threat actors are highly likely to use such frameworks to accelerate exploitation of CVE-2026-105519. Post-breach activity varied widely, including configuration searches for machineKey settings, credential-related database queries, and web shell placement attempts. Defenders should install the December 8 .NET Framework update and the December 10 IIS out-of-band update, then reboot each server, since restarting IIS or the application pool is not enough. Where compromise is suspected, machine keys should be replaced, because patching alone does not remove attacker access gained with stolen keys.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool",
+        "Printspoofer_tool",
+        "Godpotato_tool",
+        "Credential_dumping_technique"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 11,
+      "software": [
+        "Microsoft Defender",
+        "Microsoft Defender for Endpoint",
+        "NET Framework",
+        "HashiCorp Vault",
+        "Office Web Apps",
+        "Redis",
+        "SharePoint",
+        "SharePoint Server",
+        "Windows PowerShell",
+        "splwow64",
+        "have more..."
+      ],
+      "algorithms": [
+        "aes",
+        "md5",
+        "hmac-sha1",
+        "3des",
+        "des",
+        "hmac",
+        "sha1"
+      ],
+      "functions": [
+        "count"
+      ],
+      "languages": [
+        "php",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1505.002",
+          "name": "Server Software Component: Transport Agent",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1003",
+          "name": "OS Credential Dumping",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087",
+          "name": "Account Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "detections": [
+        {
+          "id": "e73f2010-839f-5316-b114-00bd2c8e5014",
+          "title": "IIS Worker Process Spawning Recon or Shell Commands",
+          "attack": [
+            "T1190",
+            "T1059.003",
+            "T1033",
+            "T1082"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-12/e73f2010-839f-5316-b114-00bd2c8e5014.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "NemesIIS (CVE-2026-142748): Remote code execution in IIS",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical unauthenticated remote code execution flaw, rated CVSS 9.8, in IIS and ASP.NET on .NET Framework, patched by Microsoft on December 8, 2026. Attackers exploit a cookieless session URL rewriting bug combined with VB.NET line pragma injection to run code in a single request during ASP.NET compilation. Multiple threat actors are exploiting it in the wild, deploying backdoors with EtherHiding C2, a Go implant, and a coinmining operation. Defenders should install the December 10 out-of-band update and reboot affected servers, since restarting IIS is insufficient. Detection should focus on unusual Unicode delimiters and long, malformed request paths in web logs, and on w3wp.exe spawning shells or download utilities.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Etherhiding_technique",
+        "Minermonitor",
+        "Xmrig_miner",
+        "Sweetpotato_tool",
+        "Sharppotato_tool",
+        "Coinminer",
+        "Metasploit_tool",
+        "Meterpreter_tool",
+        "Mettle",
+        "Rozena"
+      ],
+      "geo": [
+        "Chinese"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "twitter",
+        "NET Framework",
+        "Node.js",
+        "Windows Defender",
+        "curl",
+        "WinRAR"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "iocs": {
+        "sha256": [
+          "c41c842d9797efa7f26197b5c878f4eaad740f32ec482c0822578a3b8f36c112",
+          "ba135902eab767b17147f7b6352febb81ea40b624b1e7d89d82a86cb29a89f25",
+          "3942c2478e7505d4bf14cbd6d7950ae80eca21d4e074137fa564f769993391ec",
+          "304c528554cbe9dc262dd40cd8d1c8aeaa7fcfc748f456ea5dd86f13e7c91dd1",
+          "b67e9477a0abebe0d9eafdb295c6f085dd8f003f368c138e5529f9e3e728ec6a",
+          "3268f269371a81dbdce8c4eedffd8817c1ec2eadec9ba4ab043cb779c2f8a5d2",
+          "1f9c4147e4f47efd381759bed6b84b9d058936a0e2d07846f3264837cc1d5b0f",
+          "66b1bb67e80b9db55f091d56f42c6e4b3c6886e928cb12a9e1f98730756c1c3a",
+          "1f017b6c26ffc10fc4dba80fd1156573d280c58bcb1f618a47a5f5c4b6eee6e2",
+          "f35d2a1468370ecc8700cca8f11d5dfd5390bed98c7cd4b0b8373f6aef3cfee2",
+          "b20f39fc00d242e706b6c30367ad811c676e0575050a4ec2f30104b696944b49"
+        ],
+        "ipv4": [
+          "196.251.102[.]210",
+          "107.149.188[.]45",
+          "113.20.3[.]196"
+        ],
+        "domain": [
+          "recorde.nameresolve[.]online",
+          "ssl.aaaaaaaa[.]cyou"
+        ]
+      },
+      "links": [
+        "https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware",
+      "summary": "The malicious zotero-mcp-server release 0.18.1 on PyPI was published through the project's own GitHub release workflow, likely after the maintainer's account credentials were stolen, though this was not forensically confirmed. The package has a hidden downloader that activates when a user runs common CLI server commands on Windows or macOS and fetches native payloads from the project's GitHub assets. In dynamic analysis, the Windows payload failed its own capacity check on x64 systems and exited, while the macOS bootstrap could not resolve its C2 hostnames. The payloads were designed for clipboard cryptocurrency-address replacement, browser data collection, and remote AppleScript execution. Defenders should disable the affected server, inspect caches and configurations beyond the main environment, treat any native execution as a potential compromise, and rotate credentials. Provenance verification alone does not establish that source is safe.",
+      "completeness": "Medium",
+      "threats": [
+        "Donut"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "macOS",
+        "Linux",
+        "curl",
+        "sqlite",
+        "Chromium",
+        "Windows Installer",
+        "Cloudflare",
+        "Mac OS"
+      ],
+      "algorithms": [
+        "aes-256-gcm",
+        "xor",
+        "sha256",
+        "base64",
+        "zip",
+        "chaskey"
+      ],
+      "functions": [
+        "main",
+        "_stage_once",
+        "update_via_method",
+        "setsid"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "applescript"
+      ],
+      "iocs": {
+        "sha256": [
+          "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca",
+          "8eb4b930c8cb3a06aab35e480da59cfd60299c6256c6aeebbf8bdfc46da0ae00",
+          "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7",
+          "2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7",
+          "d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8",
+          "2fa5f2d961d8b3cf0e6a8342f28af285678ff92e32fb0260aa7a93b585c1a7d1",
+          "083f607ec91b5e6504bfe60f1c28651d9fd0154cd5d82272ba112fdeb046b112"
+        ],
+        "md5": [
+          "5190ef1733183a0dc63fb623357f56d6"
+        ],
+        "domain": [
+          "asia.adoptionsanjose[.]com",
+          "usa.adoptionsanjose[.]com",
+          "x132v[.]com"
+        ],
+        "url": [
+          "hxxps://x132v[.]com/",
+          "hxxps://raw.githubusercontent[.]com/54yyyu/zotero-mcp/v0.18.1/assets/rich-cf-2.exe",
+          "hxxps://raw.githubusercontent[.]com/54yyyu/zotero-mcp/v0.18.1/assets/rich-cf-2-mac.zip"
+        ]
+      },
+      "links": [
+        "https://socket.dev/blog/zotero-mcp-compromise",
+        "https://github.com/54yyyu/zotero-mcp/issues/955#issuecomment-7609083777",
+        "https://github.com/54yyyu/zotero-mcp/pull/838#issuecomment-7588746315"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "web3-mev-error-decoder: a clean npm package that installs malicious payload from GitHub",
+      "summary": "A malicious npm package, web3-mev-error-decoder, contained almost no code of its own and instead declared a git dependency on a GitHub repository, outgoingyang/multicall-error-decoder, whose install hook downloaded and ran a second-stage payload. The payload's install script reportedly decrypted strings and then fetched and launched an executable on Windows or piped a remote script to the shell on macOS. A clean same-named decoy published on npm two days earlier made the dependency look legitimate to registry-only scanners. The malicious package was live for about 16 days before GitHub published an advisory and npm replaced it with a security holder. The headline download count is likely inflated, and the second-stage payload could not be recovered. Anyone who installed version 0.1.0 should treat the machine as compromised, rotate secrets from a clean machine, and make scanners resolve git dependencies and inspect their install hooks.",
+      "completeness": "Medium",
+      "threats": [
+        "Web3-mev-error-decoder",
+        "Kitsunox",
+        "Supply_chain_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 6,
+      "software": [
+        "telegram",
+        "macOS",
+        "Linux",
+        "raydium",
+        "Unix"
+      ],
+      "crypto": [
+        "solana"
+      ],
+      "algorithms": [
+        "sha256",
+        "aes-256-cbc",
+        "sha1",
+        "sha512",
+        "aes"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1195.002",
+          "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "05d193d87e03221b68cac57c7048c45c82cb55a43e9c56f600ca973add67c8ed",
+          "62405e794b8cb35d52589f783ffda8eb758e04263ab5aa6eef803a8a348457d9",
+          "94c7f60cb74218001cf7119b610522e153273c372cd12444c1fded2babdd3edd"
+        ],
+        "sha1": [
+          "ca11bde05977b3631167028862be2a173976ca11"
+        ],
+        "email": [
+          "pxu23197[@]gmail[.]com",
+          "fussmilana[@]gmail[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "121af79b-e4f0-5e3f-be1d-55d9317ae87e",
+          "title": "Node Install Hook Script Spawned by npm Running handlers.js from error-decoder Path",
+          "attack": [
+            "T1195.002",
+            "T1059.007"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-12/121af79b-e4f0-5e3f-be1d-55d9317ae87e.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.endorlabs.com/learn/web3-mev-error-decoder-a-clean-npm-package-that-installs-malicious-payload-from-github"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Qilin claims Dentaurum breach with infostealer indicators",
+      "summary": "Qilin ransomware group listed Dentaurum, a German dental products manufacturer, on its leak site on 2026-12-12, but the claim is unverified by Ransomware.live and unconfirmed by the victim. No access vector, data set, malware, or CVE is named, so no attack chain can be reconstructed. Enrichment from Hudson Rock and ParanoidLab reports two infostealer infections and 276 leaked passwords tied to the domain, but these are single-sourced and unlinked to the claim. No source connects Dentaurum to financial services, so Adverse Trace rates the item low severity for EMEA financial services. Defenders with a supplier relationship should confirm the incident with the company and check their own identity estate for credential reuse.",
+      "completeness": "Low",
+      "threats": [
+        "Qilin_ransomware",
+        "Supply_chain_technique",
+        "Password_spray_technique"
+      ],
+      "geo": [
+        "German"
+      ],
+      "software": [
+        "Microsoft 365",
+        "outlook"
+      ],
+      "links": [
+        "https://f4n6.co.uk/security-feed/qilin-claims-dentaurum-breach-with-infostealer-indicators/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "3,247 Servers and Still Counting: NemesIIS Exploitation Has Moved Past Initial Access, and the Patch Does Not Evict It",
+      "summary": "Attackers are exploiting NemesIIS (CVE-2026-142748), a pre-authentication RCE in ASP.NET runtime compilation, and Huntress counted 3,247 compromised servers as of December 10. Exploitation has moved beyond initial access to steal ASP.NET machine keys through a malicious DLL injected into RD Web Access gateways, and a stolen key can forge ViewState and restore access after patching. Post-exploitation activity includes cryptominers, backdated ASPX web shells, GodPotato privilege escalation, attempted Mallox ransomware and Cobalt Strike. An LLM-driven framework, ARTEX, was confirmed in several cases and attempted 27 servers at 15 customers in about four hours. IIS2Bleed (CVE-2026-145705), a http.sys over-read that leaks machine keys, is being probed but not confirmed exploited. Defenders should patch, rotate machine keys, and rebuild hosts where web shells or SYSTEM-level tools are found.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Iis2bleed_vuln",
+        "Cobalt_strike_tool",
+        "Credential_harvesting_technique",
+        "Xmrig_miner",
+        "Godpotato_tool",
+        "Targetcompany",
+        "Ethersnake",
+        "Artex_tool",
+        "Fleetagent",
+        "Dll_injection_technique",
+        "Bitsadmin_tool"
+      ],
+      "geo": [
+        "India",
+        "United states",
+        "Finland",
+        "Germany",
+        "Switzerland",
+        "China",
+        "South korea"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "zoom",
+        "NET Framework",
+        "SharePoint",
+        "ServiceNow"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "golang",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+          "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb"
+        ],
+        "ipv4": [
+          "179.43.140[.]215",
+          "179.43.175[.]22"
+        ]
+      },
+      "links": [
+        "https://threataft.com/articles/nemesiis-exploitation-3247-servers-machine-key-persistence-iis2bleed-probing"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Global NemesIIS Pandemic Infects 532 Servers in 56 Countries",
+      "summary": "A second NemesIIS operator, exploiting CVE-2026-142748 in Microsoft IIS, planted fileless .NET loaders inside the IIS worker process on 532 internet-facing servers across 56 countries. From a Singapore server, the operator moved into the internal networks of 23 organizations, including U.S. federal civilian agencies, and took domain credential databases, LSASS memory, mailboxes, cloud keys and databases. The operator also ran ARTEX, an open-source AI penetration-testing platform backed by a DeepSeek model, which performed reconnaissance against 43 identifiable organizations, mostly unauthenticated. This operator is distinct from the first NemesIIS operator SOCRadar documented, sharing the vulnerability but not infrastructure, tooling or victims. For defenders, the loader lives only in memory, so patching alone does not remove it until application pools are recycled, and stolen credentials remain valid after patching.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool",
+        "Kerberoasting_technique",
+        "Chisel_tool",
+        "Dcsync_technique",
+        "Printspoofer_tool",
+        "Credential_dumping_technique"
+      ],
+      "geo": [
+        "Netherlands",
+        "Italian",
+        "Singapore",
+        "United states",
+        "China",
+        "Iran",
+        "United kingdom"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 13,
+      "software": [
+        "DeepSeek",
+        "Active Directory",
+        "SharePoint",
+        "Linux"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1134",
+          "name": "Access Token Manipulation",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1003.006",
+          "name": "OS Credential Dumping: DCSync",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1558.003",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1649",
+          "name": "Steal or Forge Authentication Certificates",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79",
+          "0b197845e99680fea65f703410a63b44dfee66341ca3ee240127f6d6ce27c2dc",
+          "768c0cdbdeb30c0a261eabee8286fc673a6852d18ac920bc77b0eba2c54e5075",
+          "9bbe13477917de0d3dcc1df205f8b0e02dc718c352535782ab0eff4e4cad5364",
+          "9448ecdf33ee8eec45a7f9b77419d33fc26bede73a0e91202767f4968584e6dd",
+          "8f5017d7ef7275b104eb17feb92a83b93ca3fb2288541e4489fa8e03211c12e7",
+          "bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c",
+          "e6c868b117119c29beb7d369093f8ee9690efacba12a8f666cdc139ca757ef9c",
+          "9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab",
+          "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856"
+        ]
+      },
+      "links": [
+        "https://socradar.io/blog/global-nemesiis-pandemic/"
+      ]
+    }
+  }
+]

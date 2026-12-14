@@ -2746,5 +2746,66 @@
         "https://www.securonix.com/blog/janet-ledger-turkish-phishing-vip-keylogger/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "NemesIIS: What We’re Seeing in the Wild, What We Did and Are Doing About It",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical code-injection flaw in IIS servers running ASP.NET that allows remote code execution, and Microsoft released a fix on December 8. N-able MDR observed exploitation beginning December 9, with attackers running reconnaissance, hunting for ASP.NET machine keys, and pulling down payloads such as miners, batch-file stagers, and a RAT. The clearest signal is the IIS worker process (w3wp.exe) spawning a command shell or PowerShell. A separate, actively exploited flaw, CVE-2026-105519, lets unauthenticated attackers bypass access restrictions on ASP.NET Forms applications and was fixed in an out-of-band update on December 10. Defenders should apply both updates, verify the fixes, hunt for the process pattern, and rotate machine keys and credentials on any host with confirmed exploitation, since patching does not remove an attacker already inside.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Credential_harvesting_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Firefox",
+        "NET Framework",
+        "Microsoft Defender"
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "visual_basic"
+      ],
+      "iocs": {
+        "sha256": [
+          "4f14d3ba90654680292653715e6ce5995b5f5cc7a66a9c7520b3be39ffe5c918",
+          "b4e7a8e32430b0b23844318ee88e34e5a7c2faa1cb632852d1fb4556fe3ae5c7"
+        ],
+        "ipv4": [
+          "45.86.68[.]64",
+          "43.163.227[.]71",
+          "68.164.5[.]179",
+          "149.104.111[.]71",
+          "180.71.194[.]241",
+          "134.255.225[.]217",
+          "64.176.59[.]221",
+          "23.94.252[.]94",
+          "91.92.43[.]233"
+        ],
+        "domain": [
+          "proxy2.plexmex1bcd[.]tech",
+          "eth.drpc[.]org",
+          "rpc.flashbots[.]net",
+          "rpc.mevblocker[.]io",
+          "eth.merkle[.]io"
+        ],
+        "url": [
+          "hxxp://45.86.68[.]64/1.ps1",
+          "hxxp://149.104.111[.]71/x"
+        ]
+      },
+      "links": [
+        "https://www.n-able.com/blog/nemesiis-what-were-seeing-in-the-wild-what-we-did-and-are-doing-about-it"
+      ]
+    }
   }
 ]

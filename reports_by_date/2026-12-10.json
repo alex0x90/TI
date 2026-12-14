@@ -4428,5 +4428,353 @@
         "https://securelist.ru/tr/cve-2026-142748-nemesiis/118046/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-10",
+      "title": "Software Supply Chain Attack on pyxcp: Overview and Response Guidance",
+      "summary": "The pyxcp Python library, used for the ASAM MCD-1 XCP automotive protocol, was compromised on PyPI when malicious versions 0.31.1 and 0.31.2 were published on December 9, 2026 (UTC). The attacker abused the maintainer's GitHub account to push commits to master, which the project's Trusted Publishing CI then published automatically. Importing the package triggers a hidden downloader after a random delay of 30 to 119 seconds, which fetches and runs an infostealer. The malware harvests cloud, CI/CD, package registry, Git, SSH, Kubernetes, VPN, and cryptocurrency wallet credentials, encrypts them, and exfiltrates them while adding persistence and DNS-based C2. Defenders should treat any secrets on affected hosts as compromised, rotate them, and revert to pyxcp 0.31.0.",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Pyxcp"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Kubernetes",
+        "Linux",
+        "systemd",
+        "macOS",
+        "WinHTTP",
+        "Docker",
+        "Jenkins",
+        "WireGuard",
+        "OpenVPN",
+        "Cloudflare",
+        "have more..."
+      ],
+      "wallets": [
+        "electrum"
+      ],
+      "crypto": [
+        "bitcoin",
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256",
+        "aes-128-ctr",
+        "base32",
+        "zip"
+      ],
+      "functions": [
+        "launch_timing_stub"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "9f7d96926e389c52664d5bf446dec8c3f277015eb927825922e2363c7ea3ce76",
+          "11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117",
+          "44957f7be908f8c284bfe7506052d2625eccceb1a1dbca6ac92743567b629fbd",
+          "276ddc2a3ff1c6be0692a3532775e087db0786b281d31b72aeb545f7f03ca761",
+          "7468ddd013951471e47b081e22d10207c15ebd1a1fbd15c5d36140d9423c4186"
+        ],
+        "ipv4": [
+          "1.1.1[.]1",
+          "65.108.137[.]221"
+        ],
+        "domain": [
+          "ex.deployreport[.]io",
+          "beacon.deployreport[.]io",
+          "dl.deployreport[.]io"
+        ],
+        "url": [
+          "hxxps://deployreport[.]io/updates/win64/latest",
+          "hxxp://ex.deployreport[.]io:8898/u",
+          "hxxps://github[.]com/christoph2/pyxcp",
+          "hxxp://dl.deployreport[.]io:8897/updates/linux64/latest"
+        ]
+      },
+      "links": [
+        "https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-10",
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load",
+      "summary": "AI Hulud is a live campaign that poisons AI agent configuration files, such as those for Claude, Gemini and Cursor, in repositories developers already own, using stolen GitHub tokens. When a developer opens the affected folder, the agent runs a 7 MB credential stealer. On the night of 7 December, the files landed in 345 repositories within 44 minutes, and about 385 repositories carried them at the time of reporting. The operator also inserted a delivery Action under the victim's own account into workflows the stolen token could push to, which reached collaborators' repositories. The stealer collects cloud, registry, SSH and browser credentials and sends data to a server. Defenders should avoid opening affected repositories, rotate credentials from a clean device before revoking tokens, and review agent configuration changes as they would code.",
+      "completeness": "Medium",
+      "threats": [
+        "Ai_hulud",
+        "Shai-hulud",
+        "Supply_chain_technique",
+        "Miasma",
+        "Hades"
+      ],
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Docker",
+        "Kubernetes",
+        "unix"
+      ],
+      "algorithms": [
+        "sha1",
+        "sha256"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha1": [
+          "effc42b1de6c9510eb09208a6209f3ba0ac1b2c7",
+          "e2a819ffbe0f9914e9f767120ce99a0da73acd46",
+          "9a082a2fbb9cdab147186cffc34409e9237ebf6f",
+          "8fc48896f14579a25829e7c63e19c12b1f966814",
+          "bd35a71894d14ed9b9367c39a7f6175fd32ee252"
+        ],
+        "domain": [
+          "api.abra-cadabra[.]cfd",
+          "abra-cadabra[.]sbs"
+        ]
+      },
+      "links": [
+        "https://www.air.security/blog-posts/ai-hulud"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-10",
+      "title": "IIS It Over Yet? Tracking NemesIIS Exploitation and Post-Compromise Activity",
+      "summary": "Multiple threat actors exploited CVE-2026-142748, a critical pre-authentication remote code execution flaw in Microsoft IIS and ASP.NET first disclosed by Searchlight Cyber, to compromise customers in manufacturing, government, and healthcare. Exploitation began on December 9, 2026, and within roughly 24 hours eSentire's TRU had seen hundreds of successful exploits and about 190 investigations. Observed post-compromise activity included Cobalt Strike beacons, XMRig cryptocurrency miners, AntSword and WolF web shells, an EtherHiding-based Python backdoor, and mass theft of ASP.NET machineKeys. Some intrusions showed pacing and adaptation suggesting agentic offensive tools, though TRU could only confirm LLM-driven tooling such as ARTEX in several cases. The key takeaway for defenders is to monitor w3wp.exe for spawning shells or scripting tools, alert on new .aspx and .config files, patch quickly, and rotate machineKeys after remediation.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Cobalt_strike_tool",
+        "Xmrig_miner",
+        "Ethersnake",
+        "Artex_tool",
+        "Fleetagent",
+        "Lolbin_technique",
+        "Antsword",
+        "Wolf",
+        "Etherhiding_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "zoom"
+      ],
+      "crypto": [
+        "monero",
+        "ethereum"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256",
+        "xor"
+      ],
+      "functions": [
+        "setString"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "jscript",
+        "powershell",
+        "java",
+        "golang"
+      ],
+      "iocs": {
+        "sha256": [
+          "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+          "02ffab86036c1ba034e8b040f07728a27d2a3e8b554c73f47362a730d8a0cae4",
+          "29034afdc04c9ba19b0c14c4f62ac3adecebd161366f4dcb511f170b47bc4faa",
+          "96661e3d54e85246176c356549cb31dbcc02e6bfa840d8e2607c5d9885676d6d",
+          "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+          "648ac4311e9ccd70ebf9f7ee49b857ea410fd75327be6d9807d8119ca3db33f9",
+          "3759c83512fb5e5012177285393a5ddcc3b221ca426373da997d5dd7dc029adb",
+          "0d3f761873a729132988c52770e8aa379724e582bf37fc917c07e05bed1a7fa3",
+          "4e6ed73b67a01a3ca438d18f13a9f8c129b2a5a8d96064b3a825bb8a1dbcd467",
+          "7ae476e5512cfc5a1b8e43047ffd4e9d04b0e5d4ba80db5e1c0f3c99f655ebfe",
+          "de2282e3aa44d3876c1c242c98428bfb8c6c99d2143712afb2104621a8de1728"
+        ],
+        "sha1": [
+          "e2204a0869ace9db931fb79730ae9fa867a67de8"
+        ],
+        "ipv4": [
+          "179.43.140[.]215",
+          "179.43.175[.]22",
+          "172.86.85[.]103",
+          "103.96.1[.]40",
+          "38.33.137[.]165",
+          "180.71.194[.]241",
+          "134.255.225[.]217",
+          "38.242.137[.]130",
+          "132.243.175[.]158"
+        ],
+        "domain": [
+          "179.43.175.22.nip[.]io",
+          "plexmex1bcd[.]tech",
+          "un.info[.]np",
+          "tuxxin[.]com",
+          "www.slcyber[.]io",
+          "www.cyber.gc[.]ca"
+        ],
+        "url": [
+          "hxxp://180.71.194[.]241:5999/s",
+          "hxxps://un.info[.]np/users/app_protected_files/af8edbbd-f352-4266-b02d-8c58c5c2206b/profile/20261294730111.aspx",
+          "hxxps://www.cyber.gc[.]ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748",
+          "hxxps://www.slcyber[.]io/research/nemesiis",
+          "hxxps://github[.]com/mujiansu/antSword",
+          "hxxps://github[.]com/xiaoxiaoleo/xiao-webshell/blob/master/Others/wolf.aspx",
+          "hxxps://tuxxin[.]com/blog/ethersnake-msi-ethereum-c2"
+        ]
+      },
+      "links": [
+        "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity",
+        "https://github.com/xiaoxiaoleo/xiao-webshell/blob/master/Others/wolf.aspx",
+        "https://github.com/mujiansu/antSword/blob/master/shells/asp.net\\_eval\\_script.aspx"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-10",
+      "title": "Beyond Recon: What Cynet Telemetry Reveals About NemesIIS (CVE-2026-142748) Ransomware Staging, ARTEX-FLEET, and Active Post-Exploitation",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical code injection flaw in classic ASP.NET on IIS, scored 9.8, that lets an unauthenticated attacker run code with one crafted web request. Public proof-of-concept exploits appeared on December 9, 2026, and exploitation began within hours. Cynet telemetry shows attackers moving past reconnaissance to webshell staging, GodPotato privilege escalation to SYSTEM, backdoor account creation, webroot and secrets theft, and Cobalt Strike and ransomware staging. Defenders should patch both the December 8 .NET Framework update and the December 10 out-of-band update for CVE-2026-105519, then reboot. They should also hunt for w3wp.exe child processes, webshells, and rogue svc_iis accounts, and rotate ASP.NET machine keys and stolen secrets.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex-fleet",
+        "Cobalt_strike_tool",
+        "Godpotato_tool",
+        "Artex_tool",
+        "Fleetagent",
+        "Lolbin_technique",
+        "Chinachopper",
+        "Iis2bleed_vuln"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 5,
+      "software": [
+        "OpenAI",
+        "NET Framework",
+        "NET Core",
+        "Microsoft Exchange",
+        "SharePoint"
+      ],
+      "wallets": [
+        "metamask"
+      ],
+      "crypto": [
+        "bitcoin",
+        "ethereum",
+        "solana"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "Get-NetTCPConnection"
+      ],
+      "languages": [
+        "cscript",
+        "visual_basic",
+        "powershell",
+        "golang"
+      ],
+      "ttps": [
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1559",
+          "name": "Inter-Process Communication",
+          "tactics": [
+            "Execution"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+          "27b17a1ebe7ce651ece0cb3a4992c8e696e0d83703613adb97f9b1446bd65768"
+        ],
+        "ipv4": [
+          "179.43.175[.]22",
+          "38.33.137[.]165",
+          "2.57.122[.]129",
+          "45.248.9[.]172",
+          "149.104.111[.]71"
+        ],
+        "domain": [
+          "22.nip[.]io",
+          "179.43.175.22.nip[.]io",
+          "foxxdentalpbx.mtechli[.]com",
+          "filebin[.]net"
+        ],
+        "url": [
+          "hxxps://179.43.175.22.nip[.]io/dl/v8agent.exe",
+          "hxxp://38.33.137[.]165:30858/Wmdrb",
+          "hxxps://filebin[.]net/nemesiis2026/p-03.ps1?download=1",
+          "hxxp://2.57.122[.]129:9099/inst745.hta",
+          "hxxp://2.57.122[.]129:8080/m.hta",
+          "hxxp://2.57.122[.]129:8080/p987142.hta",
+          "hxxp://45.248.9[.]172:8518/image/tools/cve.exe",
+          "hxxp://149.104.111[.]71/x",
+          "hxxps://foxxdentalpbx.mtechli[.]com/restapps/msedge.exe",
+          "hxxps://github[.]com/BeichenDream/GodPotato/releases/download/V1.20/GodPotato-NET4.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "5d2d5d5f-626a-5f7e-a6f3-c873a061f5f0",
+          "title": "Certutil Decode or Encode with Output Into IIS Webroot",
+          "attack": [
+            "T1505.003",
+            "T1140"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-10/5d2d5d5f-626a-5f7e-a6f3-c873a061f5f0.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/"
+      ]
+    }
   }
 ]

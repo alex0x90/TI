@@ -226,5 +226,1221 @@
         "https://moonlock.com/ai-powered-cyberattack-doordash"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "AI Security Special Topic Weekly Report (20261211)",
+      "summary": "This weekly AI security report covers eight incidents. Open-source agentic offensive frameworks, including Cairn, CyberStrikeAI, and ARTEX, have been used to automate reconnaissance, exploitation, and lateral movement against real targets. Exploitation of the NemesIIS IIS and ASP.NET vulnerability (CVE-2026-142748) began within a day of disclosure, and an Apereo CAS intrusion exported about 9,000 TOTP seeds in roughly ten minutes. Attackers are also targeting AI resources directly, including cloud model quotas, exposed inference services, LLM proxies, coding-agent tool-call protocols, and developers' local AI configuration folders. The report advises separating claimed framework capabilities from confirmed compromise and keeping human review in the loop. It recommends rapid patching, least-privilege cloud credentials, and phishing-resistant MFA such as FIDO2 keys.",
+      "completeness": "Medium",
+      "threats": [
+        "Cairn_tool",
+        "Cyberstrikeai_tool",
+        "Artex_tool",
+        "Nemesiis_vuln",
+        "Mopsstealer",
+        "Aitm_technique",
+        "Mimikatz_tool",
+        "As-rep_roasting_technique",
+        "Chisel_tool",
+        "Fleetagent",
+        "Cobalt_strike_tool",
+        "Xmrig_miner",
+        "Antsword",
+        "Ethersnake",
+        "Redhivestealer",
+        "Ngrok_tool",
+        "Stealc",
+        "Apc_injection_technique",
+        "Supply_chain_technique",
+        "Password_spray_technique"
+      ],
+      "geo": [
+        "Chinese",
+        "Philippine",
+        "Asia",
+        "American",
+        "Asian"
+      ],
+      "software": [
+        "Anthropic",
+        "Claude",
+        "Claude Code",
+        "pSeek API",
+        "Power BI",
+        "Power BI Report Server",
+        "Windows Defender",
+        "Kubernetes",
+        "Linux",
+        "zoom",
+        "have more..."
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "powershell",
+        "javascript",
+        "python",
+        "java",
+        "perl",
+        "rust"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1195.002",
+          "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1558.004",
+          "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1557.001",
+          "name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1003",
+          "name": "OS Credential Dumping",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87",
+          "8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363",
+          "0a76c28f5452dbbc146752d0b4e28b10779a337091f59650b94f5e938545572c",
+          "cca9accd3c1554703ab11eb9c10b146d9d8a84ea165450003200de1ebbc2ac4c",
+          "600a8ad6f03bc7f6d285fd01ab6a3f8a657204adaafa5666ade9451d18df1ebc",
+          "ca5f8e5247f1a044b8be45ef03187726b9af3ac30fd93fb5bb54144e34ed3738",
+          "710a9d2653c8bd3689e451778dab9daec0de4c4c75f900788ccf23ef254b122a",
+          "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+          "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+          "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+          "648ac4311e9ccd70ebf9f7ee49b857ea410fd75327be6d9807d8119ca3db33f9",
+          "02ffab86036c1ba034e8b040f07728a27d2a3e8b554c73f47362a730d8a0cae4",
+          "8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef",
+          "d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6",
+          "c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514",
+          "548bf4f4baf538e7edab61afa5d56aa0e7fd1b55c23dae3b0670b1a9a66d6a53",
+          "9cfbc29f6d8e2487da7a477186963b8c1074b506e1251902c00b87f027af6b3a",
+          "260e402e59ae2a49ff49d3ef2294b6c071c2c13c34a11a93a02c6757debb1bfa"
+        ],
+        "sha1": [
+          "e2204a0869ace9db931fb79730ae9fa867a67de8"
+        ],
+        "ipv4": [
+          "170.205.30[.]211",
+          "170.205.31[.]53",
+          "156.240.9[.]93",
+          "156.233.235[.]221",
+          "148.66.13[.]70",
+          "23.132.132[.]30",
+          "156.238.235[.]191",
+          "145.63.134[.]94",
+          "45.91.202[.]47",
+          "89.105.213[.]118",
+          "196.251.122[.]57",
+          "192.162.199[.]167"
+        ],
+        "domain": [
+          "asdqwe.faoiai68[.]xyz",
+          "mops[.]to",
+          "mopsikimilie[.]cc",
+          "mopsteam[.]cc",
+          "lavlavlavlavlavlav.duckdns[.]org",
+          "gitrm[.]sbs",
+          "gitview[.]sbs",
+          "viewgit[.]sbs",
+          "gitsl[.]xyz",
+          "promptreel.xo[.]je"
+        ],
+        "url": [
+          "hxxp://180.71.194[.]241:5999/s"
+        ]
+      },
+      "detections": [
+        {
+          "id": "a25fa1d1-5db5-575d-a97c-6569f403c220",
+          "title": "Mops Stealer RuntimeBroker Executable in ProgramData Windows Microsoft Path",
+          "attack": [
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-11/a25fa1d1-5db5-575d-a97c-6569f403c220.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.netlab.360.com/aian-quan-zhuan-ti-zhou-bao-20261211/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs",
+      "summary": "TURNTAG is ICS-specific malware, dubbed by Dragos, used in July 2026 attacks against U.S. water and wastewater facilities that prompted some to switch to manual operations. The attacks came in two waves, first targeting Rockwell MicroLogix 1100 and 1400 controllers by halting control logic, erasing memory, and changing passwords and IP addresses. The second wave targeted CompactLogix controllers by altering tag values, alarm settings, and pump and valve commands. Censys compared the actor's leaked logs against its Internet scan data and found they matched real PLCs, though hosts in over 25 countries appeared in the target files, with roughly three quarters in the U.S. Global exposure of both device families fell by about half across 2026, which Censys assesses likely reflects some mitigation alongside attack impact. Dragos assessed with low confidence that LLM assistance may have contributed to the tooling, and Censys warns defenders to assume actors are using AI and to reduce Internet exposure of sensitive devices.",
+      "completeness": "Low",
+      "threats": [
+        "Turntag",
+        "Industoyer2",
+        "Artex_tool"
+      ],
+      "geo": [
+        "American",
+        "Iranian",
+        "Georgia",
+        "Canada"
+      ],
+      "software": [
+        "Telegram"
+      ],
+      "iocs": {
+        "sha256": [
+          "4c0d67fdab92933c689ab94945bdf8d789aaded6ef280a153c5e103a342826d5",
+          "185a1e95936d640b034a5ac66ad54fea1de4031b12aa16ebd42b331dc7cd3d1a"
+        ]
+      },
+      "links": [
+        "https://censys.com/blog/turntag-by-the-numbers-internet-scan-data-versus-attacker-logs/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "WalletLink Can Rewrite a Bank Transfer Inside Chrome",
+      "summary": "WalletLink is a malicious Chrome extension, with a Windows native-messaging component, found by Cleafy that targets 14 banking applications in Italy and Germany. It alters beneficiary details and amounts during transfers, then masks later pages so the customer still sees the intended destination. Some modules act automatically, while others use live overlays under operator control. Delivery relied on an invoice lure and Chrome enterprise policy abuse to install the extension outside the Chrome Web Store. Defenders should compare transfer details in a separate authorization channel, since browser screenshots and history may be rewritten.",
+      "completeness": "Low",
+      "threats": [
+        "Walletlink_tool"
+      ],
+      "geo": [
+        "Italy",
+        "Germany"
+      ],
+      "software": [
+        "Chrome"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://www.codeaintel.com/p/walletlink-can-rewrite-a-bank-transfer"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "NemesIIS, 48 hours in: Who is exploiting CVE-2026-142748 and what do they want?",
+      "summary": "Acronis TRU tracked at least eight operations exploiting NemesIIS (CVE-2026-142748), a flaw in classic ASP.NET under IIS that lets an unauthenticated attacker run code inside the IIS worker process. The operations included a Cobalt Strike access cluster, a cloud-credential and machine-key collector, an infostealer with remote-access functions, competing cryptominers, a DDoS recruiter, and WinWatchdog, an EDR killer delivered through a Zoom-signed side-load. Whether WinWatchdog could disable security tools depended on the application pool account, and under the default identity its second stage never ran. Attackers can also steal ASP.NET machine keys without starting any process, so patching alone does not remove an existing intruder. Defenders should patch and restart, rotate machine keys on exposed servers, check application pool accounts, and rely on process-behavior detections rather than IP blocklists.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Cobalt_strike_tool",
+        "Edr-killer",
+        "Fudcrypt_tool",
+        "Iis2bleed_vuln",
+        "Uac_bypass_technique",
+        "Artex_tool",
+        "Gcleaner",
+        "Dridex",
+        "Darkgate",
+        "Uacme_tool",
+        "Icmluautil_tool",
+        "Lolbin_technique",
+        "Targetcompany",
+        "Xmrig_miner",
+        "Tcpflood_technique",
+        "Godpotato_tool",
+        "Netcat_tool",
+        "Screenconnect_tool",
+        "Av-killer"
+      ],
+      "geo": [
+        "American",
+        "Asia-pacific",
+        "Americas"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "twitter",
+        "Zoom",
+        "Microsoft Defender",
+        "Cloudflare",
+        "ASP.NET",
+        "Windows Defender",
+        "Windows Security",
+        "Discord",
+        "Roblox",
+        "Minecraft",
+        "have more..."
+      ],
+      "algorithms": [
+        "zip",
+        "xor"
+      ],
+      "functions": [
+        "Set-MpPreference"
+      ],
+      "languages": [
+        "vbscript",
+        "jscript",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1218.011",
+          "name": "System Binary Proxy Execution: Rundll32",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1548.002",
+          "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1574.002",
+          "name": "Hijack Execution Flow: DLL Side-Loading",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.005",
+          "name": "Unsecured Credentials: Cloud Instance Metadata API",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1496",
+          "name": "Resource Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1498.001",
+          "name": "Network Denial of Service: Direct Network Flood",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "f7ad94dd80c54168eb486024dd143143543c0e930e4d6789d37b49c3d4088579",
+          "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+          "a976f0d51770b827dc18a34203d5553d09c95834183e8a614b648ce5f8963e01",
+          "42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7",
+          "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+          "70845295fef0c8939d1e3ee5700558f5a941b4fb680a1b899063cb0a26904f64",
+          "f83560719a0054cb9911811372d0fcb2d8b3704d30c5503cd0aeeccda3dc6b4b",
+          "5ab36c116767eaae53a466fbc2dae7cfd608ed77721f65e83312037fbd57c946",
+          "9783cdd475c54ec21a035b5035c80329fa14be830c71c7c133de06ed98ad86d8",
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+          "a7692814db37ec6303d619f95f42d0448986cd588cd896613f4cc2111a983e53",
+          "d2fcf28897ddc2137141d838b734664ff7592e03fcd467a433a51cb4976b4fb1",
+          "30f1d6969e87afd2412be26dcd1bf2327345a76f718c40bddd5691f6123d28a2",
+          "29034afdc04c9ba19b0c14c4f62ac3adecebd161366f4dcb511f170b47bc4faa"
+        ],
+        "ipv4": [
+          "45.3.54[.]103",
+          "65.111.26[.]133",
+          "179.43.140[.]215",
+          "179.43.175[.]22",
+          "79.133.42[.]141",
+          "5.253.57[.]10",
+          "38.33.137[.]165",
+          "172.245.80[.]44",
+          "144.31.6[.]10",
+          "45.39.198[.]18",
+          "198.200.58[.]21",
+          "2.57.122[.]129",
+          "180.71.194[.]241",
+          "132.243.175[.]158",
+          "129.226.91[.]205",
+          "38.242.137[.]130",
+          "134.255.225[.]217",
+          "104.243.43[.]115",
+          "141.95.72[.]59",
+          "15.235.234[.]199",
+          "38.76.210[.]37"
+        ],
+        "domain": [
+          "22.nip[.]io",
+          "c05.45-39-198-18.sslip[.]io",
+          "relay.coral-86.eu[.]org",
+          "nemesis-relay.coral-86-2.workers[.]dev",
+          "greedycat.oss-cn-hongkong.aliyuncs[.]com",
+          "179.43.175.22.nip[.]io",
+          "filebin[.]net",
+          "nemesis-relay.infraestrutura-dab.workers[.]dev"
+        ],
+        "url": [
+          "hxxps://179.43.175.22.nip[.]io/dl/avkiller_2d.zip",
+          "hxxp://38.33.137[.]165:30858/Wmdrb",
+          "hxxps://filebin[.]net/nemesiis2026/",
+          "hxxp://144.31.6[.]10:7444",
+          "hxxp://2.57.122[.]129:9099/inst",
+          "hxxps://179.43.175.22.nip[.]io/dl/v8agent.exe",
+          "hxxps://179.43.175[.]22/dl/credscan6.ps1",
+          "hxxps://nemesis-relay.infraestrutura-dab.workers[.]dev/nc.ps1",
+          "hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe",
+          "hxxp://134.255.225[.]217:8082/get/uicaNWXeUJ/netsrv.exe",
+          "hxxp://134.255.225[.]217:8082/get/IQUdpHFmpA/tesst.json",
+          "hxxp://132.243.175[.]158:8008/FinalNimAgent.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "ec0836ae-e4ed-5c11-acfc-1b9e6e2c59fe",
+          "title": "IIS Worker Process Compiler Child Spawning Shell (NemesIIS Exploitation)",
+          "attack": [
+            "T1190",
+            "T1059.003",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-11/ec0836ae-e4ed-5c11-acfc-1b9e6e2c59fe.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/",
+        "https://github.com/ctrlaltint3l/intelligence/blob/main/fudcrypt/sha256",
+        "https://github.com/BaaRai/ARTEX",
+        "https://github.com/hfiref0x/UACME"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+      "summary": "Russian state actor Secret Blizzard uses custom .NET espionage frameworks, including the ShadowWraith backdoor and the FrostyStash multi-component framework, to maintain long-term access for intelligence collection. ShadowWraith is used by Storm-2453, assessed with moderate confidence as a sub-cluster focused on Asia and the Middle East, and it can compile and run operator-supplied C# code in memory. Its C2 traffic passes through layered encryption and XOR-based transport obfuscation. FrostyStash, used by a Kazuar sub-cluster, splits functions across bridge, network, and system processes that communicate through local messages and a shared SQLite database. Both sub-clusters target Ukraine, where much of Secret Blizzard's current activity is concentrated. Defenders should enable Microsoft Defender protections such as network protection, tamper protection, and EDR block mode.",
+      "completeness": "Medium",
+      "threats": [
+        "Shadowwraith",
+        "K1morpher",
+        "Kazuar",
+        "Frostystash_tool",
+        "Stockstay"
+      ],
+      "geo": [
+        "America",
+        "Middle east",
+        "Ukraine",
+        "Russian",
+        "Asia",
+        "Russia"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "SQLite",
+        "Microsoft Defender",
+        "Microsoft Defender for Endpoint"
+      ],
+      "algorithms": [
+        "sha256",
+        "rsa-aes",
+        "xor",
+        "aes",
+        "zip",
+        "base64",
+        "sha1"
+      ],
+      "functions": [
+        "GetId",
+        "RemovePersistence"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "c215f5a83d31fcf0e4c09866676c553a934c0885aed6914c41cbce9b56bc7f16",
+          "2af7b513c05e76d7da5f75bb0a223c894a706c99ef2c2ddfe4eae542f95a08e0",
+          "dfd5cb91d06b9649d4cab500343af80ad1144a9e46641cc406f43dd169003c22",
+          "e1d16fb635060d23e889b0617d77f0cf06d00cc19b43a2c8b5ac53ac027ac722",
+          "45bb8d1ab2c13bf4354294e13d3c9be15de625d807301905b98462f43f93e893",
+          "5e83b384a2f3d824611152e9dc7e7537b8f97908a9e86920ad83ecffa8687b71"
+        ],
+        "domain": [
+          "ai104xrppc.smartrelease[.]jp"
+        ],
+        "url": [
+          "hxxp://ai104xrppc.smartrelease[.]jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd.php"
+        ]
+      },
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+        "https://github.com/microsoft/MIRAGE/tree/main/projects/FrostyMorph/FrostyMorphDeobfuscator"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS (CVE-2026-142748) on Day Zero",
+      "summary": "Microsoft published an advisory on December 8, 2026 for CVE-2026-142748 (NemesIIS), a critical unauthenticated remote code execution flaw in ASP.NET on .NET Framework. After in-the-wild exploitation was reported and the flaw was added to CISA's KEV catalog, Rapid7 saw active exploitation across customer environments. Rapid7's existing behavioral webshell detections flagged the activity from day zero without CVE-specific rule updates, across more than 80 customer incidents. The detections focus on web server processes such as w3wp.exe spawning shells or reconnaissance utilities, which attackers run right after achieving code execution. Rules cover discovery, IIS-specific reconnaissance, and out-of-band network checks, and the report recommends deploying the Insight Agent on internet-facing web servers and applying Microsoft's updates.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Credential_harvesting_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "nginx",
+        "tomcat",
+        "coldfusion"
+      ],
+      "languages": [
+        "java",
+        "powershell"
+      ],
+      "links": [
+        "https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Tracing Contagious Interview's Git and ClickFix attacks to the same OtterCandy infrastructure",
+      "summary": "North Korean-linked operator tracked as Contagious Interview (moderate confidence) distributes fake job repositories whose shipped .git folder defines a clean filter that runs a remote shell script whenever Git reads the working tree, including read-only commands such as git status and git diff. The chain fetches a Node.js loader that resolves its control server from a Polygon smart contract, then installs OtterCandy, a stealer and remote-access tool targeting browser credentials, crypto wallets, keystrokes and clipboard contents. The same back end was also reached through a commercial ClickFix kit, which served the stealer to random website visitors, not only targeted developers. Four separately reported campaigns share one smart contract, staging domains and control servers, so tracking that infrastructure links all delivery routes. Defenders should inspect archived projects for filter definitions in .git/config before running any Git command, and delete shipped .git folders in favour of cloning or git init.",
+      "completeness": "High",
+      "threats": [
+        "Clickfix_technique",
+        "Ottercandy",
+        "Beavertail",
+        "Ottercookie",
+        "Etherhiding_technique",
+        "Dead_drop_technique",
+        "I2prat",
+        "Netsupportmanager_rat",
+        "Errtraffic"
+      ],
+      "geo": [
+        "Dprk",
+        "North korean"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Node.js",
+        "Firefox",
+        "curl",
+        "macOS",
+        "Linux",
+        "Vercel",
+        "Unix",
+        "Chrome",
+        "Opera",
+        "1Password",
+        "have more..."
+      ],
+      "wallets": [
+        "coinbase",
+        "electrum",
+        "guarda_wallet"
+      ],
+      "crypto": [
+        "ethereum",
+        "monero"
+      ],
+      "algorithms": [
+        "xor",
+        "zip",
+        "aes-256-ctr",
+        "sha256"
+      ],
+      "functions": [
+        "Git",
+        "Remove-Item",
+        "Set-Content",
+        "Set-Location"
+      ],
+      "languages": [
+        "swift",
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "089ccd63717cfab0d44af6f40a747795ee5532def9a19fdd69003a83b49db49f",
+          "66b33276ec84196e9b1999b96f126058571128052967d7892359ca6cf34fe31c",
+          "63d52b1314b3a22250c04888baa4ec7a1941f34ea007c0d1ba5abd6bb9fe466c",
+          "ddfa3ada8f8adbb0e4d611ab3cb4f368ed529bc7fd918b5a830152373833ca8a",
+          "47a76888121a06bf9d56313b21be269a3b5acb32a7c25c0ef8c4739e219c27ce",
+          "27bcd59b9299bd9c307a726a6487a04a88295e3e9ec5572669415f19f8884feb",
+          "c230870ce0e1f6d278e0e86d93e9da0a0e460e651f03da39bbabea8885781d90",
+          "5f409b2c01e8d3aabcf785b4f79f1f5b307272a080e60861433263e01edaef03",
+          "068c19bc6382b71a10c42728ceeed3469d1a4021d1fefc1ad05fab15058dace7",
+          "2b87f9f82e1add0dc1df0d21315570824a4c75b52b9157e8b32152aeccfd535f",
+          "1ba03631730033a825ce805291f3d960c986eb1bb99d0f549523a08908ccffc9"
+        ],
+        "sha1": [
+          "4917f0f44be927e6e8b5e4c904a9dd98bfae8b76",
+          "62306bbaac0508d3be1647adeadc74ca43cacb41"
+        ],
+        "ipv4": [
+          "13.140.43[.]237",
+          "13.140.43[.]225",
+          "13.140.228[.]125",
+          "13.140.233[.]253",
+          "80.190.79[.]39",
+          "13.140.233[.]50",
+          "194.59.183[.]49"
+        ],
+        "domain": [
+          "updpkg[.]net",
+          "dist-cdn[.]net",
+          "code.deaisolutions[.]org",
+          "get.cuponcodes[.]org",
+          "www.leadgg[.]com",
+          "fonttimecloud[.]com",
+          "licensecheckmax[.]com",
+          "script-six-tawny.vercel[.]app",
+          "softify[.]lat",
+          "softify[.]space",
+          "summer-bitter-slug.matic.quiknode[.]pro",
+          "side-distinguished-putty.matic.quiknode[.]pro",
+          "bitbucket[.]org"
+        ],
+        "url": [
+          "hxxps://get.cuponcodes[.]org/mac",
+          "hxxps://get.cuponcodes[.]org/win",
+          "hxxp://13.140.43[.]237:5000",
+          "hxxps://www.leadgg[.]com/&os=Mac",
+          "hxxps://script.google[.]com/macros/s/",
+          "hxxps://softify[.]lat/u/8ecec3ba",
+          "hxxps://updpkg[.]net/8ecec3ba",
+          "hxxps://dist-cdn[.]net/8ecec3ba",
+          "hxxps://fonttimecloud[.]com/open-lounge/autumn-horn",
+          "hxxps://cloud.google[.]com/blog/topics/threat-intelligence/dprk-adopts-etherhiding"
+        ]
+      },
+      "detections": [
+        {
+          "id": "1b832810-4dce-5991-8775-09b0e33bade3",
+          "title": "Notepad++ Launched Hidden With -multiInst From LocalAppData Random Folder",
+          "attack": [
+            "T1574.001",
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-11/1b832810-4dce-5991-8775-09b0e33bade3.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://radar.securityalliance.org/tracing-contagious-interviews-git-and-clickfix-attacks-to-the-same-ottercandy-infrastructure/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Rare Werewolf’s anatomy: dissecting 2026",
+      "completeness": "High",
+      "threats": [
+        "Spear-phishing_technique",
+        "Anydesk_tool",
+        "Rustdesk_tool",
+        "Anydoor_tool",
+        "Smart_install_maker_tool",
+        "Nsis_tool",
+        "Blat_tool",
+        "Psexec_tool",
+        "Bitsadmin_tool"
+      ],
+      "geo": [
+        "Russian"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "PyInstaller",
+        "Bat2Exe",
+        "Windows Registry",
+        "PsExec",
+        "AutoHotKey",
+        "UnRAR",
+        "cURL",
+        "WinRAR",
+        "Telegram",
+        "wordpress",
+        "have more..."
+      ],
+      "algorithms": [
+        "aes-256-cbc",
+        "cbc",
+        "base64",
+        "aes-256",
+        "xor",
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "rust",
+        "powershell",
+        "python"
+      ],
+      "links": [
+        "https://bi-zone.medium.com/rare-werewolfs-anatomy-dissecting-2026-c9ab7691b1d6?source=rss-3882bedad280------2",
+        "https://github.com/rustdesk/rustdesk"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Globalso breach drives 5,918-host iOS exploit campaign",
+      "summary": "A Chinese export site builder, globalso, was breached starting 2 December 2026, and attackers injected a hidden iframe into cached customer pages and nginx error files across its hosting fleet. The campaign, tracked under channel code Z.M.LI, reached 5,918 hosts, and a poisoned globalso CDN script (6-btn-1.js) was also replaced at its origin, adding a second delivery path. The injected frame routes iPhones below iOS 18 to the Coruna exploit kit and iOS 18 devices to DarkSword, while pushing in-app browser visitors into Safari. As of 11 December 2026, half of a 400-host sample remained infected and the routers, operator console and poisoned CDN script were still live. The report stresses that cleanup was partial and that the injections show the attacker had compromised hosting servers directly, not just the CDN.",
+      "completeness": "Medium",
+      "threats": [
+        "Coruna_tool",
+        "Darksword_tool",
+        "Rec_adm_tool"
+      ],
+      "geo": [
+        "Chinese",
+        "Philippine"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "nginx",
+        "WeChat",
+        "Instagram",
+        "Chrome",
+        "Twitter",
+        "Cloudflare",
+        "cPanel"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "setTimeout",
+        "createElement"
+      ],
+      "languages": [
+        "javascript",
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "61a17ab80596d99c85a40a3cca4c401b24e64d0ed45359ab6940eb5df30a6110",
+          "0b654cb751f1673310757c8bc3828667916e0477049da060e4d95e987ff8a0cb",
+          "b5ae59005cf596f30b5a2f58adfb679986e0355d4f479acd6eb0ba54a8c1139a",
+          "65f36adef5e3dbbe2dbd81be62085555d8c629dcde581dd809810801db831346",
+          "399a93d73ca6be986385e8d6712a098a95c6a4cd4bad27c58ee3a401cf506ada",
+          "b86b663ca967656570ff579d417585c24cb6d10f82e5712b12f0c9d9a579fe34",
+          "10dbab0e2d36797bf9cb45c971250f92e41d8c4650c6f43dc28f0a6bc2732ca5",
+          "9921f3fd558fa138aee2e10ee62498e71f7d90c7e2eb79393ac4c74f35ce230e",
+          "fd2805c8e118a243aa4e52c45b396bcee9bddcadea0e2b8025d17500361dff22",
+          "2c0574d079c18eb0709c734632596319919a26b097ba0dfcecbc5f3839c1d930",
+          "6f6f382a8857741a1f627684b8eafc95d5fbd3c5dd73a522cdee91e698b60f93",
+          "bd3974beba48f6790a01ccc3495bdf64800a28aba3beadbc44ed14300f116ae5",
+          "85b50a627c3bf49332dfaebe695e5eef8e17dc09c3ff6147bd6a3806a260cda3"
+        ],
+        "ipv4": [
+          "186.241.66[.]37",
+          "203.8.201[.]67",
+          "43.135.137[.]172",
+          "103.112.97[.]105",
+          "186.241.79[.]230",
+          "38.14.248[.]181",
+          "103.112.97[.]37",
+          "14.63.163[.]107",
+          "41.191.96[.]73",
+          "223.27.48[.]19",
+          "139.167.70[.]152",
+          "103.105.225[.]156",
+          "111.93.136[.]248"
+        ],
+        "domain": [
+          "qd.scriptcachehub[.]com",
+          "ecdn6.globalso[.]com",
+          "qd.typescripthub[.]com",
+          "kimgoontv[.]com",
+          "v6test.globalso[.]com",
+          "9q2tf4.globalso[.]com",
+          "goodao[.]net",
+          "ecdn6-nc.globalso[.]com",
+          "file.cdnfile[.]io",
+          "aj.scriptcachehub[.]com",
+          "ca4p13b0iulw24y[.]icu",
+          "nav.scriptcachehub[.]com",
+          "pumpfun[.]cc",
+          "ironafrica[.]cc",
+          "hive-hash[.]cc",
+          "luckyminer01[.]cc",
+          "luckyminer04[.]cc",
+          "nairobichamber.co[.]ke",
+          "dealinitiation.amarujala[.]com",
+          "cubr[.]in",
+          "test.christuniversity[.]in",
+          "adm.scriptcachehub[.]com",
+          "g1e9cnvdr4nityn[.]icu",
+          "aj.typescripthub[.]com",
+          "adm.typescripthub[.]com",
+          "20hk6kyjca7dg69[.]icu",
+          "2whcg8c7y2hnvty[.]icu",
+          "30krubju1dfpds9[.]icu",
+          "47wy5ngzul2dfjl[.]icu",
+          "6f17mdd8vzki5o8[.]icu",
+          "7fs6ykkmeetvzco[.]icu",
+          "b4bchm8h92o3bnt[.]icu",
+          "c512l53wklxd6g6[.]icu",
+          "lgxklbgqojd0qx5[.]icu",
+          "ncrhs4rgw10p0uo[.]icu",
+          "ntudakvh55dpndc[.]icu",
+          "oj0p0prcubv3fd2[.]icu",
+          "rheetlan446qu9p[.]icu",
+          "rwfed7fg8h9b90h[.]icu",
+          "sa8o30vilxyddm5[.]icu",
+          "splflu3jk8hpf6u[.]icu",
+          "usyjbmzvbldtgxq[.]icu",
+          "galaagame[.]cc",
+          "globalinktrade[.]cc",
+          "hdfcsec[.]cc",
+          "ironafrica[.]com",
+          "luckyminer[.]cc",
+          "aeromall[.]icu",
+          "contract8[.]work",
+          "elclasificado[.]icu",
+          "indiaa[.]top",
+          "lianliwork[.]top",
+          "m.danawo[.]top",
+          "mineshop[.]top",
+          "mintybrook[.]icu",
+          "rabbitio[.]top",
+          "replicawrist[.]top",
+          "sofascoree[.]top",
+          "tempb[.]work"
+        ],
+        "url": [
+          "hxxps://qd.scriptcachehub[.]com/channel/Z.M.LI/weifile/weifile.html?c=Z.M.LI&vt=",
+          "hxxps://aj.scriptcachehub[.]com/next-chain/frame.html?c=",
+          "hxxps://ecdn6.globalso[.]com/upload/m/file/2024-09/6-btn-1.js",
+          "hxxps://ecdn6-nc.globalso[.]com/upload/m/file/2024-09/6-btn-1.js",
+          "hxxps://file.cdnfile[.]io/upload/m/file/2024-09/6-btn-1.js",
+          "hxxps://aj.scriptcachehub[.]com"
+        ]
+      },
+      "links": [
+        "https://ohey.ca/research/globalso-zmli-ios-exploit-breach/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Critical Remote Code Execution Vulnerability in Vite Under Active Exploitation (CVE-2026-140097)",
+      "summary": "Attackers are exploiting CVE-2026-140097, a critical flaw in Vite development servers, to run commands without authentication. The flaw lets an unauthenticated remote attacker read local files and execute arbitrary code via crafted HTTP requests, and CISA added it to its KEV catalog. Exploitation targets dev servers exposed to networks, which is common in containers, cloud development environments, and shared test systems. Researchers observed attackers installing a Rust loader and a Havoc implant on Windows hosts. Defenders should apply the fixed Vite versions immediately, unbind exposed dev servers from the network, and hunt for suspicious Node.js child processes and proxy requests to the vulnerable paths. Compromised hosts should have their accessible secrets and credentials rotated.",
+      "completeness": "Medium",
+      "threats": [
+        "Havoc",
+        "Process_hollowing_technique",
+        "Godpotato_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "SvelteKit",
+        "curl",
+        "WinHTTP",
+        "Kubernetes",
+        "Node.js",
+        "Docker"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "javascript",
+        "powershell",
+        "rust"
+      ],
+      "iocs": {
+        "sha256": [
+          "ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0",
+          "896689365589de4b65c11ceb1519fcc47dea3618b26d60f8e9da062e9306a4f2",
+          "d2d0aa5eb41010e60d2f914f545f79581970601e48ebbfca38b47d8e871baeba",
+          "e72acc0ac8ae5a23c1420031e20470ead4f285c3c4f5bdc9556a75d3adebe08f",
+          "95b115038debcff42c6fe6cf1a89e4072b3e03f360ef62460cffcf7f5f4bdda7",
+          "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"
+        ],
+        "md5": [
+          "2800f914a7a4ba98aa9df62d316a460c"
+        ],
+        "ipv4": [
+          "167.254.242[.]39",
+          "185.189.160[.]75"
+        ],
+        "domain": [
+          "verify.windows-upgrade[.]app"
+        ],
+        "url": [
+          "hxxp://167.254.242[.]39/cellbudget.exe",
+          "hxxps://verify.windows-upgrade[.]app/api/v1/pods"
+        ]
+      },
+      "detections": [
+        {
+          "id": "d99c2aca-e11b-5a3e-9265-f769e93afda0",
+          "title": "Node.js Spawning PowerShell, curl or certutil With Download Arguments",
+          "attack": [
+            "T1190",
+            "T1059.001",
+            "T1105"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-11/d99c2aca-e11b-5a3e-9265-f769e93afda0.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://labs.beazley.security/advisories/BSL-A1264",
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt",
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC",
+      "summary": "NemesIIS (CVE-2026-142748) is a pre-authentication remote code execution flaw in classic ASP.NET on IIS, patched by Microsoft on December 8, 2026, with a public proof of concept appearing the next day. CISA added it to the Known Exploited Vulnerabilities catalog on December 9. An operator's exposed staging server logged working webshells on 92 hosts at 78 organizations, mostly US local and state government, with SYSTEM-level execution on 38 hosts via potato-style privilege escalation. The operator also harvested ASP.NET MachineKeys, so patching alone does not remove access, and webshells survive the update. The activity appears agent-driven, though attribution remains unconfirmed. Defenders should patch, hunt for hidden webshells, rotate MachineKeys on any server reachable before patching, and treat confirmed shells as full compromise.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Printspoofer_tool",
+        "Printnotifypotato_tool",
+        "Godpotato_tool",
+        "Lattice",
+        "Artex_tool"
+      ],
+      "geo": [
+        "Asia",
+        "Chinese"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 9,
+      "software": [
+        "EfsPotato",
+        "Windows service",
+        "Active Directory"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1596.003",
+          "name": "Search Open Technical Databases: Digital Certificates",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1564.001",
+          "name": "Hide Artifacts: Hidden Files and Directories",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "tactics": [
+            "Credential Access"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+          "86c594cadd28bae02a1e24e70b1de54e0858cd0cdc6f54047fba80a5924ed60b",
+          "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
+          "be02ad3f4d5a213a1e081ed5760cc0f062dc1cd60d259c45cde1b02f3d934bf4",
+          "e899643cefefa49c8f330231789a5372e4a0df767f4d080d00b6fdbe2df5a85f",
+          "95b115038debcff42c6fe6cf1a89e4072b3e03f360ef62460cffcf7f5f4bdda7",
+          "162e733b7faacddeb01319ad7a35c05aca5954a2832e1b23aad39ec49f6138b2",
+          "00f186ee65275a66cd079f4e887f557bedee2898cc7efc5840c62f7bd077557c",
+          "5291c6505d50e3d5797084929f250adddcc36f926bbe1bcf56af46c3bdae513c",
+          "32265dba6092b3a07215cf747b4b74b5102c71121dbc517b536d1c8a2dc6e067",
+          "feddb10673b1a06b53de61fd871c66f13b199244ad3a58686a4d834674837838",
+          "b6d9d835f6ea5310e6c4d6766cead7645f87d07ea65050ac0e2ba9f5817321e7",
+          "2b7b145985ecffb2c57b965d5fb3efc2fa5f96f2246bdd6226921cf132812117"
+        ],
+        "domain": [
+          "asp[.]net"
+        ]
+      },
+      "links": [
+        "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/"
+      ]
+    }
   }
 ]
