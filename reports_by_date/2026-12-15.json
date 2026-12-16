@@ -1,0 +1,584 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "“SoftSeal” Attackers abused Microsoft 365 to send phishing emails from major brands straight to the inbox, with Microsoft itself signing the forged authentication",
+      "summary": "SoftSeal is a phishing campaign that sent emails impersonating over 100 major brands, including GitHub, Cisco, Accenture, and Hilton, from their real sender addresses. The attackers abused a free Microsoft 365 tenant and chained standard features such as inbound connectors, Enhanced Filtering, and ARC sealing, so Microsoft itself signed the forged SPF pass results. Because the emails kept the brand's envelope sender and exited through Microsoft's shared outbound pool, they passed SPF, DMARC, and ARC checks and reached inboxes. Guardio estimates tens of millions of emails were sent, and any domain whose SPF record includes spf.protection.outlook.com could be affected, roughly one in six of the top 10,000 domains. Microsoft fixed the flaw with an out-of-band update on December 6, 2026, after disclosure in November.",
+      "completeness": "Low",
+      "threats": [
+        "Softseal_technique"
+      ],
+      "geo": [
+        "American"
+      ],
+      "software": [
+        "rosoft 365 to s",
+        "Microsoft 365",
+        "Gmail",
+        "outlook",
+        "Plesk"
+      ],
+      "functions": [
+        "RemoveHeader"
+      ],
+      "links": [
+        "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Shining The Light on Aurora Ransomware",
+      "summary": "Aurora is a Russian-speaking ransomware-as-a-service operation, also known as Aur0ra, Animus, and OneKeyLocker, first seen in 2018. Huntress observed an affiliate gain access through a VPN after several failed login attempts, then install a reverse-tunnel implant with a scheduled task for persistence. The attacker moved laterally using WinRM and then RDP, and deployed the encryptor remotely against network shares from a central endpoint. Because the encryptor contains plain-text commands and a ransom note, these strings offer detection opportunities. The report's key takeaway is that endpoint monitoring and ransomware defenses must be in place before an intrusion begins, and that defenders should require MFA for VPN access and restrict remote administration tools.",
+      "completeness": "Low",
+      "threats": [
+        "Aurora_ransomware",
+        "Winrm_tool",
+        "Onekeylocker",
+        "Dcsync_technique",
+        "Akira_ransomware",
+        "S5cmd_tool"
+      ],
+      "geo": [
+        "Russian"
+      ],
+      "software": [
+        "Linux",
+        "ESXi",
+        "Hyper-V"
+      ],
+      "iocs": {
+        "ipv4": [
+          "144.172.86[.]184",
+          "136.0.213[.]165"
+        ]
+      },
+      "links": [
+        "https://www.huntress.com/blog/aurora-ransomware"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Risk Alert: A New NutsBot Botnet Spreading Through the React2Shell Vulnerability",
+      "summary": "NutsBot is a newly identified botnet family that spreads by exploiting the React2Shell vulnerability (CVE-2025-55182) in React Server Components. The flaw is an insecure deserialization issue that lets unauthenticated attackers run arbitrary code through crafted HTTP requests. Beyond DDoS attacks, NutsBot collects host information, executes remote shell commands, and deploys cryptocurrency miners while removing competing miners such as XMRig. It uses encrypted backup C&C lists, multi-port authentication, and sandbox evasion to stay resilient and hard to analyze. Between December 16 and 21, 2025, about 11,400 active bots were confirmed in mainland China. Defenders are advised to patch affected React versions promptly and to strengthen passwords and endpoint protection.",
+      "completeness": "Low",
+      "threats": [
+        "Nutsbot",
+        "React2shell_vuln",
+        "Mirai",
+        "Xmrig_miner"
+      ],
+      "geo": [
+        "China"
+      ],
+      "algorithms": [
+        "md5"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "md5": [
+          "3ba4d5e0cf0557f03ee5a97a2de56511",
+          "0ba11af560b518e89f9d16f960d9e567",
+          "da8036683c31844afd2ecd987e9997a6",
+          "0bee4906b5f233842bb2ba1ff85639aa",
+          "49051a130e9c30705d5a46e0cd00d800",
+          "4f214639e82779b623d14bad7856e646"
+        ]
+      },
+      "links": [
+        "https://nsfocusglobal.com/risk-alert-a-new-nutsbot-botnet-spreading-through-the-react2shell-vulnerability/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "TURNTAG: The Tenth ICS Malware and the Threat Group Behind It",
+      "summary": "TURNTAG is the tenth known ICS malware identified by Dragos, a low-sophistication Python tool built on the open-source Pylogix library that overwrites tag values on internet-reachable Rockwell Automation CompactLogix and ControlLogix PLCs without exploiting a vulnerability or needing credentials. Dragos attributes it to a new threat group it calls STRUVITE, which targeted over 2,000 internet-exposed Rockwell PLCs in late July 2026. The campaign's second wave hit more than 300 CompactLogix controllers, and the first wave, linked to MicroLogix controllers, locked operators out of water utilities across multiple U.S. states. Dragos found the attacks succeeded because controllers were internet-reachable and accepted unauthenticated CIP writes, and that CIP Security blocked TURNTAG. Defenders should remove PLCs from direct internet exposure, restrict tag writes, and compare live values against known-good settings.",
+      "completeness": "Medium",
+      "threats": [
+        "Turntag",
+        "Struvite",
+        "Ethersploit_tool",
+        "Stuxnet",
+        "Triton",
+        "Industoyer2",
+        "Frostygoop",
+        "Havex_rat",
+        "Incontroller_tool",
+        "Fuxnet"
+      ],
+      "geo": [
+        "Iranian",
+        "United states"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 13,
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "Internet-Facing",
+        "PLC"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "links": [
+        "https://hub.dragos.com/hubfs/Reports/dragos-intel-brief-turntag-2026.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "NemesIIS Global Response: After the exploit, the work begins.",
+      "summary": "Hudson Rock published a response report on NemesIIS, an exploitation campaign against IIS servers tied to CVE-2026-142748 and CVE-2026-105519. The company sent 21 jurisdiction-specific sanitized evidence packages to national response teams on 12 December and shared material with cybersecurity customers and partners. The report stresses that sent, received, routed and recovered are separate milestones, and it does not establish a completed-remediation total. Huntress reported unpatched servers being compromised again after release from isolation, so a lower alert rate does not prove recovery. Defenders should verify patch applicability and restarts per host, check exposure and inventory gaps, and preserve evidence before closing an incident.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Weaxor",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Australia"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "NET Framework",
+        "FortiGate",
+        "HAproxy",
+        "LiteLLM",
+        "Trivy"
+      ],
+      "links": [
+        "https://www.infostealers.com/article/nemesiis-global-response-after-the-exploit-the-work-begins/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "MIOU: Malware hides in fake crypto tools and MCP servers",
+      "summary": "MIOU is a campaign that hides a Windows infostealer loader inside fake crypto tools and MCP servers on GitHub, including Solana and TRON drainers, fake Exodus and Electrum balance overlays, and Polymarket trading bots. The loader starts at import time, fetches an encrypted payload from a hidden C2 over a signed handshake, and runs it in memory through a pure-Python PE loader without writing it to disk. The payload is a Beretta infostealer plus a clipboard clipper that swaps copied crypto addresses for attacker wallets. Researchers found 1,381 live repositories, mostly forks from a fork farm, and 1,354 were still up five days after reporting. The campaign has been active since February 2026, and five tracked clipper wallets received about $114,500. Defenders are advised that taking down repositories alone is insufficient and that the infrastructure and fork-farm accounts must also be removed.",
+      "completeness": "Medium",
+      "threats": [
+        "Beretta",
+        "Stealc",
+        "Silentcryptominer_tool",
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "Claude",
+        "Discord",
+        "FileZilla",
+        "KeePass",
+        "curl",
+        "Cloudflare",
+        "Linux",
+        "macOS",
+        "Chrome",
+        "Firefox",
+        "have more..."
+      ],
+      "wallets": [
+        "tron",
+        "exodus_wallet",
+        "electrum",
+        "tonkeeper"
+      ],
+      "crypto": [
+        "solana",
+        "binance"
+      ],
+      "algorithms": [
+        "aes",
+        "aes-gcm",
+        "hmac",
+        "sha256",
+        "xor",
+        "zip",
+        "base64"
+      ],
+      "functions": [
+        "_side_effect",
+        "dispatch",
+        "main"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "590da1b680437579a4b18c1b59bbb69fd4ea6818cc28a5427ca81e525d959c80",
+          "707e89148589beeb0d1602cc080ae609bc4203b0fd074e80bf8f23159588c0ee",
+          "b6abbfece488080e23f5498ecf006ec02de9fa98b74ce3c385c53a0696ec0e0c",
+          "5ce53eeac3aedcfaf5b593b53a53f59217f880331413f3da30b6966b25f1e4df",
+          "df45c54acdbae4012635efd9a89395484640f2c1a55f86ac0c6b2e90c54a96ff",
+          "c278e576e253a59ab7f34005b7fb175d98c2b95dee345e643b33e8ecb8f20c90",
+          "1efc29cbd68b9cceb158dbd1632f682766a706f40d47464afec395c9dad4eb35",
+          "eeff7b96019a65fa4518da67a4bc39e496d3c6f7a327081775140ac8a1ca5b97",
+          "5726b610b8df672e55f1368d32327b9c93fbe4734c3ded8307a4b4d3b927b9b1",
+          "8844cc2e2b41c0058504aafaf3382b610d6fa43fab10491f92ba432bc4f30aba",
+          "251037ceebfbacd419b663ebcf0e01ec80a2c46dbfc85f66492c8585b481fb8c",
+          "c27590c766583599eac98ed3e20c54e49c792be409f126577e7475294affac1f",
+          "155dc73761ebaab0e4f5c0e18cf09dbd5728ce61361db218a5727355ca8adc1a",
+          "54111f7e5f7aa425704fb45bf79d4e354cfb959f2c22aee6cbb79730d5a6a3aa",
+          "b3668182408c4078e20c04d03a04804bc9640238361af9a15d44c3950192eedc",
+          "041f48d92b7b410c93c83d8352e3b0c18ca2e10dfce8cbc38748ab862b08982e",
+          "37380d20800d196e3a20fc98fba80d1365a63acbf9dadad7debc48e157520edd",
+          "c5866b202eb5fc7009ee045952d893c1b373d965f9491f8502075de11c132d62"
+        ],
+        "sha1": [
+          "2f6170692f76312f617574682f73657373696f6e",
+          "cebdcba0a42b2de9be38c48d648471c672c007c1"
+        ],
+        "ipv4": [
+          "104.21.0[.]1"
+        ],
+        "domain": [
+          "api.nailproxy[.]space",
+          "api.failproxy[.]space",
+          "shaftgaft[.]click",
+          "spellmarketplace[.]club"
+        ],
+        "url": [
+          "hxxps://api.failproxy[.]space/api/v1/auth/session",
+          "hxxps://api.failproxy[.]space/api/v1/data/sync",
+          "hxxps://api.nailproxy[.]space/api/v1/auth/session",
+          "hxxps://api.nailproxy[.]space/api/v1/data/sync"
+        ]
+      },
+      "detections": [
+        {
+          "id": "7497215d-8835-5822-9fce-5009b62cd7b5",
+          "title": "Python Spawning Python With Stdin Buffer Read Stager",
+          "attack": [
+            "T1059.006",
+            "T1620"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/7497215d-8835-5822-9fce-5009b62cd7b5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://opensourcemalware.com/blog/miou-malware-fake-tools"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Mini Shai-Hulud: npm Worm Targets AI Developer Supply Chain",
+      "summary": "Mini Shai-Hulud is a self-propagating npm worm run by threat actor TeamPCP, active from late April 2026 and peaking in a May 11 wave, that compromised 373 malicious package-version entries across 169 npm packages and two PyPI packages. The worm forged valid SLSA Build Level 3 provenance attestations by extracting GitHub Actions OIDC tokens from runner memory and obtaining Sigstore signing certificates, so malicious versions passed automated provenance checks. It also wrote malicious hooks into Claude Code and VS Code configuration files, which persist after package removal and reactivate when a developer opens a project. Victims include the @tanstack, UiPath, and Mistral AI packages, Guardrails AI on PyPI, and the OpenSearch JavaScript client. Defenders should disable the persistence service before rotating credentials, because rotation triggers home directory destruction.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique",
+        "Shai-hulud",
+        "Credential_harvesting_technique",
+        "Sandworm_mode",
+        "Typosquatting_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Mistral",
+        "OpenSearch",
+        "HashiCorp Vault",
+        "Linux",
+        "mistralai",
+        "macOS"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ],
+      "links": [
+        "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/05/CSA_research_note_shai-hulud-ai-supply-chain_20260517-csa-styled.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "The Era of Autonomous Attacks? A Look Inside an Offensive Agentic Platform",
+      "summary": "The Stormshield report analyzes a node of exploit_agent, an agentic offensive framework that automates parts of intrusion chains under the supervision of a human operator. Across more than 67,000 sessions, mostly targeting .fr domains, the autonomous pipeline yielded only 10 confirmed vulnerabilities, while around 12,000 leads required manual review. The most significant compromises, including a shared hosting provider breach, came from human-led operations rather than the pipeline. Its main limits were unstable inference resources and stolen model access, while traditional WAFs, anti-bot controls and patching already blocked much of its activity. The authors judge that no AI-specific defenses are needed, but they flag the adoption of third-party frameworks like ARTEX and the rise of LLMjacking as trends to watch.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Cairn_tool",
+        "Pentagi_tool",
+        "Residential_proxy_technique",
+        "Hermes_tool",
+        "Llmjacking_technique"
+      ],
+      "geo": [
+        "Germany",
+        "Ireland",
+        "France",
+        "Austria",
+        "Slovakia",
+        "Russian"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 18,
+      "software": [
+        "PostgreSQL",
+        "WordPress",
+        "Cloudflare",
+        "Joomla",
+        "DeepSeek",
+        "Groq",
+        "OpenAI",
+        "Ollama",
+        "Telegram"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.003",
+          "name": "Acquire Infrastructure: Virtual Private Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1588.007",
+          "name": "Obtain Capabilities: Artificial Intelligence",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1090.003",
+          "name": "Proxy: Multi-hop Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1592",
+          "name": "Gather Victim Host Information",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1021",
+          "name": "Remote Services",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "185.87.255[.]214",
+          "84.200.24[.]178"
+        ],
+        "domain": [
+          "shiplyx[.]net"
+        ]
+      },
+      "links": [
+        "https://www.stormshield.com/news/cti-exploit-agent-agentic-threat/",
+        "https://github.com/oritera/Cairn",
+        "https://github.com/vxcontrol/pentagi",
+        "https://github.com/BaaRai/ARTEX"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT",
+      "summary": "Silver Fox, using the ValleyRAT remote access Trojan, was observed in October 2026 infecting a victim in Belarus through a Telegram phishing message containing a malicious LNK file inside a ZIP archive. The LNK file runs obfuscated PowerShell that downloads a multi-stage loader, which uses DLL sideloading with legitimate signed binaries and process hollowing into rundll32.exe. The chain ends with the ValleyRAT backdoor, whose capabilities include credential theft, UAC bypass, screenshots, and clearing event logs. The researchers attribute the activity to Silver Fox with medium confidence and found similar infections in China that used a different delivery method. Because the malware showed no Belarus-specific tailoring, the report suggests the group is using off-the-shelf tooling while possibly broadening its targeting toward Eastern Europe.",
+      "completeness": "Medium",
+      "threats": [
+        "Valleyrat",
+        "Dll_sideloading_technique",
+        "Process_hollowing_technique",
+        "Winos"
+      ],
+      "geo": [
+        "Belarus",
+        "Russia",
+        "Japan",
+        "Hong kong",
+        "Asian",
+        "China",
+        "Singapore",
+        "Asia"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Telegram",
+        "WeChat",
+        "WhatsApp",
+        "Microsoft Edge",
+        "QQBrowser",
+        "Mozilla Firefox",
+        "Firefox",
+        "Google Chrome",
+        "Chrome"
+      ],
+      "algorithms": [
+        "xor",
+        "md5",
+        "zip"
+      ],
+      "functions": [
+        "DllMain"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "c49e92f2c497df4d60e9c20077a0124a",
+          "bae3b3b21b3bc5d97d8ec37e2d897379",
+          "d33f351a4aeea5e608853d1a56661059",
+          "531fe193e72c03a77f2395527cab33e4",
+          "b5da29b2c80fe13de471fc928b101831",
+          "d3a2af4c2dd4d90dffe06f6464cbc42e",
+          "37125a078c8d418271e829ba565b1787",
+          "aee0ce75a10c164ae4735a4a94ac394d",
+          "836e62f8b5a9c29611d941ded67f2967",
+          "df0294c002c983e67644dd3bac81a108",
+          "8c54d8bd1012d9cfed263b1217072cf4",
+          "b260a6e08b05a00cc7b7797b6bc5fb26",
+          "6bd5ed4dd87fa4d28394fb6793aecc5a",
+          "1d4d2407ffc8626d8f92a164b2dec0cf",
+          "4915b429a51317267866b530525c7003",
+          "29e0e4adda7ccc00f6fc83cf9724b6fa"
+        ],
+        "ipv4": [
+          "82.23.246[.]75",
+          "137.220.155[.]23",
+          "134.122.130[.]202",
+          "134.122.128[.]145"
+        ],
+        "domain": [
+          "gitee[.]com"
+        ],
+        "url": [
+          "hxxps://gitee[.]com/standar/plug-in-2/raw/master/QQGame.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "e2c42e7e-ed87-5e32-94a9-e1d09af6b721",
+          "title": "ValleyRAT Console Registry Key Used for Payload or C2 Config Storage",
+          "attack": [
+            "T1112",
+            "T1027.011"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/e2c42e7e-ed87-5e32-94a9-e1d09af6b721.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://securelist.com/tr/valleyrat-targets-belarus/122281/"
+      ]
+    }
+  }
+]

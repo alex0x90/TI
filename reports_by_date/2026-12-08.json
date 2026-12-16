@@ -1380,5 +1380,110 @@
         "https://github.com/icedland/iced"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-08",
+      "title": "The ClickFix Year-End Surge: 2026 Social Engineering Lures, Techniques, and Payloads",
+      "summary": "ClickFix, a social engineering technique that tricks victims into copying and running malicious commands, surged from September 2026, with Netskope Threat Labs seeing 569 affected organizations and 1,053 users in November, a 10-fold rise over November 2025. Most targets are in the United States, India, Brazil, Australia, and the United Kingdom, led by financial services, banking, and technology. Attackers shifted some lures from the Win+R Run dialog to Win+X, which bypasses RunMRU logging and standard parent-child detections. Campaigns also used msiexec with the /package switch against remote URLs and resolved C2 endpoints from Ethereum and Polygon smart contracts. Payloads included a Windows RAT, a macOS infostealer, a Node.js dropper, the Vidar infostealer, and the LimeLogger keylogger. Defenders should use network-level blocking and monitor for Win+X and Win+R execution paths and msiexec /package calls against remote URLs.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Lumma_stealer",
+        "Amatera_stealer",
+        "Etherhiding_technique",
+        "Dead_drop_technique",
+        "Legionloader",
+        "Credential_harvesting_technique",
+        "Vidar_stealer",
+        "Limelogger_tool",
+        "Fakecaptcha_tool"
+      ],
+      "geo": [
+        "Brazil",
+        "Australia",
+        "United states",
+        "United kingdom",
+        "India"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Windows Installer",
+        "macOS",
+        "Windows audio service",
+        "Node.js",
+        "SQLite",
+        "Chrome",
+        "Telegram",
+        "Cloudflare"
+      ],
+      "wallets": [
+        "mainnet"
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "languages": [
+        "powershell",
+        "javascript",
+        "applescript",
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1555.001",
+          "name": "Credentials from Password Stores: Keychain",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1518.001",
+          "name": "Software Discovery: Security Software Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1090.003",
+          "name": "Proxy: Multi-hop Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha1": [
+          "0da763d7a0ad6696a0253bdebc3c2e407432a35e"
+        ]
+      },
+      "links": [
+        "https://threatlabs.netskope.com/blog/2026/12/clickfix_surge",
+        "https://github.com/netskopeoss/NetskopeThreatLabsIOCs/tree/main/Malware/ClickFix/IOCs/README.md"
+      ]
+    }
   }
 ]

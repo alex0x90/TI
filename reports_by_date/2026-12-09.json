@@ -2807,5 +2807,263 @@
         "https://www.n-able.com/blog/nemesiis-what-were-seeing-in-the-wild-what-we-did-and-are-doing-about-it"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-09",
+      "title": "Hospitality Industry Under AI-Agent Siege: Mass Card Skimming and Guest-Data Theft",
+      "summary": "KARTA SKIMMER, a financially motivated Russian-speaking operator, used open-source autonomous AI pentest frameworks to target more than 150 hospitality software vendors from late September 2026. The agents breached roughly 30 providers by harvesting secrets from public GitHub repositories, exploiting exposed .git folders, default credentials, and unauthenticated APIs. Attackers planted keylogging skimmers on 30 hotel booking engines and captured card data through a SQL Server Extended Events session. The campaign exposed about 51,600 payment cards and millions of guest bookings, with card data stored in clear text including CVVs. Defenders should hunt for malicious Extended Events sessions, stop storing CVVs, remove sysadmin rights from application logins, and reset exposed credentials.",
+      "completeness": "High",
+      "threats": [
+        "Password_spray_technique",
+        "Residential_proxy_technique",
+        "Supply_chain_technique",
+        "Aitm_technique"
+      ],
+      "geo": [
+        "Turkish",
+        "South africa",
+        "Portugal",
+        "Italian",
+        "Brazilian",
+        "Indian",
+        "Germany",
+        "Russian",
+        "Spanish"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 36,
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.003",
+          "name": "Active Scanning: Wordlist Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1593.003",
+          "name": "Search Open Websites/Domains: Code Repositories",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1589.001",
+          "name": "Gather Victim Identity Information: Credentials",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1588.007",
+          "name": "Obtain Capabilities: Artificial Intelligence",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.003",
+          "name": "Acquire Infrastructure: Virtual Private Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078.001",
+          "name": "Valid Accounts: Default Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505",
+          "name": "Server Software Component",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1098.005",
+          "name": "Account Manipulation: Device Registration",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1110.004",
+          "name": "Brute Force: Credential Stuffing",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1557",
+          "name": "Adversary-in-the-Middle",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1056.003",
+          "name": "Input Capture: Web Portal Capture",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1213",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1114.003",
+          "name": "Email Collection: Email Forwarding Rule",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1090.002",
+          "name": "Proxy: External Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Data Manipulation: Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "e485fe723478b8ccd4818c94f316111ee7c2fcdfa1ca8b01b47ade0ea7b73dc3",
+          "56951edb3de202cd03fc9d11b90915d4aa51e6fe906835ccaa987e8de73204f3"
+        ],
+        "ipv4": [
+          "45.87.43[.]29",
+          "185.46.70[.]14",
+          "91.92.43[.]167"
+        ],
+        "domain": [
+          "secure.other[.]rest",
+          "mail.other[.]rest",
+          "hunter.45-87-43-29.nip[.]io"
+        ],
+        "url": [
+          "hxxp://45.87.43[.]29:8888/c",
+          "hxxp://45.87.43[.]29:8888/v",
+          "hxxp://45.87.43[.]29:8888/t",
+          "hxxp://45.87.43[.]29:8888/_",
+          "hxxp://45.87.43[.]29:8888/a",
+          "hxxp://45.87.43[.]29:8888/pixel",
+          "hxxp://45.87.43[.]29:8888/beacon",
+          "hxxp://45.87.43[.]29:8899/",
+          "hxxp://185.46.70[.]14:8888/s.js",
+          "hxxp://185.46.70[.]14:8888/c",
+          "hxxp://91.92.43[.]167:8443/",
+          "hxxps://secure.other[.]rest/pixel",
+          "hxxps://secure.other[.]rest/t"
+        ]
+      },
+      "links": [
+        "https://www.hivepro.com/threat-advisory/hospitality-industry-under-ai-agent-siege-mass-card-skimming-and-guest-data-theft"
+      ]
+    }
   }
 ]

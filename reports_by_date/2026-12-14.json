@@ -474,5 +474,1341 @@
         "https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "From NemesIIS exploit to Weaxor ransomware in 57 seconds",
+      "summary": "Threat actors exploited NemesIIS (CVE-2026-142748), a CVSS 9.8 pre-authentication remote code execution flaw in classic ASP.NET applications under IIS, moving from a single crafted web request to Weaxor ransomware execution in 57 seconds. The attackers injected VB.NET code into the ASP.NET compilation pipeline, loading a reflective .NET loader in memory via a custom HTTP header rather than dropping a conventional web shell. The ransomware masqueraded as a Windows svchost process in System32, encrypted files with the .ROX extension, and attempted to wipe Windows event logs. The campaign was detected by ThreatDown EDR, which flagged the activity and enabled remediation before lateral movement. Defenders should patch the December 8, 2026 .NET Framework updates, audit internet-facing IIS servers, and hunt for compiled ASP.NET artifacts and suspicious w3wp.exe child processes.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Weaxor"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "NET Core",
+        "Microsoft Exchange",
+        "SharePoint"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "visual_basic"
+      ],
+      "iocs": {
+        "sha256": [
+          "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7"
+        ],
+        "ipv4": [
+          "103.96.1[.]40",
+          "38.33.137[.]165"
+        ],
+        "domain": [
+          "vb[.]net"
+        ],
+        "url": [
+          "hxxp://38.33.137[.]165:30858/Wmdrb"
+        ]
+      },
+      "detections": [
+        {
+          "id": "0320f4c2-dec0-5ee2-8c7a-92d07772dbed",
+          "title": "Masqueraded svchost.<random>.exe Executed from System32",
+          "attack": [
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-14/0320f4c2-dec0-5ee2-8c7a-92d07772dbed.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.threatdown.com/blog/from-nemesiis-exploit-to-weaxor-ransomware-in-57-seconds/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "summary": "Microsoft Threat Intelligence investigated a software supply chain attack in which the updater for DEUTZ AG's SerDia engine-diagnostic software delivered credential-stealing malware to over a thousand devices across hundreds of enterprises. Threat actors breached the update hosting service and pushed a rapidly revised series of malicious collection scripts, with one script re-delivered seven times in under two hours. Microsoft assesses with lower confidence that an agentic offensive framework, potentially ARTEX-derived, automated the operation, based on intent-numbered file names and the rapid revision loop. The malware targeted browser, cloud, developer, remote-access, and VPN credentials, staging them locally and uploading them to a collector. Defenders should contain affected endpoints, remove persistence in Startup and Group Policy locations, and rotate exposed credentials and sessions, since removing the payload does not invalidate stolen authentication material.",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Artex_tool",
+        "Credential_stealing_technique",
+        "Mremoteng_tool",
+        "Teamviewer_tool",
+        "Deathransom",
+        "Socgholish_loader"
+      ],
+      "geo": [
+        "German"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 3,
+      "software": [
+        "Microsoft Defender",
+        "Kubernetes",
+        "Docker",
+        "WinSCP",
+        "FileZilla",
+        "GlobalProtect",
+        "AnyConnect",
+        "OpenVPN",
+        "Windows Remote Access",
+        "Outlook",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "Get-ChildItem",
+        "Get-FileHash"
+      ],
+      "languages": [
+        "visual_basic",
+        "powershell",
+        "vbscript",
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1195.002",
+          "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1218.011",
+          "name": "System Binary Proxy Execution: Rundll32",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.004",
+          "name": "Credentials from Password Stores: Windows Credential Manager",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1048.002",
+          "name": "Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb",
+          "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470",
+          "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+          "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51",
+          "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd",
+          "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+          "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf",
+          "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905",
+          "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b",
+          "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389",
+          "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+          "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715",
+          "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47",
+          "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b",
+          "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea",
+          "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3",
+          "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf",
+          "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436",
+          "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478"
+        ],
+        "ipv4": [
+          "85.209.49[.]57"
+        ],
+        "domain": [
+          "deutz[.]com",
+          "deutz-diagnose[.]de"
+        ],
+        "url": [
+          "hxxps://deutz-diagnose[.]de/Update-Server/Deutz/scripts/GetContentListWildcard.php",
+          "hxxps://deutz-diagnose[.]de/zz9977b/c.php",
+          "hxxps://deutz-diagnose[.]de/zz9911b/c.php",
+          "hxxps://deutz-diagnose[.]de/zz9911b/b.php",
+          "hxxps://deutz-diagnose[.]de/zz9911b/p.ps1",
+          "hxxps://deutz-diagnose[.]de/zz9911b/g.php"
+        ]
+      },
+      "detections": [
+        {
+          "id": "d399e6bc-d41e-5793-aa80-3b2371d3f7a5",
+          "title": "Script Host Launching Hidden PowerShell with Execution Policy Bypass for Startup Folder Script",
+          "attack": [
+            "T1059.005",
+            "T1059.001",
+            "T1547.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-14/d399e6bc-d41e-5793-aa80-3b2371d3f7a5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "ChatPanel RAT: From a Discord Lure to Modular JavaScript Execution",
+      "summary": "ChatPanel is a modular JavaScript remote access trojan, tracked by Blackpoint Cyber's Adversary Pursuit Group, delivered through a malicious .js file shared on Discord under the guise of adult content. The malicious core is hidden near the end of a roughly 1 MB file, mostly padded with repetitive comments and compatibility libraries. It runs inside Windows Script Host, polls a command and control server for tasking, and can install and execute JavaScript modules supplied later, which run with the user's permissions. Defenders should treat a detection as possible live access, scope the response by what the affected account could reach, and watch script host behavior, since in-process module execution may create no child processes or file artifacts.",
+      "completeness": "Medium",
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Discord",
+        "Component Object Model",
+        "WinHttp"
+      ],
+      "algorithms": [
+        "sha256",
+        "sha1",
+        "md5"
+      ],
+      "functions": [
+        "SkSG7_D64",
+        "SkSG7_5BE"
+      ],
+      "languages": [
+        "php",
+        "javascript",
+        "jscript"
+      ],
+      "iocs": {
+        "sha256": [
+          "dfe522dfdde810a4f9a1007afbea541536b6d6af3c7a640de38aedce1eb44674",
+          "9a80e881b51dff13496f05892e156229b8fb39e3be43e01b4fae40347ad31d33",
+          "35820ceba0ea72b81adc875b52c187158aba7c4175005b650c38d4ac5b3949cc"
+        ],
+        "sha1": [
+          "00500413c54b38ab8bf8e83f379e375cda79c231",
+          "25812e00ae0952d85374419575054da3a0f724ad"
+        ],
+        "md5": [
+          "47a5e71f1eea367ffe349fed717049a6",
+          "1af4c6377ba9949a4dfcb12aefb2fa06"
+        ],
+        "domain": [
+          "solitas[.]sbs"
+        ],
+        "url": [
+          "hxxps://solitas[.]sbs/2/api"
+        ]
+      },
+      "links": [
+        "https://blackpointcyber.com/blog/chatpanel-rat-modular-javascript-discord-lure/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "CrushFTP Exploit Leads to Data Exfiltration and INC Ransomware",
+      "summary": "The threat actor exploited CVE-2025-54309 against a public-facing CrushFTP server in September 2025 to create a new administrative account. They then deployed SimpleHelp and AnyDesk for persistent remote access and used Mimikatz, DonPAPI, Pass-the-Hash, and the Zerologon exploit to harvest credentials, including NTDS.dit from a domain controller. Lateral movement relied mainly on RDP with Restricted Admin mode enabled through PsExec. About 5 GB of data was exfiltrated to Wasabi S3 storage using a renamed Restic binary before INC ransomware was deployed roughly 94 hours after initial activity. Defenders should hunt for new CrushFTP administrative accounts followed by uploads and login-triggered jobs, and for unexpected Restic temporary pack writes.",
+      "completeness": "High",
+      "threats": [
+        "Inc_ransomware",
+        "Simplehelp_tool",
+        "Anydesk_tool",
+        "Mimikatz_tool",
+        "Donpapi_tool",
+        "Passthehash_technique",
+        "Zerologon_vuln",
+        "Restic_tool",
+        "Credential_harvesting_technique",
+        "Shadow_copies_delete_technique",
+        "Netscan_tool",
+        "Lsadump_tool",
+        "Nltest_tool",
+        "Dcsync_technique",
+        "Impacket_tool",
+        "Softperfect_netscan_tool",
+        "Credential_dumping_technique"
+      ],
+      "ttp_tactics": 11,
+      "ttp_techniques": 35,
+      "software": [
+        "SoftPerfect Network Scanner",
+        "Windows service",
+        "PsExec",
+        "Sysinternals",
+        "Active Directory",
+        "Chrome",
+        "Hyper-V",
+        "Windows registry",
+        "Task Scheduler",
+        "WhatsApp",
+        "have more..."
+      ],
+      "wallets": [
+        "wassabi"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "functions": [
+        "Read-Host",
+        "Get-ChildItem"
+      ],
+      "languages": [
+        "powershell, python, visual_basic",
+        "SIGMA: Found"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.006",
+          "name": "Command and Scripting Interpreter: Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1569.002",
+          "name": "System Services: Service Execution",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1098.007",
+          "name": "Account Manipulation: Additional Local or Domain Groups",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1078.002",
+          "name": "Valid Accounts: Domain Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078.003",
+          "name": "Valid Accounts: Local Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1112",
+          "name": "Modify Registry",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.010",
+          "name": "Obfuscated Files or Information: Command Obfuscation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.002",
+          "name": "OS Credential Dumping: Security Account Manager",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.003",
+          "name": "OS Credential Dumping: NTDS",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.004",
+          "name": "OS Credential Dumping: LSA Secrets",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.006",
+          "name": "OS Credential Dumping: DCSync",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.004",
+          "name": "Credentials from Password Stores: Windows Credential Manager",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1087.001",
+          "name": "Account Discovery: Local Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1069.001",
+          "name": "Permission Groups Discovery: Local Groups",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1069.002",
+          "name": "Permission Groups Discovery: Domain Groups",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1482",
+          "name": "Domain Trust Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1007",
+          "name": "System Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1120",
+          "name": "Peripheral Device Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1039",
+          "name": "Data from Network Shared Drive",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1074.001",
+          "name": "Data Staged: Local Data Staging",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1567.002",
+          "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1020",
+          "name": "Automated Exfiltration",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589"
+        ],
+        "sha1": [
+          "026e560754cbd71c9c11c20ea9c5998af40c0b80"
+        ],
+        "md5": [
+          "bbba4243dd0bb8a3f8dc2bad5deae804",
+          "a90e6fa01a309d6dc5dfc37b3ef5edfe"
+        ],
+        "ipv4": [
+          "185.196.8[.]195",
+          "146.70.41[.]131",
+          "45.227.254[.]134",
+          "91.199.163[.]108",
+          "86.54.42[.]126",
+          "63.247.183[.]113",
+          "38.27.106[.]103",
+          "38.27.106[.]105",
+          "38.27.106[.]108",
+          "38.27.106[.]109",
+          "38.27.106[.]127",
+          "38.27.106[.]130"
+        ],
+        "domain": [
+          "s3.wasabisys[.]com",
+          "s3.us-west-1.wasabisys[.]com",
+          "s3.us-central-1.wasabisys[.]com",
+          "s3.us-east-2.wasabisys[.]com"
+        ],
+        "url": [
+          "hxxp://146.70.41[.]131/access/",
+          "hxxps://google[.]com"
+        ]
+      },
+      "links": [
+        "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/",
+        "https://github.com/login-securite/DonPAPI"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "h4x0r LAaB Ransomware Turning Weak Web Security Into Extortion",
+      "summary": "h4x0r LAaB is a new data extortion group whose Tor leak site first appeared on December 4, 2026, listing seven victims across five countries, mostly in the superyacht ecosystem. The group does not encrypt systems; it steals data and pressures victims through countdown timers, private negotiation, direct data sales, and \"GDPR INFO\" audits that compare breach notifications against the stolen data. Its intrusions exploit weak web and cloud hygiene, including exposed .git repositories, SQL injection, hard-coded credentials, open cloud storage, and pre-production or third-party environments. Maritime services, insurance, and payments face the highest immediate risk. Defenders should inventory external attack surfaces, remove secrets from code, lock down cloud storage, and make breach notifications accurate and complete.",
+      "completeness": "Medium",
+      "geo": [
+        "Italian",
+        "Germany",
+        "Italy",
+        "United states",
+        "Monaco",
+        "German",
+        "France"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 22,
+      "software": [
+        "Telegram",
+        "Kubernetes",
+        "Keycloak"
+      ],
+      "algorithms": [
+        "aes-256"
+      ],
+      "ttps": [
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1593",
+          "name": "Search Open Websites/Domains",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1589.001",
+          "name": "Gather Victim Identity Information: Credentials",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1606.001",
+          "name": "Forge Web Credentials: Web Cookies",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1619",
+          "name": "Cloud Storage Object Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1213.003",
+          "name": "Data from Information Repositories: Code Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1567.002",
+          "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "links": [
+        "https://cyberxtron.com/resources/blogs/h4x0r-laab-ransomware-turning-weak-web-security-into-extortion-8487"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Hostile Harbor Phishing Kit Launches a Scripted Account Takeover in Seconds",
+      "summary": "Hostile Harbor is Huntress's name for an adversary-in-the-middle phishing kit linked to more than 2,890 successful logins across 286 identities in 265 partner organizations. The kit relays real Microsoft sign-ins through residential proxies, so the victim completes genuine MFA while the token is issued to the attacker's server. Within about 18 seconds of the first sign-in, the kit registers a code-only TOTP authenticator named NO_DEVICE, which lets the attacker keep access even after a password reset. Some lures bounce victims through disposable multitenant Microsoft app registrations, so the link is a real Microsoft URL. Defenders should prioritize phishing-resistant MFA, Conditional Access on security information registration, and detections for new authenticators and punctuation-named inbox rules, and should revoke sessions as well as reset passwords.",
+      "completeness": "Medium",
+      "threats": [
+        "Hostile_harbor_tool",
+        "Aitm_technique",
+        "Redlogin_tool",
+        "Residential_proxy_technique",
+        "Spear-phishing_technique"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 22,
+      "software": [
+        "SendGrid",
+        "Cloudflare",
+        "Cloudflare Turnstile",
+        "DocuSign",
+        "Chrome",
+        "Outlook",
+        "SharePoint",
+        "Microsoft 365",
+        "Windows Hello"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "functions": [
+        "GetPro"
+      ],
+      "languages": [
+        "javascript",
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.003",
+          "name": "Acquire Infrastructure: Virtual Private Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.006",
+          "name": "Acquire Infrastructure: Web Services",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1584.004",
+          "name": "Compromise Infrastructure: Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1585.002",
+          "name": "Establish Accounts: Email Accounts",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.005",
+          "name": "Stage Capabilities: Link Target",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1556.002",
+          "name": "Modify Authentication Process: Password Filter DLL",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1204.001",
+          "name": "User Execution: Malicious Link",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1098.005",
+          "name": "Account Manipulation: Device Registration",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1480",
+          "name": "Execution Guardrails",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1497.001",
+          "name": "Virtualization/Sandbox Evasion: System Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1564.008",
+          "name": "Hide Artifacts: Email Hiding Rules",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1622",
+          "name": "Debugger Evasion",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1684.001",
+          "name": "Social Engineering: Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1557",
+          "name": "Adversary-in-the-Middle",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1538",
+          "name": "Cloud Service Dashboard",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1534",
+          "name": "Internal Spearphishing",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1213.002",
+          "name": "Data from Information Repositories: Sharepoint",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090.002",
+          "name": "Proxy: External Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1665",
+          "name": "Hide Infrastructure",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "159.198.75[.]197",
+          "203.161.62[.]196",
+          "104.207.65[.]209",
+          "209.74.64[.]63",
+          "199.192.16[.]96",
+          "203.161.52[.]116",
+          "203.161.44[.]206",
+          "103.152.136[.]28",
+          "128.254.195[.]93",
+          "108.181.18[.]45",
+          "108.181.142[.]30",
+          "108.181.97[.]83",
+          "108.181.12[.]207",
+          "108.181.12[.]82",
+          "108.181.62[.]181",
+          "151.240.91[.]115",
+          "45.133.7[.]5",
+          "209.87.167[.]215",
+          "81.2.176[.]147"
+        ],
+        "domain": [
+          "manlivep[.]org",
+          "deck-luck[.]com",
+          "login.microsoftonline[.]com",
+          "href[.]li",
+          "marutizeolite[.]com",
+          "gqitipysyn.xavofflence[.]com",
+          "socket[.]io",
+          "yjmssdxcsi.jacobsncompany[.]com",
+          "res.proxy-seller[.]com",
+          "uvqyzxjggd.prestigewaterestate[.]com",
+          "1cb1532c.doc-expired.pages[.]dev",
+          "thdferjgfq.zimageeditor[.]com",
+          "shelngroup[.]com",
+          "grupocapp[.]com",
+          "fenimoraxu[.]com",
+          "samoaworshipcentre[.]shop",
+          "knjigovodstvo-actormm[.]com",
+          "kvmfindr[.]xyz"
+        ],
+        "url": [
+          "hxxps://marutizeolite[.]com/css/jsc/load/folder/div/vpqhfdnf/"
+        ]
+      },
+      "links": [
+        "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Seeing Is Believing: Tracing Octo2’s Accessibility Abuse Through Forensic Artifacts",
+      "summary": "Octo2 is an evolution of the Octo Android banking trojan that abuses Android's Accessibility Service to steal credentials and one-time codes. The malware disguises itself as a media app and is packed, with its logic unpacked into memory at runtime. Its operator, through command-and-control servers, supplies the target apps, and the malware taps on-screen elements, reads the screen, and overlays phishing WebViews. It also intercepts incoming SMS messages and persists through boot receivers, a repeating alarm, and automatic service restarts. Jamf's analysts paired reverse-engineered code with forensic artifacts collected from an unrooted device using ADB, showing that the accessibility service was enabled and actively running. For defenders, the report's takeaway is that accessibility abuse leaves visible traces in device settings, process logs, and battery statistics.",
+      "completeness": "Low",
+      "threats": [
+        "Exobot"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Android",
+        "SELinux"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "links": [
+        "https://www.jamf.com/blog/octo2-accessibility-abuse-forensic-artifacts/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "IOFA Feeds Flag 100 New Google Impersonation Domains as They Are Set Up",
+      "summary": "Silent Push's IOFA feeds flagged 100 new Google impersonation domains, all using the com-google- or com-google1- naming template, registered between 9 and 12 December 2026 and still in staging. The domains share a registrar, Cloudflare nameservers, and a single hosting IP on AS214351, and all are on bulletproof hosting feeds with risk scores of 100. When checked on 15 December, the hostnames showed a default hosting control panel page rather than phishing content. An older domain, account-google, moved onto the same network while the cluster was still growing, and the same hosting IP earlier hosted cloned Bitrefill phishing pages, though the activity is tracked as related but separate. Defenders can block the domains and hosting network before they are used in a campaign.",
+      "completeness": "Low",
+      "geo": [
+        "Polish"
+      ],
+      "software": [
+        "Cloudflare",
+        "Google Play"
+      ],
+      "iocs": {
+        "ipv4": [
+          "62.60.226[.]39",
+          "192.162.199[.]62"
+        ],
+        "domain": [
+          "account-google[.]com",
+          "bitrefill.com-gift-cards-busd[.]com",
+          "bitreflll.com-gift-cards-ape2[.]com",
+          "xn--pay-bitrefll-b5b[.]com",
+          "play-google-poznajmy[.]com",
+          "com-google-axv2[.]com",
+          "com-google-fag2[.]com",
+          "com-google-kixf[.]com",
+          "com-google-qpyd[.]com",
+          "com-google1-ja86[.]com",
+          "com-google1-yf6s[.]com"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/google-impersonation-domains-iofa/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "“SORRY” Ransomware Campaign Exploits Unpatched IIS Servers via NemesIIS Flaw",
+      "summary": "Seqrite researchers are investigating Sorry ransomware, which locked business files on a company web server and renamed them with a \".sorry\" extension. Attackers are exploiting the NemesIIS flaw (CVE-2026-142748), which allows commands to run without a password on older ASP.NET applications on Microsoft IIS, and they are also exploiting a second IIS authentication bypass flaw (CVE-2026-105519). Targets are internet-facing Windows web servers, and attackers use trusted, signed Windows and .NET programs to hide their activity. Defenders should install both Microsoft updates and fully restart affected servers, since restarting IIS alone is not enough. Machine keys and credentials should be rotated, because patching does not invalidate keys already stolen.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln"
+      ],
+      "software": [
+        "Outlook",
+        "SharePoint",
+        "Remote Desktop Web Access",
+        "NET Framework"
+      ],
+      "links": [
+        "https://www.seqrite.com/blog/sorry-ransomware-campaign-exploits-unpatched-iis-servers-via-nemesiis-flaw/"
+      ]
+    }
   }
 ]

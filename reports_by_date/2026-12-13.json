@@ -1784,5 +1784,230 @@
         "https://github.com/Invoke-RE/community-malware-research/tree/main/Research/Information\\_Stealers/Remus"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "A second Vite backdoor: _sw_rpc hides an RPC endpoint inside dev servers and steals Claude Code, Codex and Antigravity logins",
+      "summary": "A second Vite backdoor, tracked as the _sw_rpc kit, began hitting the Lupovis sensor fleet on 12 December 2026, a day after CISA marked Vite's CVE-2026-140097 as actively exploited. The kit exploits this unauthenticated code injection bug in Vite dev servers that are reachable from the network and runs JavaScript through an in-memory hook on the Node HTTP server that listens at /_sw_rpc. Its first priority is stealing AI coding tool credentials, including Claude Code, Codex, and Antigravity and Gemini CLI Google OAuth tokens, along with cloud and API keys. It can escalate to root via sudo or the Docker socket, plant an operator SSH key, and exfiltrate victims' private SSH keys. Results return inside the attacker's own HTTP traffic, so there is no callback server to block. Defenders should upgrade Vite, avoid exposing dev servers to the internet, and rotate exposed credentials on any affected machine.",
+      "completeness": "Medium",
+      "threats": [
+        "Bectrl"
+      ],
+      "geo": [
+        "Iran",
+        "India",
+        "Korea",
+        "Brazil",
+        "Colombia",
+        "South korea",
+        "Armenia"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 16,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "macOS",
+        "OpenAI",
+        "OpenClaw",
+        "sudo",
+        "Docker",
+        "chrome",
+        "Supabase",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "ed25519",
+        "deflate"
+      ],
+      "functions": [
+        "Function"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1505",
+          "name": "Server Software Component",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1548.003",
+          "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1611",
+          "name": "Escape to Host",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1098.004",
+          "name": "Account Manipulation: SSH Authorized Keys",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.001",
+          "name": "Credentials from Password Stores: Keychain",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "cdcb891ba42497a2b95d221e031e2c57fb0e8f1f67889e8239b6024bc8a445db",
+          "35bf1856b348f637264b7afb71134048321faa68704007d0290c9bd3d4e3a76d",
+          "db10473b13a670f53e543dca8961e78b22b4daa72e35c1cbf49d5555a8506c4c",
+          "a120ab6379b50f874dc0f410d1fc521df366862a222f28bf9acf41a179f87852"
+        ],
+        "ipv4": [
+          "185.190.140[.]93",
+          "87.106.146[.]58",
+          "164.90.230[.]62",
+          "43.159.152[.]61",
+          "92.205.30[.]80",
+          "103.16.202[.]40",
+          "43.161.194[.]89",
+          "103.116.38[.]142",
+          "118.22.31[.]248",
+          "192.3.166[.]239",
+          "64.64.234[.]128",
+          "20.235.255[.]243",
+          "1.245.60[.]124",
+          "186.30.164[.]45",
+          "43.231.249[.]169",
+          "93.118.120[.]215",
+          "148.113.239[.]61",
+          "109.172.55[.]113",
+          "143.246.217[.]97",
+          "161.97.105[.]122",
+          "78.24.133[.]170",
+          "72.61.223[.]110",
+          "161.35.33[.]4",
+          "80.211.157[.]215",
+          "23.145.36[.]10",
+          "136.144.243[.]106",
+          "198.50.202[.]85",
+          "66.116.254[.]69",
+          "107.173.71[.]84",
+          "167.88.180[.]143",
+          "154.9.25[.]72",
+          "208.95.136[.]60",
+          "85.209.9[.]246",
+          "103.227.84[.]98",
+          "178.160.216[.]2",
+          "183.111.227[.]93",
+          "192.145.220[.]52",
+          "177.104.167[.]177",
+          "20.219.111[.]203",
+          "45.161.228[.]42",
+          "88.247.195[.]85",
+          "157.245.111[.]99",
+          "82.148.229[.]128",
+          "178.22.24[.]98",
+          "72.61.65[.]101",
+          "72.62.148[.]89",
+          "154.197.69[.]105",
+          "185.62.56[.]128"
+        ]
+      },
+      "links": [
+        "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+      ]
+    }
   }
 ]

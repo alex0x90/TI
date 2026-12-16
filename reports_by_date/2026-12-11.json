@@ -1442,5 +1442,59 @@
         "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Chinese-speaking ARTEX Actor Gains Access To Over 80 U.S. Government Servers In Under 13 hours, Leveraging NemesIIS Vulnerability",
+      "summary": "A Chinese-speaking actor using ARTEX, an AI-based Agentic Offensive Framework, exploited the NemesIIS vulnerability (CVE-2026-142748) in Microsoft IIS servers running older ASP.NET versions. The actor planted web-shells on at least 80 internet-facing U.S. government sites across federal agencies, courts, state agencies and local bodies between 9 and 10 December 2026. Working web-shells were confirmed on 81 servers, and 31 of them were taken to full system-level control. The attack began within about a day of Microsoft's patch, and the agent ran at least 928 tasks in under 13 hours with LLM-written exploit tooling. The actor's staging server was left as an open directory exposing its register and access keys, which helped researchers trace the intrusions. Defenders should apply Microsoft's fix, hunt for unfamiliar ASPX files and w3wp.exe anomalies, and rotate ASP.NET machine keys.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Nemesiis_vuln",
+        "Printspoofer_tool"
+      ],
+      "geo": [
+        "United states",
+        "Asia"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "wildfires",
+        "Microsoft IIS server",
+        "EfsPotato"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "32265dba6092b3a07215cf747b4b74b5102c71121dbc517b536d1c8a2dc6e067",
+          "1db82169abee385db44f332d5307ddc63a2f00dcc7cd6faeedfc9165daa0e93e",
+          "2aaa6cc9984ccb8c67847a985a37d8f76ddb5d77591fe21e94350296bac10519",
+          "5291c6505d50e3d5797084929f250adddcc36f926bbe1bcf56af46c3bdae513c",
+          "ff8e50436785427fef9aff7c348a7293cbc820a13714d901e057bd7398b555af",
+          "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b3f19847-c869-5891-b2be-fb563bdc2dbe",
+          "title": "IIS Worker Process Spawning Shell or Recon Tool",
+          "attack": [
+            "T1505.003",
+            "T1059.003",
+            "T1190"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-11/b3f19847-c869-5891-b2be-fb563bdc2dbe.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+      ]
+    }
   }
 ]
