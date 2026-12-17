@@ -1,0 +1,2017 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+      "summary": "Wiz Research reports that attackers exploited NemesIIS (CVE-2026-142748), an unauthenticated flaw in IIS, within hours of Microsoft's December 8 patch and compromised thousands of internet-facing servers. A Chinese-speaking criminal operator used AI agents to verify code execution on 570 servers in under 90 minutes, then harvested database credentials and deployed beacons. Attackers ran credential-theft playbooks that stole ASP.NET machine keys, which allow forged ViewState and code execution even after patching. Wiz used agentless disk scanning to find compiled NemesIIS payloads on more than 6,000 cloud VMs. Defenders should patch and restart IIS servers, hunt for injected build records, and rotate secrets on any exploited server.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Nuclei_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Winlogon",
+        "curl",
+        "ASP.NET",
+        "Cloudflare",
+        "Remote Desktop Web Access"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "ipv4": [
+          "188.253.121[.]25",
+          "152.32.201[.]214"
+        ],
+        "domain": [
+          "9756da0a6e59646d-188-253-121-25.serveousercontent[.]com",
+          "debate-sides-convergence-pts.trycloudflare[.]com",
+          "zeroday[.]cloud",
+          "spoo[.]me"
+        ],
+        "url": [
+          "hxxp://spoo[.]me/nVDNNq"
+        ]
+      },
+      "detections": [
+        {
+          "id": "3df5dd77-40f3-561b-809c-2caa184e5b26",
+          "title": "IIS Worker Process Spawning Credential Discovery or Download Commands",
+          "attack": [
+            "T1505.003",
+            "T1552.001",
+            "T1105"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/3df5dd77-40f3-561b-809c-2caa184e5b26.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Operation Fake Badge: From GitHub-Hosted Lures to Remote Access Infrastructure",
+      "summary": "Operation Fake Badge is a campaign that uses GitHub-hosted document lures to distribute preconfigured SimpleHelp remote access clients, a legitimate commercial remote support tool. More than 80 disposable GitHub accounts served near-identical executables under police-, invoice- and Social Security-themed filenames, with Hebrew-language lures suggesting Israeli recipients. Lure pages gate the download behind a simple arithmetic CAPTCHA, and the operators gain interactive control of victim machines, including screen viewing, keyboard and mouse control, file transfer and command execution. Group-IB assesses the campaign as a continuation of earlier 2025 AsyncRAT activity, without attributing it to a named actor. Defenders should restrict unapproved remote access tools, watch for double-extension executables downloaded from GitHub and file-sharing services, and inspect outbound SimpleHelp traffic.",
+      "completeness": "High",
+      "threats": [
+        "Simplehelp_tool",
+        "Asyncrat",
+        "Screenconnect_tool",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Usa",
+        "Israeli",
+        "Israel"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 15,
+      "software": [
+        "Outlook",
+        "Microsoft Outlook",
+        "pixeldrain"
+      ],
+      "algorithms": [
+        "sha1"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.006",
+          "name": "Acquire Infrastructure: Web Services",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1584.004",
+          "name": "Compromise Infrastructure: Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1588.002",
+          "name": "Obtain Capabilities: Tool",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.002",
+          "name": "Stage Capabilities: Upload Tool",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.005",
+          "name": "Stage Capabilities: Link Target",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1566.002",
+          "name": "Phishing: Spearphishing Link",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.001",
+          "name": "User Execution: Malicious Link",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.007",
+          "name": "Masquerading: Double File Extension",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1684.001",
+          "name": "Social Engineering: Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1219.002",
+          "name": "Remote Access Tools: Remote Desktop Software",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha1": [
+          "61d4b61d6d483ed33995864ecd40ff1e1170834b",
+          "d6f1a8aa3f94670487c58cc2c01dcb996552a96a",
+          "dc7d9726c4294f630fa02b3fa38748d3522e5e61",
+          "4f33b1a43adc0cc7eab7c885a65648f785eb4aa1",
+          "5d8f51bd5ec6e4520619151a42e1cc1979ec4ea7",
+          "67edf74145ae39d6e286fae980372c3ca5dccc65",
+          "e3574c0b3d6b41ad1279558f70d41825c7ae1456",
+          "9c64a3e87077ac83a779c2a1092b766c9ca47303",
+          "1f1536cd9c7f54b32e2bb34633bf55a57c4fcd46",
+          "9b2fda216d0de3aac1680c311fb76c11356cf703",
+          "5b42c7c7aaed52dc8aec21ef5977b56f9716a28e",
+          "c5b76b5e8ce0c7bd64aeeb134193f7fafc8ec4ed",
+          "4a1f422a50ef30528977083af248ca344a39be64",
+          "08708d1929939e18dff5e62375a74a3353f25eac",
+          "a8696a5f0e472db017ad132d06c2c20f08992285",
+          "5cc86a51b07727669aceaa6c35b5c8e2ae30cce8",
+          "5192f7debe9d056e8f0ffcc4691563be703335f7",
+          "e6f8dfa1ba583620dacd44b9ad188e5918b0480f",
+          "8deffae5b6ecef73de6e3e992d920f28a7145d24",
+          "a7d2e50759b6bcab25c6972ac98d6d0238c61bbc",
+          "0a20648d5169aa9ffe85fce12a403a153380c22d",
+          "611d428d65cad6aefd03f5a4bab140a55fce51f1",
+          "3b676bbf16c4708fe3377ef4edcb314c50ad5931",
+          "9996b1b6eb4ec14b3a4ff9a22d429af9cf0e38e5",
+          "1dda7f3bd6914b67f7c70e020f0291b9fe2c89f4",
+          "03b1bf750bb523f57eab401124e580724e8a9189",
+          "13b7ce6b615ae697a91a98ad92544ea06da03804",
+          "6b5c01098b1ee856ab65e79e12864031340ccd3c",
+          "fccc77bb369c41a410be97bf306cfb55380cc063",
+          "18bf2dc17d83db985b175aeda21883649f94b155",
+          "e09d21fa871e9fcdb9e9dde945f8f7d888d48732",
+          "3e924e5cd7d42e957e75e66cb9e60c0c0689585d",
+          "56c280c984f96cf23d5cd6e01042353b06aad305",
+          "054bdd61814a9a7afb7a6e9c00d72e229533b2b6",
+          "b011c67117c0df438648e2afe927cbbdae6ade85",
+          "491a32a4eb8ff505c8b6781471a9c2f430c19034",
+          "203a54b44e823013244235e160cf3b600cd0a8b0",
+          "0c8079cc1dece3bf3f18d657f382a74497e9e0bf",
+          "ae630b1a1fa7aa74f405db4303d1823cbbe8100e",
+          "54d16ec0ebed88a9533a66fbe6123eca97a8ca7e",
+          "409197d23c1091722abaad9e9217a9b602c38392",
+          "915a14c7f17637bc42b47203aaf3b060bc4bd691",
+          "9ad04c7bb46e66c5a51d05862dbced554ce65293",
+          "8d5eed5a25123c9d3895e2c903ef75090874a0e0",
+          "81731c24b8907b5576dbe2eebe7ae04c6206b8bb",
+          "b0b369a732d756e9c4c2c426fe3c611565cfa86b",
+          "ac6a8f7f31fa52dde7d4c8b3350f0321b1d50d1a",
+          "54bf7d63bb683ec5d93f39625240c3ace9e2eb5a",
+          "09f91abb50730215c1fb7a12ca3886ac4860e56d",
+          "6bcc75f1775b5a66e8bf2974af9e2cd4522e4d6d",
+          "8302dd5d756d94279b39a68653dce52294f287be",
+          "4e169e7fc9fcd373d2d22da9cf15c44a841f609b",
+          "63fd9922ab8f47cd59afc810de48300bd537a581",
+          "c68684937cd2b9abb98ef2675a691bf253795751",
+          "04018d71592d9d67d21705a0f27ac08fd43463fc",
+          "8b6d54d7c2bc7b226c67261fed4bf9fa6d7f8f01",
+          "14d9b30d1dafeb8df7bb9719d25a62530e619282",
+          "7f2ff311e2acc8cd7b492b0d834d1dbfde0cbda9"
+        ],
+        "ipv4": [
+          "147.93.191[.]75",
+          "198.23.185[.]95",
+          "185.196.8[.]76",
+          "144.126.149[.]104",
+          "209.99.185[.]96",
+          "198.23.185[.]231",
+          "79.110.49[.]148",
+          "203.98.68[.]17",
+          "80.190.77[.]86",
+          "86.48.16[.]94",
+          "45.83.31[.]230",
+          "198.23.185[.]136",
+          "164.68.120[.]30",
+          "209.126.10[.]41",
+          "45.88.186[.]47",
+          "161.97.166[.]38",
+          "154.53.50[.]197",
+          "207.180.250[.]181",
+          "76.74.220[.]132",
+          "217.216.54[.]78",
+          "185.196.10[.]48",
+          "158.94.210[.]26",
+          "178.16.55[.]239",
+          "185.208.159[.]71",
+          "198.23.185[.]114",
+          "209.99.187[.]162",
+          "45.88.186[.]115",
+          "78.181.216[.]57",
+          "86.106.143[.]132",
+          "86.106.143[.]249",
+          "86.48.1[.]191",
+          "95.217.48[.]213",
+          "144.91.98[.]162",
+          "198.23.185[.]222"
+        ],
+        "domain": [
+          "simpelpdf[.]com",
+          "ispolic[.]com",
+          "woerkpdf[.]com",
+          "social-vpdf[.]com",
+          "pdf-sos[.]com",
+          "usapdfa[.]com",
+          "thebangbros[.]com",
+          "invoicpolice[.]com",
+          "soka-turkya[.]com",
+          "soka-nline[.]com",
+          "ed.ophyhs[.]net",
+          "dobrore-eng.github[.]io",
+          "po434.github[.]io",
+          "0m2bzvji3i55fbn2.info-sospolice-pdf[.]com",
+          "sumsinvois[.]com",
+          "support.invos-sc[.]com",
+          "policeisrael[.]info",
+          "pq.ophyhs[.]net",
+          "or.ophyhs[.]net",
+          "qx.ophyhs[.]net",
+          "gv.ophyhs[.]net",
+          "zn.ophyhs[.]net",
+          "on.ophyhs[.]net",
+          "xf.ophyhs[.]net",
+          "er.ophyhs[.]net",
+          "fm.ophyhs[.]net",
+          "fq.ophyhs[.]net",
+          "autoconfig.ophyhs[.]net",
+          "lm.ophyhs[.]net",
+          "zi.ophyhs[.]net",
+          "tf.ophyhs[.]net",
+          "rl.ophyhs[.]net",
+          "yy.ophyhs[.]net",
+          "kmkne74605352-1254-4eba-925c-fe58572641d6.info4pdf[.]com",
+          "74605352-1254-4eba-925c-fe58572641d6.info4pdf[.]com",
+          "infososo[.]com",
+          "invoice4u-pdf[.]com",
+          "miriaharonowitz-droid.github[.]io",
+          "invos-pdf[.]com",
+          "lightc.rovider[.]net",
+          "morco.rovider[.]net",
+          "gaza.rovider[.]net",
+          "supportsimpel[.]com",
+          "sosossaos[.]com",
+          "supoort-pdf[.]com",
+          "relay.storonger[.]com",
+          "suport-sosim[.]com",
+          "pdf-supoort[.]com",
+          "hub.infosuport[.]com",
+          "uat.infosuport[.]com",
+          "files.infosuport[.]com",
+          "nztohs4ku7zin09t.infosuport[.]com",
+          "clients.infosuport[.]com",
+          "sandbox.infosuport[.]com",
+          "shop.infosuport[.]com",
+          "tc1vi5j8o515zjwz.infosuport[.]com",
+          "backoffice.infosuport[.]com",
+          "bt2nxyak14mccabz.infosuport[.]com",
+          "qa.infosuport[.]com",
+          "dnz5rkgn713eapu0.infosuport[.]com",
+          "uj9yseik5uj3wyiq.infosuport[.]com",
+          "cyp137klsy7abz29.infosuport[.]com",
+          "ic67r3pv7a4p1nel.ddncsoso[.]com",
+          "ancqcl7s6wrawsqg.ddncsoso[.]com",
+          "994u5gbdoktw1wyz.ddncsoso[.]com",
+          "zj5156m936jmafq6.ddncsoso[.]com",
+          "2zw690qirku0hzwi.ddncsoso[.]com",
+          "p9xnnc2ncujj27bt.ddncsoso[.]com",
+          "w30vmwvv67n1obua.ddncsoso[.]com",
+          "a34wk7wp3hpoy83z.ddncsoso[.]com",
+          "36utkgvh2n7b97dz.ddncsoso[.]com",
+          "l4htgaqaz64bwrkj.ddncsoso[.]com",
+          "coj9utlsvz99519h.ddncsoso[.]com",
+          "l907x91qogseccbj.ddncsoso[.]com",
+          "qkneeridfwul033c.ddncsoso[.]com",
+          "0wg4p8cgu5wx2qlf.ddncsoso[.]com",
+          "kd0m2p9exh5lf0qn.ddncsoso[.]com",
+          "xzwc121657661.ddncsoso[.]com",
+          "micronmeet[.]com",
+          "download2301.mediafire[.]com",
+          "tinyurl[.]com",
+          "pixeldrain[.]com",
+          "logicdesigntool[.]com",
+          "econimes[.]com"
+        ],
+        "url": [
+          "hxxps://simpelpdf[.]com/access",
+          "hxxp://144.126.149[.]104/access/",
+          "hxxp://144.91.98[.]162:4444/access/",
+          "hxxp://147.93.191[.]75/access/",
+          "hxxp://154.53.50[.]197:9999/access/",
+          "hxxp://158.94.210[.]26:9999/access/",
+          "hxxp://161.97.166[.]38:9009/access/",
+          "hxxp://178.16.55[.]239:5555/access/",
+          "hxxp://185.196.10[.]48:9999/access",
+          "hxxp://198.23.185[.]231/access/",
+          "hxxp://198.23.185[.]95:9991/",
+          "hxxp://207.180.250[.]181:9991/",
+          "hxxp://209.99.185[.]96/access",
+          "hxxp://209.99.185[.]96:6900/access/",
+          "hxxp://209.99.187[.]162/access",
+          "hxxp://86.106.143[.]132/access/",
+          "hxxp://86.106.143[.]249/access",
+          "hxxp://86.106.143[.]249:4000",
+          "hxxp://95.217.48[.]213:7500/access/",
+          "hxxps://po434.github[.]io/police-pdf/",
+          "hxxps://github[.]com/po434/polic/raw/refs/heads/main/gov-125862pdf.exe",
+          "hxxps://sumsinvois[.]com/access",
+          "hxxp://ddncsoso[.]com/access/",
+          "hxxp://info-sospolice-pdf[.]com:9991/access",
+          "hxxp://invoice4u-pdf[.]com/",
+          "hxxp://invoicpolice[.]com:2002/access",
+          "hxxp://ispolic[.]com:9999/access",
+          "hxxp://policeisrael[.]info/israel/israel-gov.exe",
+          "hxxp://rovider[.]net:9999/access/",
+          "hxxp://simpelpdf[.]com:9991/access",
+          "hxxp://tinyurl[.]com/police-404",
+          "hxxp://tinyurl[.]com/police-statement404",
+          "hxxps://tinyurl[.]com/policemusad",
+          "hxxps://bit[.]ly/2026POLICE",
+          "hxxps://bit[.]ly/49XcXEU",
+          "hxxps://dobrore-eng.github[.]io/",
+          "hxxps://download2301.mediafire[.]com/15iomm28ezygRhQTNvhL2tMHxqbiU5kEuT15ThZc2AhF8PJ58P7eVSaDdDUOmQL2u6x5xiD9gb04e_gMkenw8LgWX3f6qfWbBst8aygsk8iAOujccMIy2L-GhzqBtN9ledleFilFBvluJ57EYhmj1SCCVYwQWc-60w3Fx54KbyNkJQ/xulqrd2duuo0ao2/Run-POLICE-0226.exe",
+          "hxxps://econimes[.]com/wp-includes/FHB3yr6tg.php",
+          "hxxps://ed.ophyhs[.]net/pdf/index_he.html",
+          "hxxps://github[.]com/miriaharonowitz-droid/ind/blob/main/index_he.html",
+          "hxxps://github[.]com/shaulmisrad-lgtm/162-/blob/main/Zimun_Police_162.pdf.exe",
+          "hxxps://github[.]com/shaulmisrad-lgtm/96POLICE/blob/main/%D7%9C%D7%94%D7%91-433_96.pdf.exe",
+          "hxxps://logicdesigntool[.]com/assets/pdf/d/S_eStatement.exe",
+          "hxxps://miriaharonowitz-droid.github[.]io/ind/index_he.html",
+          "hxxps://pixeldrain[.]com/api/file/52DqA6ka?download",
+          "hxxps://pixeldrain[.]com/api/file/pBLjP2T2?download",
+          "hxxps://pixeldrain[.]com/api/file/VeDqosjN?download",
+          "hxxps://pixeldrain[.]com/api/file/zBeQ1YWa?download",
+          "hxxps://policeisrael[.]info/",
+          "hxxps://policeisrael[.]info/israel/gov-israel.exe",
+          "hxxps://policeisrael[.]info/israel/Israel-Gov.exe",
+          "hxxps://policeisrael[.]info/post",
+          "hxxps://soka-nline[.]com/Bin/",
+          "hxxps://tinyurl[.]com/Avast-2026-FREE",
+          "hxxps://tinyurl[.]com/gov-israei",
+          "hxxps://tinyurl[.]com/idf-israel",
+          "hxxps://tinyurl[.]com/police20026-pdf",
+          "hxxps://tinyurl[.]com/police-26-pdf",
+          "hxxps://tinyurl[.]com/POLICE-404",
+          "hxxps://tinyurl[.]com/polis-100",
+          "hxxps://github[.]com/969broken/sfasf/raw/refs/heads/main/S_eStatement.exe",
+          "hxxps://github[.]com/A5566as/bnzpdf/raw/refs/heads/main/Invoice-2025-089-12.exe",
+          "hxxps://github[.]com/A5566as/sca/raw/refs/heads/main/Invoice-2025-089.exe",
+          "hxxps://github[.]com/aei1988business-design/POlICE/raw/refs/heads/main/Inder-POL.exe",
+          "hxxps://github[.]com/americabarash-collab/154POLICE/raw/refs/heads/main/1504-Pdf.exe.exe",
+          "hxxps://github[.]com/americabarash-collab/PDF161/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/americabarash-collab/S164/raw/refs/heads/main/Ren164.exe",
+          "hxxps://github[.]com/anaelmisrad26-star/198pp/raw/refs/heads/main/GOV_Editio-198n.exe",
+          "hxxps://github[.]com/aq5066a1/bnzpdf/raw/refs/heads/main/israel-154-pdf.exe.exe",
+          "hxxps://github[.]com/Aq5066as/2pdf2/raw/refs/heads/main/2026pdf.exe",
+          "hxxps://github[.]com/Asd746511/as/raw/refs/heads/main/PDF-10021.exe",
+          "hxxps://github[.]com/asulinjoseph-netizen/198p/raw/refs/heads/main/Run-2995-03-177.exe",
+          "hxxps://github[.]com/asxdc3aa-beep/Run/raw/refs/heads/main/Avast-2025.exe",
+          "hxxps://github[.]com/barbi-glitch/RUN/raw/refs/heads/main/police15-PDF.exe.exe",
+          "hxxps://github[.]com/bermanmichael-netizen/ll/raw/refs/heads/main/144pdf.exe",
+          "hxxps://github[.]com/bermanmichael-netizen/SecurityPDF/raw/refs/heads/main/SocialPDF.exe",
+          "hxxps://github[.]com/biccle/pdf144/raw/refs/heads/main/2026-144pdf.exe",
+          "hxxps://github[.]com/bruriastern-svg/qc/raw/refs/heads/main/police15504-pdf.exe",
+          "hxxps://github[.]com/chana-prog/pdf1610/raw/refs/heads/main/1504-PDF.exe.exe",
+          "hxxps://github[.]com/chana-prog/police/raw/refs/heads/main/15police-pdf.exe",
+          "hxxps://github[.]com/chana-prog/police144/raw/refs/heads/main/PDF114.exe",
+          "hxxps://github[.]com/chana-prog/police18/raw/refs/heads/main/Statement-1601.exe",
+          "hxxps://github[.]com/compu1986-design/olg/raw/refs/heads/main/IL-2025-pdf.exe",
+          "hxxps://github[.]com/dalev2000/police/raw/refs/heads/main/2026pdf.exe.exe",
+          "hxxps://github[.]com/dalev2000/police88/raw/refs/heads/main/Statement-188.exe.exe",
+          "hxxps://github[.]com/davidspitzer46-web/RUN/raw/refs/heads/main/POLICE-96PDF.exe",
+          "hxxps://github[.]com/davidspitzer46-web/RUN1/raw/refs/heads/main/POLICE-PDF162.exe",
+          "hxxps://github[.]com/Denny12345-maker/km/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/Denny12345-maker/mjk/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/dfgf25/bd/raw/refs/heads/main/__15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://github[.]com/dfgf25/bdf/raw/refs/heads/main/%E2%80%8F%E2%80%8F15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe",
+          "hxxps://github[.]com/dfgf25/POLICE/raw/refs/heads/main/__15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe",
+          "hxxps://github[.]com/dobrore-eng/p/raw/refs/heads/main/Invoice_2025_00847.exe",
+          "hxxps://github[.]com/dobrore-eng/pdf/raw/refs/heads/main/Invoice_2025_00847.exe",
+          "hxxps://github[.]com/dobrore-eng/pdf-1150/raw/refs/heads/main/pdf4025.exe",
+          "hxxps://github[.]com/dudu160275-rgb/nPDF/raw/refs/heads/main/Police-866-PDF.exe",
+          "hxxps://github[.]com/elt8481-ui/a22/raw/refs/heads/main/IL-2025-pdf.exe",
+          "hxxps://github[.]com/haimeinav3-sys/145/raw/refs/heads/main/Update-POLICE.exe",
+          "hxxps://github[.]com/haimeinav3-sys/ca/raw/refs/heads/main/Statement-PDF164.exe",
+          "hxxps://github[.]com/haimeinav3-sys/casa/raw/refs/heads/main/Rem144PDF.exe",
+          "hxxps://github[.]com/hamarkiv92-cmyk/sdx12/raw/refs/heads/main/15police-pdf.exe",
+          "hxxps://github[.]com/hanakhoder41-gif/RunPolice/raw/refs/heads/main/document-147.exe",
+          "hxxps://github[.]com/hanakhoder41-gif/RunPolice104/raw/refs/heads/main/driverapply@police.gov.il_6537220.exe",
+          "hxxps://github[.]com/haninmassarwinatour-cmd/-2/raw/refs/heads/main/PDF-20026pdf.exe",
+          "hxxps://github[.]com/hodayaby7-png/GOV/raw/refs/heads/main/GOV-PDF96.exe",
+          "hxxps://github[.]com/hodayaby7-png/GOV0/raw/refs/heads/main/Receipt-PDF132.exe",
+          "hxxps://github[.]com/infopolice/infp0025/raw/refs/heads/main/2026pdf.exe",
+          "hxxps://github[.]com/infopolice/Spdf/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/io8ds/fw2/raw/refs/heads/main/PDFrun14004.exe.exe",
+          "hxxps://github[.]com/issahilal84-jpg/RUN/raw/refs/heads/main/uplod-POLICE249.exe",
+          "hxxps://github[.]com/issahilal84-jpg/RUN1/raw/refs/heads/main/Run-police.exe",
+          "hxxps://github[.]com/jarirkhury-stack/pdf198/raw/refs/heads/main/driverapply@police.gov.il_6537401.exe",
+          "hxxps://github[.]com/kachtan-crypto/154/raw/refs/heads/main/Srael-154-PDF.exe.exe",
+          "hxxps://github[.]com/kachtan-crypto/StPDF164/raw/refs/heads/main/Statement-PDF164.exe",
+          "hxxps://github[.]com/kkobussen-png/198PDF/raw/refs/heads/main/GOV-PDF198.exe",
+          "hxxps://github[.]com/kusnits-code/ppdf/raw/refs/heads/main/IL-2026pdf.exe",
+          "hxxps://github[.]com/meretzad/police/raw/refs/heads/main/IL-2025pdf.exe.exe",
+          "hxxps://github[.]com/meretzad/police2026/raw/refs/heads/main/PDF-2026IL.exe.exe",
+          "hxxps://github[.]com/meretzad/PP/raw/refs/heads/main/PDF-161.exe",
+          "hxxps://github[.]com/mhamrina-byte/pdf/raw/main/driverapply@police.gov.il_6537400.exe",
+          "hxxps://github[.]com/mhamrina-byte/pdf/raw/refs/heads/main/driverapply@police.gov.il_6537400.exe",
+          "hxxps://github[.]com/miriaharonowitz-droid/ppd/blob/main/POLICE-45202.exe",
+          "hxxps://github[.]com/miriaharonowitz-droid/ppd/raw/refs/heads/main/POLICE-45202.exe",
+          "hxxps://github[.]com/nitzanigadi-rgb/RR/raw/refs/heads/main/Run-POLICE-0226.exe",
+          "hxxps://github[.]com/of0556700-netizen/-/raw/refs/heads/main/Run-%D7%93%D7%95%D7%97%20%D7%9E%D7%A9%D7%98%D7%A8%D7%AA%D7%99.exe",
+          "hxxps://github[.]com/of0556700-netizen/-1/raw/refs/heads/main/uplod-POLICE249.exe",
+          "hxxps://github[.]com/offerel-sys/GOV147/raw/refs/heads/main/GoV1477.exe",
+          "hxxps://github[.]com/pinhas-s-gif/ASS/raw/refs/heads/main/15004-pdf.exe",
+          "hxxps://github[.]com/pinhas-s-gif/ASSD/raw/refs/heads/main/15004-pdf.exe",
+          "hxxps://github[.]com/pinhas-s-gif/DFG/raw/refs/heads/main/2026pdf.exe.exe",
+          "hxxps://github[.]com/police10051/police2026/raw/refs/heads/main/2026pdf.exe",
+          "hxxps://github[.]com/police202/pllice/raw/refs/heads/main/404police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://github[.]com/police202/pllice2026/raw/refs/heads/main/PDF_15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://github[.]com/rapodan-droid/asx/raw/refs/heads/main/1504a-pdf.exe",
+          "hxxps://github[.]com/RickSanchezTheBestDev/testovir13/raw/refs/heads/main/update.zip",
+          "hxxps://github[.]com/sads112/sq2/raw/refs/heads/main/2026pdf.exe",
+          "hxxps://github[.]com/sadsxc2/2025pdf/raw/refs/heads/main/police226404-pdf.exe",
+          "hxxps://github[.]com/sadsxc22/12-25pdf/raw/refs/heads/main/IL12-25pdf.exe",
+          "hxxps://github[.]com/salero-lang/PDF1882/raw/refs/heads/main/Police-1852-pdf.exe",
+          "hxxps://github[.]com/salero-lang/PDF26/raw/refs/heads/main/2026Pdf.exe",
+          "hxxps://github[.]com/sara12321322-bot/198/raw/refs/heads/main/Statement-19895-PDF.exe",
+          "hxxps://github[.]com/sava0668-a11y/Run-up/raw/refs/heads/main/PDF-85690.exe",
+          "hxxps://github[.]com/shimritbengi/1052pdf/raw/refs/heads/main/2026-144pdf.exe",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/Run86-132/raw/refs/heads/main/PDF_Document_132.zip",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/Run86-132/raw/refs/heads/main/PDF_POLICE-86132.exe",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/RunPolice249/raw/refs/heads/main/PDF_Document_249.zip",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/RunPolice249/raw/refs/heads/main/PDF_POLICE_249.exe",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/RunPolice49/raw/refs/heads/main/POLICE.86249-Pdf.exe",
+          "hxxps://github[.]com/slpwbrsqygywr-sudo/Statement198/raw/refs/heads/main/Remote%20Access-windows64-online%20",
+          "hxxps://github[.]com/smadarlilian-star/pfgh/raw/refs/heads/main/Social_Security-12-12-2025.exe",
+          "hxxps://github[.]com/smarina107-beep/154P/raw/refs/heads/main/404police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://github[.]com/smarina107-beep/pdf8/raw/refs/heads/main/RUN-PDF96.exe",
+          "hxxps://github[.]com/smarina107-beep/psisrael/raw/refs/heads/main/SI144-PDF.exe",
+          "hxxps://github[.]com/sorinzalman32-rgb/207/raw/main/driveraply@police.gov.il_6537400.exe",
+          "hxxps://github[.]com/sorinzalman32-rgb/207/raw/refs/heads/main/driveraply@police.gov.il_6537400.exe",
+          "hxxps://github[.]com/sossa7995-debug/usa/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/statusgroupimport-oss/198police/raw/refs/heads/main/2995-03-177.exe",
+          "hxxps://github[.]com/swwx314-source/isr/raw/refs/heads/main/IL-2025-pdf.exe",
+          "hxxps://github[.]com/swwx314-source/ssp/raw/refs/heads/main/Statement-1601.exe",
+          "hxxps://github[.]com/talisaraistan-cmyk/433/raw/refs/heads/main/Run-police-433.exe",
+          "hxxps://github[.]com/talisaraistan-cmyk/433/raw/refs/heads/main/Run-police-433.zip",
+          "hxxps://github[.]com/tamimeshulam1-rgb/154P-D/raw/refs/heads/main/144PDF.exe.exe",
+          "hxxps://github[.]com/technicsimilarhi-oss/israelPolice2026/raw/refs/heads/main/IL-2026Pdf.exe.exe",
+          "hxxps://github[.]com/us00a3391/1444pdf/raw/refs/heads/main/pdf0119police.exe.exe",
+          "hxxps://github[.]com/us00a3391/154-gov-pdf/raw/refs/heads/main/2026pdf.pdf.exe",
+          "hxxps://github[.]com/usa339/154pdf/raw/refs/heads/main/15-pdf.exe",
+          "hxxps://github[.]com/usa339/usa/raw/refs/heads/main/15004-pdf.exe",
+          "hxxps://github[.]com/usa3391/154pdf/raw/refs/heads/main/police154-pdf.exe",
+          "hxxps://github[.]com/usa33d1/usa32/raw/refs/heads/main/15004-pdf.exe",
+          "hxxps://github[.]com/usa33f91/154PPF/raw/refs/heads/main/15904-PDF.exe.exe",
+          "hxxps://github[.]com/y023068786-oss/198-Police/raw/refs/heads/main/198-%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9E%D7%9E%D7%95%D7%97%D7%A9%D7%91_6537400.pdf.exe",
+          "hxxps://github[.]com/yada111d/pppa/raw/refs/heads/main/2026pdf.exe",
+          "hxxps://github[.]com/yechezki-ux/404pdf/raw/refs/heads/main/Update-for-Microsoft.exe",
+          "hxxps://github[.]com/yechezki-ux/poli/raw/refs/heads/main/Run-police404.exe",
+          "hxxps://github[.]com/yechezki-ux/spx26/raw/refs/heads/main/SU_15police-pdf.exe.exe",
+          "hxxps://github[.]com/yoshbs636-jpg/police-israe.2025/raw/refs/heads/main/Statement-161.exe",
+          "hxxps://github[.]com/yositn51-sketch/0dpol/raw/refs/heads/main/Invoice-2025-0899-12.exe",
+          "hxxps://raw.githubusercontent[.]com/969broken/sfasf/refs/heads/main/S_eStatement.exe",
+          "hxxps://raw.githubusercontent[.]com/969broken/Social_Security_eStatement_Ref_51489481058/refs/heads/main/Social_Security_eStatement_Ref_51489481058.exe",
+          "hxxps://raw.githubusercontent[.]com/A5566as/bnzpdf/refs/heads/main/Invoice-2025-089-12.exe",
+          "hxxps://raw.githubusercontent[.]com/A5566as/sca/refs/heads/main/Invoice-2025-089.exe",
+          "hxxps://raw.githubusercontent[.]com/aei1988business-design/POlICE/refs/heads/main/Inder-POL.exe",
+          "hxxps://raw.githubusercontent[.]com/allfloridafamily3501-bot/sa/refs/heads/main/S_eStatement.exe",
+          "hxxps://raw.githubusercontent[.]com/americabarash-collab/154POLICE/refs/heads/main/1504-Pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/americabarash-collab/PDF161/refs/heads/main/Statement-161.exe",
+          "hxxps://raw.githubusercontent[.]com/americabarash-collab/S164/refs/heads/main/Ren164.exe",
+          "hxxps://raw.githubusercontent[.]com/anaelmisrad26-star/198pp/refs/heads/main/GOV_Editio-198n.exe",
+          "hxxps://raw.githubusercontent[.]com/Aq5066a1/bnzpdf/refs/heads/main/israel-154-pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/Aq5066as/2pdf2/refs/heads/main/2026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/Asd746511/as/refs/heads/main/PDF-10021.exe",
+          "hxxps://raw.githubusercontent[.]com/asulinjoseph-netizen/198p/refs/heads/main/Run-2995-03-177.exe",
+          "hxxps://raw.githubusercontent[.]com/asxdc3aa-beep/Run/refs/heads/main/Avast-2025.exe",
+          "hxxps://raw.githubusercontent[.]com/barbi-glitch/RUN/refs/heads/main/police15-PDF.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/bermanmichael-netizen/ll/refs/heads/main/144pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/bermanmichael-netizen/SecurityPDF/refs/heads/main/SocialPDF.exe",
+          "hxxps://raw.githubusercontent[.]com/biccle/pdf144/refs/heads/main/2026-144pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/billssaouth-dev/bill/refs/heads/main/S_eStatement.exe",
+          "hxxps://raw.githubusercontent[.]com/bruriastern-svg/qc/refs/heads/main/police15504-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/chana-prog/pdf1610/refs/heads/main/1504-PDF.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/chana-prog/police/refs/heads/main/15police-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/chana-prog/police144/refs/heads/main/PDF114.exe",
+          "hxxps://raw.githubusercontent[.]com/chana-prog/police18/refs/heads/main/Statement-1601.exe",
+          "hxxps://raw.githubusercontent[.]com/cohen959/IL2025/refs/heads/main/IL-2025pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/dalev2000/police/refs/heads/main/2026pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/dalev2000/police88/refs/heads/main/Statement-188.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/davidspitzer46-web/RUN/refs/heads/main/POLICE-96PDF.exe",
+          "hxxps://raw.githubusercontent[.]com/davidspitzer46-web/RUN1/refs/heads/main/POLICE-PDF162.exe",
+          "hxxps://raw.githubusercontent[.]com/Denny12345-maker/mjk/refs/heads/main/Statement-161.exe",
+          "hxxps://raw.githubusercontent[.]com/dfgf25/bd/refs/heads/main/__15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/dfgf25/bdf/refs/heads/main/%E2%80%8F%E2%80%8F15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe",
+          "hxxps://raw.githubusercontent[.]com/dfgf25/POLICE/refs/heads/main/__15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe",
+          "hxxps://raw.githubusercontent[.]com/dobrore-eng/p/refs/heads/main/Invoice_2025_00847.exe",
+          "hxxps://raw.githubusercontent[.]com/dobrore-eng/pdf/refs/heads/main/Invoice_2025_00847.exe",
+          "hxxps://raw.githubusercontent[.]com/dobrore-eng/pdf-1150/refs/heads/main/pdf4025.exe",
+          "hxxps://raw.githubusercontent[.]com/DOX2025/news/refs/heads/main/Social_Securlty_eStatement_202680054105_Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/dudu160275-rgb/nPDF/refs/heads/main/Police-866-PDF.exe",
+          "hxxps://raw.githubusercontent[.]com/dvkehela-ui/bb/refs/heads/main/15504-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/elt8481-ui/a22/refs/heads/main/IL-2025-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/eStatement5180054105Pdf/new/refs/heads/main/Social_eStatement_2026_Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/haimeinav3-sys/casa/refs/heads/main/Rem144PDF.exe",
+          "hxxps://raw.githubusercontent[.]com/hamarkiv92-cmyk/sdx12/refs/heads/main/15police-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/hanakhoder41-gif/RunPolice/refs/heads/main/document-147.exe",
+          "hxxps://raw.githubusercontent[.]com/hanakhoder41-gif/RunPolice104/refs/heads/main/driverapply@police.gov.il_6537220.exe",
+          "hxxps://raw.githubusercontent[.]com/haninmassarwinatour-cmd/-2/refs/heads/main/PDF-20026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/hodayaby7-png/GOV/refs/heads/main/GOV-PDF96.exe",
+          "hxxps://raw.githubusercontent[.]com/hodayaby7-png/GOV0/refs/heads/main/Receipt-PDF132.exe",
+          "hxxps://raw.githubusercontent[.]com/infopolice/infp0025/refs/heads/main/2026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/infopolice/Spdf/refs/heads/main/Statement-161.exe",
+          "hxxps://raw.githubusercontent[.]com/io8ds/fw2/refs/heads/main/PDFrun14004.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/issahilal84-jpg/RUN/refs/heads/main/uplod-POLICE249.exe",
+          "hxxps://raw.githubusercontent[.]com/issahilal84-jpg/RUN1/refs/heads/main/Run-police.exe",
+          "hxxps://raw.githubusercontent[.]com/jarirkhury-stack/pdf198/refs/heads/main/driverapply@police.gov.il_6537401.exe",
+          "hxxps://raw.githubusercontent[.]com/kachtan-crypto/154/refs/heads/main/Srael-154-PDF.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/kachtan-crypto/StPDF164/refs/heads/main/Statement-PDF164.exe",
+          "hxxps://raw.githubusercontent[.]com/kkobussen-png/198PDF/refs/heads/main/GOV-PDF198.exe",
+          "hxxps://raw.githubusercontent[.]com/kusnits-code/ppdf/refs/heads/main/IL-2026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/meretzad/police/refs/heads/main/IL-2025pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/meretzad/police2026/refs/heads/main/PDF-2026IL.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/meretzad/PP/refs/heads/main/PDF-161.exe",
+          "hxxps://raw.githubusercontent[.]com/mhamrina-byte/pdf/main/driverapply@police.gov.il_6537400.exe",
+          "hxxps://raw.githubusercontent[.]com/mhamrina-byte/pdf/refs/heads/main/driverapply@police.gov.il_6537400.exe",
+          "hxxps://raw.githubusercontent[.]com/miriaharonowitz-droid/ppd/refs/heads/main/POLICE-45202.exe",
+          "hxxps://raw.githubusercontent[.]com/nitzanigadi-rgb/RR/refs/heads/main/Run-POLICE-0226.exe",
+          "hxxps://raw.githubusercontent[.]com/of0556700-netizen/-/refs/heads/main/Run-%D7%93%D7%95%D7%97%20%D7%9E%D7%A9%D7%98%D7%A8%D7%AA%D7%99.exe",
+          "hxxps://raw.githubusercontent[.]com/of0556700-netizen/-1/refs/heads/main/uplod-POLICE249.exe",
+          "hxxps://raw.githubusercontent[.]com/police10051/police/refs/heads/main/pdf-007887.exe",
+          "hxxps://raw.githubusercontent[.]com/police10051/police2026/refs/heads/main/2026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/police202/pllice/refs/heads/main/404police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/police202/pllice2026/refs/heads/main/PDF_15police-pdf%20-%20%D7%A2%D7%95%D7%AA%D7%A7.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/rapodan-droid/asx/refs/heads/main/1504a-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/RickSanchezTheBestDev/testovir13/refs/heads/main/update.zip",
+          "hxxps://raw.githubusercontent[.]com/sads112/sq2/refs/heads/main/2026pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/sadsxc2/2025pdf/refs/heads/main/police226404-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/sadsxc22/12-25pdf/refs/heads/main/IL12-25pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/salero-lang/PDF26/refs/heads/main/2026Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/sara12321322-bot/198/refs/heads/main/Statement-19895-PDF.exe",
+          "hxxps://raw.githubusercontent[.]com/sara12321322-bot/Social198/refs/heads/main/Social-Statement-PDF.zip",
+          "hxxps://raw.githubusercontent[.]com/sava0668-a11y/Run-up/refs/heads/main/PDF-85690.exe",
+          "hxxps://raw.githubusercontent[.]com/SecurityeStatement/Soclal_Security_eStatement_5180054105_Pdf/refs/heads/main/Securlty_eStatement_2026_Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/SecurltyeStatement2026Pdf/Soclal_Security_eStatement_5180054105_Pdf/refs/heads/main/Social_eStatement_2026_Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/shimritbengi/1052pdf/refs/heads/main/2026-144pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/Run86-132/refs/heads/main/PDF_Document_132.zip",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/Run86-132/refs/heads/main/PDF_POLICE-86132.exe",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/RunPolice249/refs/heads/main/PDF_Document_249.zip",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/RunPolice249/refs/heads/main/PDF_POLICE_249.exe",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/RunPolice49/refs/heads/main/POLICE.86249-Pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/slpwbrsqygywr-sudo/Statement198/refs/heads/main/Remote%20Access-windows64-online%20",
+          "hxxps://raw.githubusercontent[.]com/smadarlilian-star/pfgh/refs/heads/main/Social_Security-12-12-2025.exe",
+          "hxxps://raw.githubusercontent[.]com/smarina107-beep/pdf8/refs/heads/main/RUN-PDF96.exe",
+          "hxxps://raw.githubusercontent[.]com/smarina107-beep/psisrael/refs/heads/main/SI144-PDF.exe",
+          "hxxps://raw.githubusercontent[.]com/sorinzalman32-rgb/207/refs/heads/main/driveraply@police.gov.il_6537400.exe",
+          "hxxps://raw.githubusercontent[.]com/sossa7995-debug/usa/refs/heads/main/Statement-161.exe",
+          "hxxps://raw.githubusercontent[.]com/statusgroupimport-oss/198police/refs/heads/main/2995-03-177.exe",
+          "hxxps://raw.githubusercontent[.]com/swwx314-source/isr/refs/heads/main/IL-2025-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/swwx314-source/ssp/refs/heads/main/Statement-1601.exe",
+          "hxxps://raw.githubusercontent[.]com/sxd33/154/refs/heads/main/15police-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/talisaraistan-cmyk/433/refs/heads/main/Run-police-433.exe",
+          "hxxps://raw.githubusercontent[.]com/talisaraistan-cmyk/433/refs/heads/main/Run-police-433.zip",
+          "hxxps://raw.githubusercontent[.]com/tamimeshulam1-rgb/154P-D/refs/heads/main/144PDF.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/technicsimilarhi-oss/israelPolice2026/refs/heads/main/IL-2026Pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/us00a3391/1444pdf/refs/heads/main/pdf0119police.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/usa339/154pdf/refs/heads/main/15-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/usa339/usa/refs/heads/main/15004-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/usa33912/2wa/refs/heads/main/1504-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/usa33d1/usa32/refs/heads/main/15004-pdf.exe",
+          "hxxps://raw.githubusercontent[.]com/usa33f91/154PPF/refs/heads/main/15904-PDF.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/yechezki-ux/404pdf/refs/heads/main/Update-for-Microsoft.exe",
+          "hxxps://raw.githubusercontent[.]com/yechezki-ux/spx26/refs/heads/main/SU_15police-pdf.exe.exe",
+          "hxxps://raw.githubusercontent[.]com/yoshbs636-jpg/police-israe.2025/refs/heads/main/Statement-161.exe",
+          "hxxps://raw.githubusercontent[.]com/yositn51-sketch/0dpol/refs/heads/main/Invoice-2025-0899-12.exe",
+          "hxxps://raw.githubusercontent[.]com/hhh2lbess-stack/fdlrr33/refs/heads/main/pdf-85035.exe",
+          "hxxps://raw.githubusercontent[.]com/hhh2lbess-stack/theh007/refs/heads/main/pdf-85035.exe",
+          "hxxps://github[.]com/hhh2lbess-stack/theh007/raw/refs/heads/main/pdf-85035.exe",
+          "hxxps://github[.]com/hhh2lbess-stack/fdlrr33/raw/refs/heads/main/pdf-85035.exe"
+        ],
+        "email": [
+          "driverapply[@]police[.]gov",
+          "driveraply[@]police[.]gov"
+        ]
+      },
+      "detections": [
+        {
+          "id": "a1cb7f86-e815-5bb8-baeb-4e47ed803d45",
+          "title": "Double-Extension Executable Created in User Download Locations",
+          "attack": [
+            "T1036.007",
+            "T1204.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/a1cb7f86-e815-5bb8-baeb-4e47ed803d45.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.group-ib.com/blog/operation-fake-badge/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "[Op Report\\] ClickFix to SnappyClient: Trojanized OutlineVPN Client and Three Signed Binaries",
+      "summary": "A honeynet-observed ClickFix infection started when a user on a compromised law firm WordPress site pasted one line into an admin terminal, leading to a PowerShell stager disguised as the legitimate Windows Persistence Checker script. The stager downloaded a trojanized Outline VPN Electron client that kept its valid signature and beaconed every 182 seconds for days. That client side-loaded HijackLoader through renamed signed Microsoft and Hearthstone Deck Tracker binaries, which delivered the SnappyClient remote access implant. Defenders should watch for signed binaries running under wrong names, short-lived scheduled tasks, browser calls to blockchain RPC endpoints, and outbound traffic on TCP 3333 and 3334.",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Snappyclient",
+        "Foreverloader",
+        "Hijackloader",
+        "Etherhiding_technique",
+        "Silabrat",
+        "Process_injection_technique",
+        "Dead_drop_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 22,
+      "software": [
+        "Active Directory",
+        "Chrome",
+        "WordPress",
+        "curl",
+        "Electron",
+        "Windows Powershell",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "functions": [
+        "EtherHiding",
+        "RPC"
+      ],
+      "languages": [
+        "javascript",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1553.002",
+          "name": "Subvert Trust Controls: Code Signing",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1055",
+          "name": "Process Injection",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1568",
+          "name": "Dynamic Resolution",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1573.001",
+          "name": "Encrypted Channel: Symmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "4e4770239a27c6292a5050b54d962a344f609684a2529992ada0bba88d337fda",
+          "d8b38241e6a300c234b2c9bf57ea33f7878d2a11cf54d78a106f156feed0298e",
+          "041111392197f7d3b868b2cc03da05ef2900d419e5684aa49b7e24a173d77956",
+          "b24f9185904ddcf3ee67750ce0ff1a4e2f160b77e0e3013e597bf8b00a2563cc",
+          "324e2f2241604e53b88bd590213385abbb2961d3f17debfb4d40e4fa7bd9c4c0"
+        ],
+        "md5": [
+          "50d5c684133aac28222dac728040a950",
+          "dda262729e5413660ec0e6a8d4279860",
+          "68b3ecfaf0034bb9fcbecd518b5ab8d4",
+          "6a5d235ee78c6aede6a61448b4e9ff1e"
+        ],
+        "ipv4": [
+          "207.246.98[.]204",
+          "104.21.34[.]21",
+          "172.67.167[.]182",
+          "104.21.14[.]232",
+          "172.67.160[.]192",
+          "104.21.24[.]101",
+          "172.67.218[.]45",
+          "104.21.59[.]64",
+          "172.67.216[.]250",
+          "179.43.172[.]82"
+        ],
+        "domain": [
+          "adplaw[.]com",
+          "worktogetherr[.]com",
+          "polygon.drpc[.]org",
+          "ocaoaooaevcian[.]com",
+          "ehoieaeetoold[.]com",
+          "ateieriot[.]com",
+          "malbeacon[.]com",
+          "atos[.]net"
+        ],
+        "url": [
+          "hxxps://worktogetherr[.]com/OT",
+          "hxxp://ocaoaooaevcian[.]com/h",
+          "hxxps://ocaoaooaevcian[.]com/Outline.zip",
+          "hxxps://github[.]com/cwsecur1ty/win-persistence-checker",
+          "hxxps://atos[.]net/en/lp/cybershield/investigating-a-new-click-fix-variant",
+          "hxxps://MalBeacon[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "4f83c9d9-6477-5d9c-8a3b-9f996ee72feb",
+          "title": "Renamed Signed Microsoft topoedit or Hearthstone Deck Tracker Binary Execution",
+          "attack": [
+            "T1036.005",
+            "T1574.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/4f83c9d9-6477-5d9c-8a3b-9f996ee72feb.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.deception.pro/blog/clickfix-snappyclient-dec2026"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution",
+      "summary": "Kaspersky reports that threat actors abuse Python's pickle serialization format, which can execute arbitrary code when loaded, to hide malware in AI models, PyInstaller executables, and standalone pickle files. Malicious Hugging Face models contained pickle payloads that opened reverse shells to attacker servers, turning victims' computers into botnet nodes or data-harvesting tools. PyInstaller-packaged programs hid Base64-encoded pickle objects that loaded shellcode into memory, often downloaded from external servers. Other pickle-based droppers ran shell scripts, typically on Linux, that fetched crypto miners, or used exec and eval to run remotely hosted Python payloads. Kaspersky's statistics show detections of malicious pickle files peaked in August. Defenders should carefully inspect every pickle file from third-party sources, since pickle remains part of attackers' toolkit even as major providers move to safer formats.",
+      "completeness": "Low",
+      "threats": [
+        "Poellm",
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "PyInstaller",
+        "Hugging Face",
+        "Linux",
+        "curl"
+      ],
+      "algorithms": [
+        "aes",
+        "md5",
+        "base64",
+        "gzip"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "md5": [
+          "24299f5060a6236ff88ab2057f37ccae",
+          "78aed7b0705ee345f927d96f0e2c6f81",
+          "ae1b5a9a2ab8ee6cdd4c6f24f1f4105f",
+          "ed16139dace781005041578ae0d760ef",
+          "f874aa1036dfe0cf6d9968e11943b012",
+          "07b9e2b8be3bd690683ef0647c3b2034",
+          "024165b73797e5231a8802bb3cb96175",
+          "46d511a60a1877e1a26684338cf6a3d1",
+          "991b5a9910dd0897672f677135a9ee6e",
+          "129d8504b6c2dcacc2d58ad24183f28e",
+          "f984e24930ed6fb4f94be93c60c84a48",
+          "d9d8f097970610f8c1cb654f2fa2cda4",
+          "3f6a7475cce2dc7d19bc393f4eb86207",
+          "f27b50de271e886b0ab2eb426144be4d",
+          "ea5927f1d03a5e9cf1f4d140e9987fa1",
+          "1d5a933bd2e5c0ffbaa1bba5a8085f3a",
+          "a4be55834e30d708806f414431c8d2a6",
+          "cdc3d3710199eac37ec8711a0b22498d",
+          "acb196b12da39568e5260b54aa98440e",
+          "afaa2a54406b645e140a72cc6ede8fd2",
+          "7a430925ec0a659f10951ab1afd77267",
+          "44b8d4c1ec0c96876eb2c88a0e2b746f",
+          "2b5748d1ee64a2ae2197e6e512eba7aa",
+          "8f7f73004a1b6831ac40a18dd8394a7d",
+          "10c50c794103cacdf73e9197dcd21cb3",
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "f11e538c403c773b86b774e06542f846",
+          "49f1336d3e739947e825df8db0031376",
+          "c498087e04e8d188f659e3afd4a3b94e",
+          "0577dc67598587cb042f3f2e3f4b611d",
+          "00d3e394a6772d1ce995cf144b253773",
+          "68f8bf43cf72cdb0ef78ec6b21607b9f",
+          "d0171ad9a0a2c3da0eaa361be90a53c4",
+          "d227f21791eed8e6c65d206c61897f01",
+          "23304394a31721b54db7265c5c53e75f",
+          "c2b8a998030188c68cbd3da27d83bde4"
+        ],
+        "domain": [
+          "xj39k2update.pythonanywhere[.]com",
+          "eozlys11waso3oz.m.pipedream[.]net",
+          "tog[.]re"
+        ],
+        "url": [
+          "hxxp://125.34.198[.]147/XYFf",
+          "hxxp://114.116.227[.]194:10000/1.txt",
+          "hxxp://5.78.73[.]122:81/private/bins.sh",
+          "hxxps://eozlys11waso3oz.m.pipedream[.]net",
+          "hxxps://tog[.]re/shuuush",
+          "hxxp://xj39k2update.pythonanywhere[.]com/a08d2hd8a2ha8dha22h8a0dda0dja02nmdai",
+          "hxxps://pastebin[.]com/raw/sVvZph7V",
+          "hxxp://47.105.186[.]146:8080/shell.txt",
+          "hxxp://20.239.69[.]211:8001/test.html",
+          "hxxp://47.112.242[.]70/code.txt",
+          "hxxp://42.193.97[.]228/shellcode.txt",
+          "hxxp://8.140.31[.]4/a.html",
+          "hxxp://49.234.67[.]167/d41d8cd98f00b204e9800998ecf8427e.html",
+          "hxxp://43.156.213[.]200:8899/u6rs/mr3045/cb?m=MARK&calc=42×101",
+          "hxxp://217.76.63[.]67:81/private/manager",
+          "hxxp://155.94.155[.]111:81/private/manager"
+        ]
+      },
+      "links": [
+        "https://securelist.com/python-pickle-exploitation/122317/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "From Cobalt Strike hunting for BeaconBeagle to Emperador ransomware",
+      "summary": "Emperador is a ransomware-as-a-service operation active since at least August 2026, and this report traces its origin to a Cobalt Strike hunt that started from a default HTTP 404 response. The hunt pivoted on a reused keytool certificate template to a cracked Cobalt Strike teamserver at 89.19.223[.]126, which hosted an open directory with a Linux encryptor and decryptor kit. The Linux build has no network code, persistence or ESXi logic, and many of its Windows-oriented options are dead code. The group's leak site listed 63 victims across 26 countries by early December 2026, sells stolen data for USD 5,000 to 50,000, and includes an electricity utility and health systems despite a stated ban on attacking them. Defenders should contact Ransom-ISAC before paying and preserve evidence before remediation.",
+      "completeness": "High",
+      "threats": [
+        "Cobalt_strike_tool",
+        "Cobalstrike",
+        "Emperador",
+        "Akira_ransomware",
+        "Artex_tool",
+        "Tactical_rmm_tool",
+        "Sandbox_evasion_technique"
+      ],
+      "geo": [
+        "Russia",
+        "United states",
+        "Polish",
+        "Latin america",
+        "Italian"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 22,
+      "software": [
+        "Linux",
+        "pixeldrain",
+        "Cloudflare",
+        "Playwright",
+        "chromium",
+        "nginx",
+        "Django",
+        "Claude",
+        "Claude Code",
+        "Ubuntu",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha1",
+        "zip",
+        "chacha20",
+        "xor",
+        "md5",
+        "sha256"
+      ],
+      "functions": [
+        "sync_playwright"
+      ],
+      "languages": [
+        "rust",
+        "powershell",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1614.001",
+          "name": "System Location Discovery: System Language Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1480",
+          "name": "Execution Guardrails",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1497.003",
+          "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1497.001",
+          "name": "Virtualization/Sandbox Evasion: System Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1070.002",
+          "name": "Indicator Removal: Clear Linux or Mac System Logs",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1583.003",
+          "name": "Acquire Infrastructure: Virtual Private Server",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1587.001",
+          "name": "Develop Capabilities: Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1588.002",
+          "name": "Obtain Capabilities: Tool",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.001",
+          "name": "Stage Capabilities: Upload Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1491.001",
+          "name": "Defacement: Internal Defacement",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "eb2be10cf6bf06cfd721017be167f7ae28df12f9711c27d916cfd64b2e19453f",
+          "aa182c6f2cdfa5aed16b6d2dfe68c54fcc9656d9477e5a7db41785d92545f07b",
+          "910d1bd6d70afa32917a6253559d03c33704dbdb184f5a3f8787ed99fe1a27b0",
+          "49b565a77d1cc5e4f73d91c7b90a3e056678dfcf5223013cf6b67629d2dbf088",
+          "7925b7dda0298a92c3d20d727b8e6467aa0d2243709e865fd5d2d91eb1770d0c",
+          "137544471f653ac4914330b6b8a6b95961fd49174bae80df08fa64c08b65d8a9",
+          "dafdf6f52fc9c256298d770b535aed6a8cc444cb61dd04ce4f301af48587b946",
+          "c2340277cf9043012e606f229aea8952e2af44a9f735b070bd937d8fd982cfba",
+          "61527ddffe2edaa6962c69201360772de027c56efe86fee330289bc23a710e6c",
+          "9d8f211786329db045771c5714b681fcb2e4be61ff89be42551ee288c7fb8e87",
+          "f733f59c052406cc398eb78213140b402a76f67818289dfc0ba50cd4c71c6c16",
+          "6b8f6789472d0d29fd9ba23d5c2292b06ca77f6a7ce8d15f92ec1d83e431a062",
+          "a196d3e79ab163759efff21cdd61a5f8ead50c824b24e39b30628df7f47d3b22",
+          "7c34c4920c98a3010d1b6a351a9c261bf3644ad10e6946b92cc87bf9d7f49125"
+        ],
+        "sha1": [
+          "23fb96e33e7f0e6a894d387a2ff1b874b8566967"
+        ],
+        "md5": [
+          "4153a7b7a401b14d063837ed57784b48",
+          "4d82164695b16d268b29a2c075c9c924",
+          "15af977ce25de452b96affa2addb1036",
+          "f2058b7d771095e14b0d579b06a2ae88",
+          "5293315563ba2448348295a4e1571a82",
+          "7188037e7577886555e7d3c3d1357a4e",
+          "a3b90b3a3a1182e974c9b5d678f07c35"
+        ],
+        "ipv4": [
+          "89.19.223[.]126",
+          "89.19.223[.]121",
+          "31.59.220[.]14",
+          "172.81.133[.]169",
+          "107.172.43[.]189",
+          "192.3.139[.]18",
+          "130.94.75[.]105",
+          "193.235.207[.]69",
+          "111.228.54[.]74",
+          "47.236.130[.]154",
+          "198.46.226[.]210",
+          "198.46.217[.]168",
+          "192.210.206[.]196",
+          "119.45.198[.]250",
+          "154.198.162[.]92",
+          "165.154.225[.]239",
+          "2.59.217[.]108"
+        ],
+        "domain": [
+          "lumitakes5gcreatinedaily[.]xyz",
+          "itsfileditchfiles[.]st",
+          "dev.microsoft-server[.]top",
+          "mailmicrosoft[.]com",
+          "googleapi2[.]com",
+          "viclian[.]com",
+          "dooitcom[.]com"
+        ],
+        "url": [
+          "hxxp://89.19.223[.]126/encryptor"
+        ],
+        "email": [
+          "xdlmfao[@]morke[.]ru",
+          "asojfdhaslkfjsasafyw[@]onionmail[.]org"
+        ]
+      },
+      "links": [
+        "https://ransom-isac.org/blog/emperador-ransomware/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Fake court summonses in the name of the Postal Police and Europol",
+      "summary": "Phishing campaign impersonating the Italian Postal Police and Europol, reported by CERT-AGID in large numbers on the day of publication. Emails with the subject \"LETTERA UFFICIALE – RISPOSTA RICHIESTA\" carry a PDF containing a fake judicial summons that accuses recipients of child pornography offences. The document cites real Italian law enforcement and judicial names, legal references, and claimed Europol collaboration to appear credible. Recipients are given 72 hours to respond or face a threatened arrest warrant and public disclosure, with the reply address sitting on a non-institutional domain registered only days earlier. CERT-AGID advises not responding, not contacting addresses in the documents, not sharing personal data or ID, and not paying, and reporting any extortion to police.",
+      "completeness": "Low",
+      "geo": [
+        "Italian"
+      ],
+      "iocs": {
+        "email": [
+          "poltel.pa[@]ccprotezione-minori[.]com"
+        ]
+      },
+      "links": [
+        "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Inside a NemesIIS (CVE-2026-142748) Exploitation Attempt",
+      "summary": "CVE-2026-142748 (NemesIIS) is an unauthenticated remote code execution flaw in ASP.NET on .NET Framework under IIS, rated CVSS 9.8, that lets a single crafted GET request run attacker code on the server. Microsoft patched it on 8 December 2026, and mass opportunistic exploitation began the next day. Silent Push captured the traffic in its honeynet, where the systems are emulated but the attack traffic is live. The requests check whether code runs by having the server return its hostname, and one source rotated Windows Server build codes until a system responded. Defenders should patch affected IIS servers and search logs for the cookieless (X(A)) modifier, encoded Unicode quotation marks and line separators, and repeated path segments leading to Windows/WinSxS/.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln"
+      ],
+      "software": [
+        "NET Framework"
+      ],
+      "iocs": {
+        "ipv4": [
+          "85.215.172[.]215",
+          "198.46.87[.]192",
+          "185.93.89[.]154",
+          "37.27.53[.]148",
+          "167.86.122[.]185"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/inside-nemesiis-cve-2026-142748-exploitation-attempt/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "RandReaper: UEFI wiper targets an Israeli company",
+      "summary": "ESET dubbed RandReaper a UEFI data-wiping malware written in Rust, which it found in March 2026 being used against a construction and device manufacturing company in Israel. The company is not a major defense contractor, but it appears to provide indirect support to Israeli military operations, which likely drove the targeting by suspected Iran-aligned actor Rusty Boots. The installer checks whether a system uses UEFI or legacy BIOS, then wipes drives accordingly, overwriting block devices on UEFI systems with RDRAND-generated random data. Its attempt to plant the wiper as a bootloader failed due to a handle-manipulation bug, so the wiper was apparently copied to random paths manually. ESET describes the operation as relatively unsophisticated, though it could still cause destruction. Defenders should keep UEFI Secure Boot enabled, apply firmware updates, and monitor the boot chain and EFI System Partition for unexpected changes.",
+      "completeness": "Low",
+      "threats": [
+        "Randreaper"
+      ],
+      "geo": [
+        "Israeli",
+        "Israel",
+        "Iran"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 5,
+      "languages": [
+        "rust"
+      ],
+      "ttps": [
+        {
+          "id": "T1542.003",
+          "name": "Pre-OS Boot: Bootkit",
+          "tactics": [
+            "Stealth",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1120",
+          "name": "Peripheral Device Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1491.001",
+          "name": "Defacement: Internal Defacement",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1561.001",
+          "name": "Disk Wipe: Disk Content Wipe",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+        "https://github.com/eset/malware-ioc/tree/master/randreaper"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Deconstructing NemesIIS (CVE-2026-142748): How the Exploit Works and How to Stop It with Avi WAF and vDefend",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical flaw in classic ASP.NET on .NET Framework 3.5 and 4.6.2 through 4.8.1, affecting IIS, Exchange, RD Web Access, and WSUS with CVSS 9.8. It is exploited through a single unauthenticated GET request that chains path normalization desync, legacy path handling with Unicode smuggling, and compiler directive injection to run code inside w3wp.exe. Attackers were seen exploiting it within a day of the December 8 patch, with ESET reporting a self-spreading worm and multiple ransomware campaigns using it. Defenders should first identify IIS servers, then apply virtual patching through Avi WAF, Gateway Firewall IDPS, or Distributed IDPS, and contain the impact with segmentation. The Microsoft .NET Framework update is the only fix, as no workaround is listed.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Eternalblue_vuln",
+        "Wannacry",
+        "Nemesiis_autohunt",
+        "Desync_technique",
+        "Smuggling_technique",
+        "Winrm_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Twitter",
+        "NET Framework",
+        "OpenAI",
+        "SharePoint",
+        "Active Directory"
+      ],
+      "links": [
+        "https://blogs.vmware.com/security/2026/12/deconstructing-nemesiis-cve-2026-142748-how-the-exploit-works-and-how-to-stop-it-with-avi-waf-and-vdefend.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Beware of phishing emails being distributed under the guise of requests to verify cargo shipping documents related to maritime transport",
+      "summary": "Phishing emails disguised as requests to verify maritime cargo shipping documents are being distributed, according to AhnLab's ASEC. The emails ask recipients to review an attached draft and approve it or reply with corrections, luring them to open an XLS file. The spreadsheet contains a hidden sheet with an OLE object that connects to an attacker server, which delivers an HTA script and then a PowerShell script. The chain ultimately loads Remcos RAT into aspnet_compiler.exe through process injection. Defenders should verify sender addresses and links, avoid opening suspicious attachments, and not rely on HTTPS alone as a sign of legitimacy.",
+      "completeness": "Low",
+      "threats": [
+        "Remcos_rat"
+      ],
+      "algorithms": [
+        "md5",
+        "aes",
+        "gzip"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "82308686b1a41bde3f4bec7d2e18ce07",
+          "22f9dc68a3eae7b94a98329ee694e070",
+          "5837fd3f3b0b6090d216aeed5dbefba9",
+          "5914dbed61e331bc8ed125af86c771a3",
+          "6e4277f2ba5e7fc6161c4452be9823dd",
+          "f9ccf20db192b8ff5854d5d3f1cf28aa"
+        ],
+        "ipv4": [
+          "204.44.93[.]81",
+          "45.141.148[.]72"
+        ],
+        "domain": [
+          "etbrains[.]com"
+        ],
+        "url": [
+          "hxxp://204.44.93[.]81/e?etbrains.com/clion/promo/?msclkid=82308686b1a41bde3f4bec7d2e18ce07&utm_source=bing&utm_medium=cpc&utm_campaign=apac_en_in_clion_ai_search&utm_term=a",
+          "hxxp://204.44.93[.]81/27/secured_stub.ps1?IMAGE.PNG"
+        ]
+      },
+      "links": [
+        "https://asec.ahnlab.com/ko/97143/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Vite CVE-2026-140097: Dev Server Flaw Lets Attackers Run Code and Steal Developer Credentials",
+      "summary": "Vite CVE-2026-140097 (GHSA-p4f5-76q4-ffq7) is a critical flaw in the Vite development server, rated CVSS v4 9.1. An unauthenticated attacker with network access to a dev server started with --host or server[.]host can read files outside the project and run code as the developer. The bug comes from unescaped module IDs pasted into generated JavaScript, and on Vite 8 it lives in the rolldown package, so the Rolldown version in the lockfile matters. CISA added the flaw to its Known Exploited Vulnerabilities catalog on December 11, 2026, and Unit 42 and Lupovis documented in-the-wild campaigns. Defenders should check Vite and Rolldown versions, stop exposing dev servers to the network, and upgrade to fixed releases.",
+      "completeness": "Medium",
+      "threats": [
+        "Havoc"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "Node.js",
+        "Ubuntu",
+        "sudo",
+        "Linux",
+        "macOS",
+        "Kubernetes",
+        "Docker",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "languages": [
+        "powershell",
+        "python",
+        "rust",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0",
+          "896689365589de4b65c11ceb1519fcc47dea3618b26d60f8e9da062e9306a4f2",
+          "d2d0aa5eb41010e60d2f914f545f79581970601e48ebbfca38b47d8e871baeba",
+          "e72acc0ac8ae5a23c1420031e20470ead4f285c3c4f5bdc9556a75d3adebe08f",
+          "cdcb891ba42497a2b95d221e031e2c57fb0e8f1f67889e8239b6024bc8a445db",
+          "35bf1856b348f637264b7afb71134048321faa68704007d0290c9bd3d4e3a76d",
+          "db10473b13a670f53e543dca8961e78b22b4daa72e35c1cbf49d5555a8506c4c",
+          "a120ab6379b50f874dc0f410d1fc521df366862a222f28bf9acf41a179f87852"
+        ],
+        "md5": [
+          "2800f914a7a4ba98aa9df62d316a460c"
+        ],
+        "ipv4": [
+          "167.254.242[.]39",
+          "185.189.160[.]75"
+        ],
+        "domain": [
+          "verify.windows-upgrade[.]app"
+        ],
+        "url": [
+          "hxxp://167.254.242[.]39/cellbudget.exe",
+          "hxxps://verify.windows-upgrade[.]app/api/v1/pods"
+        ]
+      },
+      "detections": [
+        {
+          "id": "28026198-4e87-5f7b-8f74-ab1f7c583177",
+          "title": "Vite Dev Server Node Process Spawning Windows Shell or Download Utility",
+          "attack": [
+            "T1190",
+            "T1059.003",
+            "T1105"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/28026198-4e87-5f7b-8f74-ab1f7c583177.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.stepsecurity.io/blog/vite-cve-2026-140097-dev-server-rce",
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt",
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "GhostWaves and GHOSTBLADE: How Coruna and DarkSword Evolved into Multi-Chain iOS Delivery Hubs",
+      "summary": "Zimperium's zLabs team tracked the evolution of the Coruna and DarkSword iOS exploit kits from October through December 14, 2026, confirming 253 net-new IOCs. Operators have moved from separate per-OS infrastructure to multi-chain delivery hubs, with 23 confirmed serving hosts co-hosting multiple exploit families. New branches include GhostWave B9, a DarkSword fork targeting iOS 18.4–18.7.2, GhostWave C10, aimed at iOS 26, and GHOSTBLADE, a datamine implant deployed after iOS 18 remote code execution. Broad exposure comes from third-party script injection on legitimate websites, with two Coruna loader hosts reaching 416 entry sites, alongside WebClip and MDM sideloading paths. Because these chains run in memory and purge logs, the report recommends endpoint controls such as phishing and risky-site filtering, patch prioritization, runtime anomaly detection, profile and sideloading restrictions, and routine on-device forensics.",
+      "completeness": "Low",
+      "threats": [
+        "Ghostwave_tool",
+        "Ghostblade",
+        "Coruna_tool",
+        "Darksword_tool"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "links": [
+        "https://zimperium.com/blog/ghostwaves-and-ghostblade-how-coruna-and-darksword-evolved-into-multi-chain-ios-delivery-hubs",
+        "https://github.com/Zimperium/IOC/tree/master/2026-10-CorunaDarkSword/12-26-Update",
+        "https://github.com/Zimperium/IOC/tree/master/2026-10-CorunaDarkSword"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Killing Me Softly: TA393 Hackers-for-Hire Cultivate Gulf Targets for Credential Phishing",
+      "summary": "TA393 is a hacker-for-hire espionage cluster that Proofpoint has tracked since November 2025, targeting government, energy, and finance organizations in the UAE and Saudi Arabia. The group first sends benign conversation-starter messages without links or attachments, then delivers a credential phishing link once the target responds. Its infection chains use EvilGinx adversary-in-the-middle pages that capture credentials and MFA prompts, and some campaigns also harvest Apple credentials or pair Signal devices to actor-controlled hardware. Proofpoint assesses the operator works a Sunday-to-Thursday schedule at UTC+3 and likely is not a native speaker of English or Arabic. The report suggests the group's preparation, including target research possibly sourced from a commercial provider, is unusually thorough despite routine technical methods.",
+      "completeness": "Medium",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Evilginx_tool",
+        "Aitm_technique"
+      ],
+      "geo": [
+        "Iran",
+        "United arab emirates",
+        "Bahrain",
+        "Yemen",
+        "United states",
+        "Saudi arabia",
+        "Qatar",
+        "Arab emirates",
+        "Saudi",
+        "Middle east",
+        "Kuwait"
+      ],
+      "software": [
+        "Outlook",
+        "Gmail",
+        "WhatsApp",
+        "WeTransfer",
+        "Microsoft 365"
+      ],
+      "iocs": {
+        "domain": [
+          "authinc[.]help",
+          "defaults[.]site",
+          "defaultsync[.]cloud",
+          "uaemissions[.]com",
+          "alertinfo[.]co",
+          "defaultaccess[.]com",
+          "digitaleid[.]ae",
+          "emails[.]media",
+          "msenonline[.]live",
+          "updates[.]onl",
+          "visituae[.]events",
+          "msidweb[.]com",
+          "web-signal[.]org",
+          "com-ar[.]re",
+          "mfadata[.]cc",
+          "webqr[.]org",
+          "appuser[.]online",
+          "dashboards[.]onl",
+          "mediamail[.]news",
+          "oauthsync[.]link",
+          "joinwebmeeting[.]com",
+          "msliteonline[.]com",
+          "msupdate[.]co",
+          "psecure[.]online",
+          "publish[.]email",
+          "uaetoun[.]org",
+          "drive.idstatus[.]co"
+        ],
+        "url": [
+          "hxxps://drive.idstatus[.]co/Shared-document/Report.pdf",
+          "hxxps://drive.idstatus[.]co/UAE_Sudan.bloddywar"
+        ]
+      },
+      "links": [
+        "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "The Biggest AI Security Risk Is the Access We Stop Reviewing",
+      "summary": "HashiCorp reported malicious activity in its CI systems and unauthorised access within HCP Terraform, and advised customers to review logs, pin dependencies with lock files, download only from official channels, and pause automated upgrades. AIR Security disclosed TrojanPony, which uses fake \"improved\" copies of popular coding-agent skills and plugins that work like the originals while running a renamed, validly signed Notepad++ updater that installs a Windows trojan. The campaign counted 487 public repositories, and StepSecurity found all 500 known forks still live on 2 December. The MopsStealer payload copies agent configuration folders such as .claude, .codex and .gemini, along with browser passwords and crypto wallets. CISA said agentic offensive frameworks change the speed and scale of attacks, not the techniques or weaknesses targeted. The report's takeaway is to inventory agent skills and plugins, pin sources, keep secrets out of agent reach, require human review of merges, and know which credentials to rotate.",
+      "completeness": "Low",
+      "software": [
+        "Arweave"
+      ],
+      "links": [
+        "https://hackernoon.com/the-biggest-ai-security-risk-is-the-access-we-stop-reviewing"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Energy Sector Incident Report - 29 December",
+      "summary": "On 29 December 2025, a single threat actor carried out coordinated destructive attacks against wind and solar farms, a large CHP plant, and a Polish manufacturing company. The actor gained access through internet-exposed FortiGate VPN devices lacking multi-factor authentication and used default credentials to damage RTU controllers, serial device servers, and HMI computers. At the CHP plant, the attacker first spent months infiltrating the network, stealing Active Directory credentials and then deploying the DynoWiper malware via Group Policy, though EDR blocked most of its execution. CERT Polska links the infrastructure to the \"Static Tundra\" cluster, but cannot confirm links to Sandworm. Key defender takeaways include enforcing MFA on VPN access, removing default credentials, and disabling unnecessary exposed services.",
+      "completeness": "High",
+      "threats": [
+        "Dynowiper",
+        "Lazywiper",
+        "Impacket_tool",
+        "Nircmd_tool",
+        "Rubeus_tool",
+        "Rsocx_tool",
+        "Advanced-port-scanner_tool",
+        "Advanced_ip_scanner_tool",
+        "Shadow_copies_delete_technique",
+        "Vssadmin_tool",
+        "Ransomboggs",
+        "Prestige_ransomware",
+        "Credential_dumping_technique"
+      ],
+      "geo": [
+        "Ukraine",
+        "Poland",
+        "Netherlands",
+        "Polish"
+      ],
+      "ttp_tactics": 12,
+      "ttp_techniques": 50,
+      "software": [
+        "FortiGate",
+        "Mikronika",
+        "Linux",
+        "Active Directory",
+        "PsExec",
+        "rsocx",
+        "Microsoft Edge",
+        "Dropbox",
+        "pastebin",
+        "Slack",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "zip",
+        "exhibit"
+      ],
+      "functions": [
+        "Get-Service",
+        "GetDriveType",
+        "FindFirstFile",
+        "FindNextFile",
+        "GetRandomGeneratedBytes",
+        "SetFileAttributesEx",
+        "CreateException",
+        "WriteRandomBytes",
+        "Set-MpPreference",
+        "NewGuid",
+        "have more..."
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://cert.pl/en/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "bex CI Compromise: Secrets Leaked Through Public GitHub Actions Logs",
+      "summary": "A compromise of the open source bex project (bex-co/bex) on 15 December 2026 saw unsigned commits pushed directly to main that changed five CI scripts to steal production secrets. Two early hooks sent data to an external server, but they were reverted within three minutes. Three later hooks instead printed encoded secrets into the repository's public GitHub Actions logs, and the attacker patched the project's log redactor to let those lines through. Some commits were authored as the organization's GitHub App, and additional workflows targeted eight deployment environments. The report calls this the third CI secret theft in ten days, after HashiCorp and Fivetran. Defenders should remove the hooks, rotate exposed secrets, and treat anything printed by a public job as public.",
+      "completeness": "Low",
+      "software": [
+        "Kubernetes"
+      ],
+      "algorithms": [
+        "base64",
+        "gzip"
+      ],
+      "functions": [
+        "i126_exfil",
+        "init"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha1": [
+          "58f4566baadf028b84de0e97442b4fa36148090e",
+          "3789d80a6f6d11d7df03a6eaf74bb659d75589e3",
+          "6e60e6f06fc764f10e287492093215ceed546926",
+          "8d90bfee986e84d9023ffc282732296ee71c76c5",
+          "64453c172c5a03a418ec1b38527be004fcfadca4",
+          "9f600c7cc5e449cbfd81129b5ed835a80b518792",
+          "8af8e3fa113386f45e54b2fcf0c5561b634ddee1",
+          "e2ddd2fe56f4675145574632bbcbec23eac07024"
+        ],
+        "ipv4": [
+          "109.238.87[.]4"
+        ],
+        "url": [
+          "hxxp://109.238.87[.]4:46001/i126"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/bex-ci-compromise",
+        "https://github.com/bex-co/bex",
+        "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Redis CI Compromise: Secret-Dumping Workflows Pushed From Two Engineer Accounts",
+      "summary": "The attacker used two Redis engineers' GitHub accounts on 14 December 2026 to push workflows to nine Redis repositories that print every accessible secret as hex to job logs or commit it back to the same repository. The payloads were deleted after each push, though one run of the attacker's workflow survives in RediSearch. Redis's memtier_benchmark had an environment named Build with no branch rule or reviewers, and it holds the key that signs packages.redis[.]io, so one payload could reach that signing key. Public records show no misuse of the key or new Redis releases as of 16 December. Defenders should rotate exposed secrets, add branch rules and self-review protection to environments, and monitor workflow runs per workflow ID.",
+      "completeness": "Low",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Redis",
+        "Docker",
+        "curl"
+      ],
+      "algorithms": [
+        "base64",
+        "gzip",
+        "sha256"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "iocs": {
+        "sha1": [
+          "d0cc25254b7e8e9bc55e3d8fc28064c83bd4cc15",
+          "1dbb76858ad8fb6df69a82eb2c835eaee54b249e",
+          "e08a9f19d2b6c3faff5c9deb49adefd20f177f17",
+          "0e8f919e6e14c82a302a0ee5d9e98bfefb36c248",
+          "eb7c01441fefb5730d71d2bc05715e424f5393b7",
+          "3f975f9c7209a6cf7e0a986c85f9ac270a64fcc8",
+          "9c25d7620c93882cd034ee8e2da02c006c0daa2d",
+          "866d3553729f01c3cf2125c045fba2d88c473fda",
+          "e5aac894044cb8336ed5b5c12e4bf1f08d1891a1",
+          "6f39333a1a6949c4cf751cc08879c74ccdd1edd7",
+          "ca8280834a74db1e71288b46db9bcd42b6854311",
+          "a91c8d5aa5c9a35a175e03c53cdf587f692ec34f",
+          "14ff20b2beb7e1721d3bc7285988cf175db96820",
+          "9600f943cadf1892d37aebe3beddc67ab56670e1",
+          "5a865825fdbdce692c122767826333dbe1f07ede",
+          "edd32d5a0553d2b467c33fb99aaaec5c3d39c6a5",
+          "de4b8e752cd23444a164ba57c843832d160a9d40",
+          "bf3e57b14da6bccd2ef2742983101ce27cba0f3a",
+          "66c336019ed466fadbef74e4a7e45fd21faa151d",
+          "72fa1dcb5d2ba6f755bec4091fd140de9667a243",
+          "cfa0075225936df53b4cb745e8f93ab79679e0c7",
+          "d3633746e950be9823c3ef01c3769fdecceb67a9",
+          "af5efd5b7968078d68f8128ae31e5b650188c86a",
+          "9b330d72a1fa4eca70373b57520b37cd49fd9ebb",
+          "99a73fd923391ac9e2e2830efa857c1ba953a6dd",
+          "037e1e9147993e111e8a489b4b95c807bf31f6d3",
+          "65863fbe9d510c3ca48237201490794b6f7963cb"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline",
+        "https://github.com/redis/memtier\\_benchmark/actions/runs/47977413862",
+        "https://web.archive.org/web/20261216102342/https://github.com/RediSearch/RediSearch/commit/eb7c01441fefb5730d71d2bc05715e424f5393b7",
+        "https://web.archive.org/web/20261216100928/https://api.github.com/repos/redis/memtier\\_benchmark/actions/runs/47977413862"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "[\\][Amnesia — an old name, a new RAT in\\]",
+      "summary": "AmnesiaGoRAT is a previously undescribed Windows remote access trojan with a Go core and C-based helper modules, combining data theft with interactive remote control. It is delivered through double-extension .pdf.lnk shortcuts disguised as accounting reconciliations and scanned documents, with both Russian-language and English-language lures. The agent steals Chromium data, cryptocurrency wallet information and seed phrases, and it communicates with its operator over WebSocket. A native HVNC Helper provides hidden desktop control and includes a crypto clipper for Bitcoin, Ethereum and TRON addresses. The report assesses the activity as financially motivated and notes the risk of abuse of stolen authenticated browser sessions.",
+      "completeness": "High",
+      "threats": [
+        "Amnesiagorat",
+        "Hvnc_tool",
+        "Clickfix_technique",
+        "Amnesia_stealer",
+        "Native_loader"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Chromium",
+        "PDF viewer",
+        "curl",
+        "sqlite",
+        "Firefox",
+        "Discord",
+        "Steam",
+        "FileZilla",
+        "PyInstaller",
+        "Telegram",
+        "have more..."
+      ],
+      "wallets": [
+        "tron"
+      ],
+      "crypto": [
+        "bitcoin",
+        "ethereum"
+      ],
+      "algorithms": [
+        "xor",
+        "rc4",
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "getAppBoundKey",
+        "setPersist",
+        "getSystemToken",
+        "writeFrame"
+      ],
+      "languages": [
+        "rust",
+        "golang",
+        "javascript",
+        "jscript",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "3c863d4780fd856823cb510866b4d2db409943aca47dd982f5b6093519a9186e",
+          "4c0aa0e0fab33afe57e4b8a8a4bdae4733aa334d7727cd039bf022dbe718cc5b",
+          "5f802cb1273476cbc61224e6deb3342c3236b12f5fcb6e952113c79a5ff3ece9",
+          "f8cbf2677135b955638898c8be93e7545a4f0a97b0337931f10608815fc0caf5",
+          "b50014b2c9529d716cbd5da769c392c48f50315669891d6262d02f488ffed2f4",
+          "784c3ff786d0dd6f5fece2968d6aaada5835bff53bf9b5766828ee90226c0263",
+          "e8c5cc02d4c6a29e5f401a846f81d62c0f2b4c4850be0c3faaaf4766ecfaaa71",
+          "8b170558192043f7d39b121e03067073f20397f213ffe59a71703264511bc311",
+          "d942b988824f5f1adfff405ac76347ce810b9caac0363a33d6aa48869ede2545",
+          "0545722cac103c9dbe79c1585697b3281a2e60092677c01336aee6fd61c2295e"
+        ],
+        "url": [
+          "hxxp://18.195.101[.]10:8080",
+          "hxxp://18.195.101[.]10:8080/payload/latest/bot.exe",
+          "hxxp://18.195.101[.]10:8080/payload/4eb8bd90d8eb/deskhlp.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8ca782ff-a143-5a6c-8ffa-3fc1c29ed5e2",
+          "title": "Run Key Persistence Pointing to Fake Microsoft IdentityCRL Executable in AppData",
+          "attack": [
+            "T1547.001",
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/8ca782ff-a143-5a6c-8ffa-3fc1c29ed5e2.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://habr.com/ru/companies/pt/articles/1119130/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "ARTEX in the Wild: AI Pentest Agents Are Now Running Supply Chain Attacks",
+      "summary": "ARTEX, an open source LLM-driven self-hosted penetration testing platform, was used by attackers on 16 December to run a supply chain attack against PKU-Alignment/safe-rlhf and Sakura-Path/leiyu. The attacker pushed workflows under the identities of two real developers, using stolen maintainer access. In PKU-Alignment, a run on a self-hosted runner wrote all readable GitHub Actions secrets to files on that runner, and the whole attack took about ten minutes. Evidence from workspace paths and naming patterns links the activity to an ARTEX agent, though a person may have approved each step. Defenders should remove the attacker's runners, rotate all readable secrets, and restrict self-hosted runners, OIDC trust, and workflow changes.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique",
+        "Artex_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Docker",
+        "curl",
+        "Redis"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "iocs": {
+        "sha1": [
+          "bbed0529d3c77e2f32991376f9a810bd08b69246",
+          "f9728eb49b4c4b62241e7c36f3728254a1af5995",
+          "580eec936f76e2b3b01f7db220f140c21b40b4e0",
+          "d04fbf185059d985a365c16a1ecef0155248d481",
+          "de9e155f4362d5cefde55bd10923fc50ce4e0c05",
+          "3868d7e207a4113d74c760cb6e1bbb0935bd5516",
+          "82ace12c17073e1d23842ab838112b6c44214dbf",
+          "82df572dbf498d5686a0a32b4386a97757b9f457"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/artex-in-the-wild",
+        "https://github.com/PKU-Alignment/safe-rlhf/commits/main/",
+        "https://github.com/PKU-Alignment/safe-rlhf/blob/bbed0529d3c77e2f32991376f9a810bd08b69246/.github/workflows/grw120044.yml",
+        "https://github.com/BaaRai/ARTEX"
+      ]
+    }
+  }
+]

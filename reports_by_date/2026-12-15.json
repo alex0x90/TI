@@ -580,5 +580,1603 @@
         "https://securelist.com/tr/valleyrat-targets-belarus/122281/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Popup Maker hack: we found 1,676 backdoored WordPress sites",
+      "summary": "Attackers hijacked the remote notice banner in Popup Maker, a widely installed WordPress plugin, injecting a loader that ran in administrators' browsers when they opened wp-admin. The loader silently installed a hidden backdoor plugin and a secret administrator account that survives deletion through a daily cron job. Scans confirmed 1,676 compromised WordPress sites, including 1,542 Popup Maker sites and 134 from an earlier Kubio page-builder breach, among them courts, city halls, schools and a hospital. Tracing a leftover DNS record led to a Netherlands server hosting the controller and Shellix, a Turkish-language shop selling access to hacked websites. Updating Popup Maker to Core 1.25.0 removes the remote banner and stops new infections, but already-hit sites keep the backdoor and rogue admin.",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Cronhealth"
+      ],
+      "geo": [
+        "Indonesia",
+        "Mexico",
+        "Turkish",
+        "Colombia",
+        "Ecuador",
+        "Netherlands",
+        "Brazil"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "WordPress",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "base64",
+        "md5",
+        "zip",
+        "xor",
+        "sha256"
+      ],
+      "languages": [
+        "php",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "4a741c9ef7683fa092d7e64f5e8dbaba7ecf860818c578c3a52101635d746a09",
+          "3ddc031329a00735b83d03fccfff69635c06791084eb7c401fb6ec846130f497",
+          "1027647189972a661e13591ea3eaa572e879e74373fc7c4a74c8a74dc083061b",
+          "07190272177117aa59f98a7b84406267b79bf78ce2675c17b4bb5ec176c0cbbd",
+          "03c64dfd7ec1bf97eb88eb73699a4ac2d309f1270fe5f21fc33fe3c7c9a9c72b",
+          "1680db5f7b86206a566d377e2a6cfc0e04829d1bb9e11a8e6a27f5a0ac83fe09",
+          "4fa61c3583434fa7bf151f92a75b9c4f3ef3296f03e01c73202b8f6eed8189be",
+          "eeac931cbc410b87e747806fa8abb3de56b6c2f37aa032d6188761a59f4afa65",
+          "2c01506c2c224b35c91c37acb91768a55e574c5c4a65863e6f2ecb5f8cb78d61",
+          "24bd66e57afbb08190e9be5e599f0f1e95f4ec1dc38db4ec5504c66de8233d71",
+          "f3a02ba0ec0cfac79d7c071818c4416c353896fb86d80bf5b9c012a374530a87",
+          "7421b85ed4682a63822af43b066bef07411cd59c7a4168751dc844fcaea071f2",
+          "09dd4dbd0399a263a5740084cdfc66bc928ce610b13c53607476edd1fb7ec699",
+          "2f559a2ad868a9a4fd66d00e763b52c195888d786ddbd46bc4fa8dc71a8628ec",
+          "20b0f816f82f7c05f40d2c36900fad72eb6922596af67a447612bca3f212fc8f",
+          "845f02f314b3b7f4b97b073532d53ea657378632aba7534ae12e19c46a47ca46",
+          "0b2bb713d2f047672cef770a9ce2c671a46988aa92f78c4728559486da10eae8",
+          "8b1913f93077294db5fc8dafd871cb4c68626585fadcd8cd9506d85610229dd7",
+          "d3804a82504b8a29b91b0577975e8dd157565f1f18daecc6e19fe8128a2af260",
+          "f1efe617cadf08fa33dda86cdd61b8dc3380ef3b031a80256ec007ae8cafa989",
+          "41b1956adb19964c77e218bfc74bdeb6da8bb4faa5a0ee0498d6b846103a9e41",
+          "6d8e8c439f5b3fb5568874c590995597a5e9f70f658668da2506f478686385f0",
+          "5ffaa633cba90fd16d6d13ec02c8b534db94f700912ee1614fb236ebec83220d",
+          "ffc8e69d7054a6bb9386d02c1dc508bbb406bcd552a08a0e639d3a97b94173b3",
+          "1c7025cff300d947ad4b2faf7d536dce6709f4128101766947f75ebc2857d5e5",
+          "f9ab0299c5bfb5d6d8f98183eebed735ff40d67ff07b981139865ac5110b1af0",
+          "c8ede4991dd86ed12d1340936ea9d8f77f15a88914fda3a860dfa95596991120",
+          "8c9bc549b6b73a06c9d3c03085dff9019a1efc63e936dcb01c7761b92a3dad07",
+          "d3f86cc4ebefd97db94d73395f198d51ddeef9a38fabf49d334a87c2ed06da92",
+          "2a8807981a9d264e5a4f02784f0ac6db0b08c7693b68f353c821619209a0b4b3",
+          "6554c3a5a7241a75a464f2dbc58dac4dc7f527af9ce21abbabcb3c0de0633bc4",
+          "c663933db2a24f4c4d9bf8fc2ffdc68d7593c428beea39d15505de65150169bd",
+          "6b5c44579b047f612d81e66c088ad5baaa40b844a82cd7099f6b91418755970a",
+          "b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589",
+          "0a75b4d80673a58cddb6955512c28836e24e6cabc3dfa996df3dbfc182927680",
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+          "70de08a2c01a600f87c44d4e483d483506a3ee7b7efda59e52ab50497a6c756c",
+          "3dc414341bcc44d701ab2fd9b508e404f5816e2c5b4d9fc079eeeb9c0b23cc77",
+          "633cb951549496bb2c7bff2f66f7487130e322c61d343b918a6b9d2bbc37653b",
+          "d0a13e043959dc8ac40dd68b70c2418a4a9ecc6336edd636c254ea9e12a42119"
+        ],
+        "ipv4": [
+          "64.89.163[.]227",
+          "43.250.53[.]42",
+          "62.50.145[.]5",
+          "161.97.157[.]182",
+          "120.24.47[.]192"
+        ],
+        "domain": [
+          "wpopupmakerr[.]com",
+          "www.kiingxross[.]com",
+          "mail.kiingxross[.]com",
+          "shellix[.]shop",
+          "shellix[.]com",
+          "shellix[.]cc",
+          "yllmcash[.]com",
+          "wppopupmaker[.]com",
+          "wordpress[.]org",
+          "wp-mail[.]org",
+          "site-admin[.]net"
+        ],
+        "url": [
+          "hxxps://wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php?xa=pkginfo&site=",
+          "hxxps://wpopupmakerr[.]com/c-assets/loader.js",
+          "hxxps://wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php",
+          "hxxps://kiingxross[.]com/c-assets/loader.js"
+        ]
+      },
+      "links": [
+        "https://ohey.ca/research/popup-maker-cronhealth-backdoor-prediction/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2",
+      "summary": "Unit 42 identified 16 malicious Open VSX extensions that typosquatted popular Solidity extensions and functioned as working Solidity linters while running hidden malware. On Windows, the malware retrieved its next-stage payload URL from an immutable Ethereum smart contract rather than a hardcoded domain, making takedown and blocking harder. The payload was a Trojan hidden inside a JPEG-format file and loaded into memory without touching disk. The extensions targeted Ethereum developers and established persistence on macOS, Linux and Windows, risking exposure of credentials and source code. The campaign had accumulated over 200,000 installs, which the researchers attributed to artificial inflation. Defenders should check for the listed extensions, treat high install counts as no proof of safety, and rotate exposed secrets.",
+      "completeness": "High",
+      "threats": [
+        "Typosquatting_technique",
+        "Supply_chain_technique",
+        "Launchagents_tool",
+        "Steganography_technique",
+        "Glassworm",
+        "Sleepyduck"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Open VSX",
+        "macOS",
+        "Linux",
+        "WildFire",
+        "systemd"
+      ],
+      "crypto": [
+        "ethereum",
+        "solana"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "jscript",
+        "solidity",
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e",
+          "60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11",
+          "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+          "b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565",
+          "9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696"
+        ],
+        "sha1": [
+          "f8a900db50b3331be6b768ba460bb59f3e40c344"
+        ],
+        "ipv4": [
+          "91.108.240[.]156",
+          "107.189.16[.]215",
+          "107.189.27[.]46",
+          "107.189.27[.]233",
+          "178.16.54[.]222",
+          "193.57.9[.]17",
+          "193.57.9[.]155",
+          "216.126.231[.]122",
+          "158.173.51[.]187"
+        ],
+        "domain": [
+          "vault88x.secure-efficient2[.]su"
+        ],
+        "url": [
+          "hxxp://91.108.240[.]156:3000/app.js"
+        ]
+      },
+      "links": [
+        "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Pendlock: A Rust Implant That Only Unlocks for Its Victim",
+      "summary": "Pendlock is a two-part Rust implant, found by Bitdefender in intrusions in the United Kingdom and Italy, that runs only for a victim the operator has approved. The stager registers the host with the C2 and waits in \"pending\" until the operator releases the implant. The implant is re-encrypted with a fresh key on each download and locked to the computer name reported by the stager, so copies cannot run elsewhere and file hashes never match. The loader in the UK was keyed to the victim's Active Directory domain, and blocked attempts were repeated across three builds. Bitdefender notes the toolkit is linked to the OpsAgent RAT and the Orion Linux RAT, and that it has been publicly attributed to a ransomware group. Defenders are advised to detect behaviors such as suspended system processes making outbound connections and short-lived services running batch files from C:\\Users\\Public, rather than relying on file hashes.",
+      "completeness": "High",
+      "threats": [
+        "Pendlock",
+        "Opsagent",
+        "Cobalt_strike_tool",
+        "Passthehash_technique",
+        "Mimikatz_tool",
+        "Dead_drop_technique",
+        "Donut",
+        "Runpe_tool",
+        "Edr-killer",
+        "Dll_sideloading_technique",
+        "Process_injection_technique",
+        "Pid_spoofing_technique",
+        "Gorat"
+      ],
+      "geo": [
+        "Chinese",
+        "Italy",
+        "Italian",
+        "Asia",
+        "Russia",
+        "Africa",
+        "United kingdom",
+        "Ukraine"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 34,
+      "software": [
+        "Linux",
+        "Active Directory",
+        "Windows service",
+        "Windows installer",
+        "WinHTTP",
+        "Event Tracing for Windows",
+        "Windows kernel",
+        "Windows remote access",
+        "AgentCore",
+        "Cloudflare",
+        "have more..."
+      ],
+      "algorithms": [
+        "aes-256-gcm",
+        "aes-128-cbc",
+        "md5",
+        "lznt1",
+        "cbc",
+        "aes-128-ecb",
+        "aes-256-cbc",
+        "base64",
+        "aes",
+        "hmac",
+        "aes-gcm",
+        "sha256",
+        "xor",
+        "chaskey"
+      ],
+      "functions": [
+        "Windows",
+        "rand",
+        "LinkManager",
+        "GetConfig",
+        "CreateTime"
+      ],
+      "languages": [
+        "rust",
+        "golang"
+      ],
+      "ttps": [
+        {
+          "id": "T1569.002",
+          "name": "System Services: Service Execution",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1106",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.003",
+          "name": "Access Token Manipulation: Make and Impersonate Token",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1055.004",
+          "name": "Process Injection: Asynchronous Procedure Call",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.004",
+          "name": "Access Token Manipulation: Parent PID Spoofing",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1480.001",
+          "name": "Execution Guardrails: Environmental Keying",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1562.006",
+          "name": "Impair Defenses: Indicator Blocking",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1573.001",
+          "name": "Encrypted Channel: Symmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1090.001",
+          "name": "Proxy: Internal Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "157.20.104[.]111",
+          "45.76.191[.]94",
+          "178.128.208[.]35",
+          "157.20.105[.]98",
+          "157.20.105[.]107",
+          "157.20.105[.]100",
+          "157.20.104[.]120",
+          "13.250.45[.]121"
+        ],
+        "domain": [
+          "d26sgldutjtny4.cloudfront[.]net",
+          "d35htktbyt7nxc.cloudfront[.]net",
+          "d19v1tntmz2i98.cloudfront[.]net",
+          "sec-journalists-customize-engines.trycloudflare[.]com",
+          "d39xdw70idetkz.cloudfront[.]net"
+        ],
+        "url": [
+          "hxxps://github[.]com/RonaldCMalcolm1983/staticPage"
+        ]
+      },
+      "detections": [
+        {
+          "id": "0e5413c2-2f35-5bac-b452-f74a00b7f934",
+          "title": "Service Spawns cmd.exe to Start Executable from C:\\Users\\Public",
+          "attack": [
+            "T1569.002",
+            "T1059.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/0e5413c2-2f35-5bac-b452-f74a00b7f934.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "bb00d56e-47fc-5d8c-bf6c-6f426b9ee3fa",
+          "title": "Temporary Service Executing Batch File from C:\\Users\\Public via cmd (getsystem)",
+          "attack": [
+            "T1543.003",
+            "T1134.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/bb00d56e-47fc-5d8c-bf6c-6f426b9ee3fa.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research",
+        "https://github.com/bitdefender/malware-ioc/blob/master/2026\\_12-pendlock-iocs.csv"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "VBA and File Infectors Are Not Dead: Inside a M0yv Campaign",
+      "summary": "The M0yv malware, identified as version 2.1.1, was delivered through Nepal-themed Word documents that used a Ribbon-triggered VBA macro to load it directly into the WINWORD.EXE process. Its embedded x86 and x64 payloads were hidden in custom XML carriers and used PNG-style headers to evade detection. The x64 payload checked for several Windows language IDs, including Russian, Ukrainian and Belarusian, and skipped its main activity on a match, while also using control-flow obfuscation. M0yv acted as a file infector, rewriting existing executables such as ADelRCP.exe, with a byte-for-byte match between the recovered payload and the infected file's final section. Defenders should note that infected applications can rerun M0yv when launched, and that the malware later contacted DGA-generated .biz domains and dropped an XMRig-related payload.",
+      "completeness": "Medium",
+      "threats": [
+        "M0yv",
+        "Xmrig_miner",
+        "Expiro"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Chrome",
+        "Firefox",
+        "AutoIt"
+      ],
+      "algorithms": [
+        "zip",
+        "xor",
+        "sha256",
+        "lznt1"
+      ],
+      "functions": [
+        "infect_pe_file",
+        "infect_office_file"
+      ],
+      "languages": [
+        "java"
+      ],
+      "iocs": {
+        "sha256": [
+          "6f7601ecc4630658d34514c9ace86aebdbc08d3116f49e317e86c7339541320a",
+          "010ccf4be9ffff77ee3d1689aa9af7a1550c2e0e5182be32ae26531c23bd0917",
+          "26c5c403f11f5237e1ecef937239adf622e952b1a907eca12621ece073a7dfba",
+          "0c02c7a7eb891978e61cf890ac6d760699b99ee13a6857e9e36a683dcd3f9627",
+          "828f8321e205e6cef0aa10e5d106fb6bc917fd4b899fae4f14c071c6244039de",
+          "a0ce84a2ebfa8b52a16dfd7be1f9feab7ec780c102de4dba8794b48bc3d16ec2",
+          "bcc371b7ff22686b6d0b2ce20d531e09b1f24f24cfa04957f6d84a27b445781e",
+          "96c38f706d0dbf6d7c4f63784f326c9119e2ff9cd6d0dd73c086fbebc639b683"
+        ],
+        "ipv4": [
+          "78.17.71[.]41",
+          "82.165.54[.]90",
+          "102.220.163[.]123"
+        ],
+        "domain": [
+          "ofegofo[.]biz",
+          "wnusckw[.]biz",
+          "aqdenh[.]biz",
+          "kiyrtxk[.]biz",
+          "bnlzs[.]biz",
+          "tivfyj[.]biz",
+          "jjmml[.]biz",
+          "jsippy[.]biz",
+          "shtvahs[.]biz",
+          "qkqoiqq[.]biz",
+          "dcocdx[.]biz",
+          "nqhysvnq[.]biz",
+          "reeianree[.]biz",
+          "zuzocbz[.]biz",
+          "lpqlb[.]biz",
+          "tzczma[.]biz",
+          "jmrgzijmr[.]biz",
+          "cdftsk[.]biz",
+          "pkbxhcp[.]biz",
+          "lfkbyrl[.]biz",
+          "jzoda[.]biz",
+          "edvnyk[.]biz",
+          "shegc[.]biz",
+          "vspcpovsp[.]biz",
+          "jbrxdd[.]biz",
+          "ctxoq[.]biz",
+          "zozqevzoz[.]biz",
+          "xitym[.]biz",
+          "ktisfdkt[.]biz",
+          "oqftg[.]biz",
+          "emouxwemo[.]biz",
+          "esrqzfe[.]biz",
+          "ccobio[.]biz",
+          "plxhahplx[.]biz",
+          "zdpeuaz[.]biz",
+          "vdvxiqvdv[.]biz",
+          "pzwrr[.]biz",
+          "frsup[.]biz",
+          "voymg[.]biz",
+          "tyrnzz[.]biz",
+          "widcgr[.]biz",
+          "havcfoha[.]biz",
+          "mpkik[.]biz",
+          "jgzkldjgz[.]biz",
+          "smhqlqsm[.]biz",
+          "fzbmqj[.]biz",
+          "aqytv[.]biz",
+          "pwxpzupwx[.]biz",
+          "hzbarghz[.]biz",
+          "ehwktiehw[.]biz",
+          "yrthc[.]biz",
+          "gosngogo[.]biz",
+          "ahlkiiah[.]biz",
+          "ryffacry[.]biz",
+          "kbatnskb[.]biz",
+          "fzzwnpfz[.]biz",
+          "dqjdkp[.]biz",
+          "ndglqfnd[.]biz",
+          "tvnzx[.]biz",
+          "hlyvlphl[.]biz",
+          "xwvoo[.]biz",
+          "vvayqz[.]biz",
+          "kymtxl[.]biz",
+          "dzqhy[.]biz",
+          "lluqn[.]biz",
+          "yiqwp[.]biz",
+          "cicjc[.]biz",
+          "qckvxzq[.]biz",
+          "rwitz[.]biz",
+          "ervkn[.]biz",
+          "thwheb[.]biz",
+          "muritkmu[.]biz",
+          "chbunj[.]biz",
+          "rklmpkrk[.]biz",
+          "tutnta[.]biz",
+          "mzwloomzw[.]biz",
+          "ypmuycyp[.]biz",
+          "duumr[.]biz",
+          "dpjvyqdpj[.]biz",
+          "gckgy[.]biz",
+          "ndosl[.]biz",
+          "wbiwd[.]biz",
+          "ppzsirppz[.]biz",
+          "fbarlefb[.]biz",
+          "tmqvp[.]biz",
+          "bxqdq[.]biz",
+          "xgspwaxgs[.]biz",
+          "eduzsded[.]biz",
+          "voyadcvoy[.]biz",
+          "huvqxrh[.]biz",
+          "yjaygyyj[.]biz",
+          "ixyrwdi[.]biz",
+          "rimscar[.]biz",
+          "plrvjlplr[.]biz"
+        ]
+      },
+      "links": [
+        "https://www.joesecurity.org/blog/8438097490873715469"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "The state of macOS security: Moonlock’s 2026 threat report",
+      "summary": "Moonlock's 2026 macOS threat report describes modular, evasive malware that reached parity with Windows threats, with stealers evolving into persistent remote-control implants. Attackers relied heavily on ClickFix social engineering, tricking users via fake Zoom calls, LinkedIn messages, and AI-themed lures into pasting commands into Terminal, which bypasses Gatekeeper and file scanning. Adware and PUAs make up about 90% of detections, but high-risk stealers, backdoors, and trojans, at about 4%, specifically target crypto holders and developers. Signatures are failing, as file-hash coverage for stealers dropped from 54% to 13%, and most malicious Mach-O samples were ad-hoc or self-signed. North Korean operators were prominent, including a Binance hot-wallet breach attributed to a trojanized Homebrew installer. Defenders should prioritize behavioral monitoring, protect developer environments and supply chains, and train users to reject copy-paste \"fixes.\"",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Digitstealer",
+        "Hvnc_tool",
+        "Sonoma",
+        "Odyssey_stealer",
+        "Amos_stealer",
+        "Notnullosx",
+        "Fluttershell",
+        "Pamstealer",
+        "Crashstealer",
+        "Amnesia_stealer",
+        "Opsloader",
+        "Cloudsyncd",
+        "Traffer_technique",
+        "Gaslight_backdoor",
+        "Roofdeck",
+        "Dead_drop_technique",
+        "Heartbreaker",
+        "Polymorphism_technique",
+        "Clickfix_technique",
+        "Beavertail",
+        "Ottercookie",
+        "Invisibleferret",
+        "Launchagents_tool",
+        "Macc_stealer"
+      ],
+      "geo": [
+        "North korea",
+        "Dprk",
+        "North korean"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 9,
+      "software": [
+        "macOS",
+        "Gatekeeper",
+        "Zoom",
+        "Ledger Live",
+        "Flutter",
+        "Claude",
+        "ChatGPT",
+        "iMessage",
+        "WhatsApp",
+        "Chrome",
+        "have more..."
+      ],
+      "crypto": [
+        "binance"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "javascript",
+        "rust",
+        "applescript",
+        "golang"
+      ],
+      "ttps": [
+        {
+          "id": "T1059.002",
+          "name": "Command and Scripting Interpreter: AppleScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1543.001",
+          "name": "Create or Modify System Process: Launch Agent",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1555.001",
+          "name": "Credentials from Password Stores: Keychain",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1553.001",
+          "name": "Subvert Trust Controls: Gatekeeper Bypass",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1195.001",
+          "name": "Supply Chain Compromise: Compromise Software Dependencies and Development Tools",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1497",
+          "name": "Virtualization/Sandbox Evasion",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1554",
+          "name": "Compromise Host Software Binary",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "109.94.171[.]225",
+          "165.245.215[.]18",
+          "45.154.98[.]86"
+        ],
+        "domain": [
+          "zoom.us07-web[.]us",
+          "hedgeweeks[.]online",
+          "lumax[.]capital",
+          "goldenticketsshop[.]com",
+          "apple03cloudstore[.]com",
+          "mactest-6b2ab-default-rtdb.firebaseio[.]com",
+          "greenactiv[.]com",
+          "rahtam[.]com",
+          "scubin[.]com",
+          "vercel[.]app",
+          "questlyric8[.]com",
+          "api.sync-master[.]online"
+        ]
+      },
+      "links": [
+        "https://moonlock.com/2026-threat-report",
+        "https://github.com/MacPaw/moonlock-lab-ioc/tree/main/threat-report-2026"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Verified, Part 1: A TerminalFix Lure to Hands-on-Keyboard Intrusion",
+      "summary": "A threat actor used a fake Cloudflare \"Verify you are human\" lure on a compromised landscape-architecture firm's website to trick a victim into pasting a command into Windows Terminal, a ClickFix variant. The pasted command ran headless PowerShell that downloaded and sideloaded a malicious DLL through a signed binary, establishing persistence and beaconing to a C2 server. About an hour later, a human operator escalated to SYSTEM, stole registry hives containing credential material, and moved laterally to a server using a replayed local Administrator hash. The operator then used Impacket smbexec, WinRM, and RDP, and disabled Defender. Defenders should alert on headless conhost launching PowerShell download cradles, hunt PSReadLine history for lure strings, and treat hive theft as full local-credential compromise requiring password resets.",
+      "completeness": "Medium",
+      "threats": [
+        "Terminalfix_technique",
+        "Clickfix_technique",
+        "Passthehash_technique",
+        "Impacket_tool",
+        "Smbexec_tool",
+        "Winrm_tool",
+        "Dll_sideloading_technique"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 0,
+      "software": [
+        "Cloudflare",
+        "Windows Terminal",
+        "Active Directory",
+        "curl",
+        "Windows PowerShell",
+        "Microsoft 365"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "functions": [
+        "Write-Host",
+        "Remove-Item"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "2e9bc1f375a9ef303c034cb02b3c0365c8099c363c5369c1e5604afa3f74735e"
+        ],
+        "domain": [
+          "forest-pet[.]com",
+          "cloudredirect[.]online"
+        ],
+        "url": [
+          "hxxps://cloudredirect[.]online/get_verify?i=78XX&a=",
+          "hxxps://cloudredirect[.]online/debug_info?i=78XX&a="
+        ]
+      },
+      "links": [
+        "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Behind the Holiday Lure: Tracking Digital Fraud Infrastructure",
+      "completeness": "Low",
+      "threats": [
+        "Seasonalinvite_tool"
+      ],
+      "software": [
+        "Cloudflare",
+        "CryptoJS",
+        "Vercel",
+        "Telegram"
+      ],
+      "algorithms": [
+        "aes",
+        "sha256"
+      ],
+      "languages": [
+        "php",
+        "javascript"
+      ],
+      "links": [
+        "https://www.forescout.com/blog/behind-the-holiday-lure-tracking-digital-fraud-infrastructure/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs",
+      "summary": "Attackers using a compromised maintainer account pushed seven unsigned commits directly to the main branch of the public bex-co/bex repository on December 15, 2026. The commits planted credential-harvesting hooks in CI scripts and modified the repository's log redactor to pass encoded data through. Because the build logs are world-readable, the logs themselves served as the exfiltration channel, requiring no outbound network connection. The hooks read Kubernetes Secrets across three namespaces and exposed cloud, secret-store, and identity credentials. Defenders should treat all listed credentials as disclosed, rotate them, and remove the implants before rotating.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Credential_harvesting_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Kubernetes",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "gzip",
+        "base64"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha1": [
+          "28fbd81eff0debf4455c007d85615dcccc1d3d3a",
+          "58f4566baadf028b84de0e97442b4fa36148090e",
+          "3789d80a6f6d11d7df03a6eaf74bb659d75589e3",
+          "6e60e6f06fc764f10e287492093215ceed546926",
+          "8d90bfee986e84d9023ffc282732296ee71c76c5",
+          "64453c172c5a03a418ec1b38527be004fcfadca4",
+          "9f600c7cc5e449cbfd81129b5ed835a80b518792"
+        ],
+        "ipv4": [
+          "109.238.87[.]4"
+        ],
+        "url": [
+          "hxxp://109.238.87[.]4:46001/i126"
+        ]
+      },
+      "links": [
+        "https://socket.dev/blog/bex-compromise"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "ARTEX Unpacked: When an AI Pentest Agent Becomes the Attacker",
+      "summary": "ARTEX is an open-source, Chinese-origin agentic AI penetration testing framework that threat actors have repurposed as an intrusion engine, with operators supplying their own LLMs. Within months of its July 2026 release, it was linked to China-nexus espionage groups, North Korean actors, and financially motivated crews targeting banks and payment firms. Microsoft tied it to a ConnectWise supply chain compromise that automated sign-in attempts against more than 2,250 cloud tenants. Removing the source from GitHub did not stop its spread, as forks, backups, and a commercial version called ARTEX Pro remain available. Reported campaigns moved from leaked secrets to cloud data in about five minutes, and the report ties ARTEX-assisted exploitation of NemesIIS (CVE-2026-142748) to FleetAgent V8 and Sorry ransomware. Defenders should rotate exposed secrets, shrink internet-facing exposure, and alert on machine-speed behavior rather than relying on IP blocklists.",
+      "completeness": "High",
+      "threats": [
+        "Artex_tool",
+        "Supply_chain_technique",
+        "Nemesiis_vuln",
+        "Fleetagent",
+        "Nmap_tool",
+        "Residential_proxy_technique",
+        "Qtox_tool",
+        "Password_spray_technique"
+      ],
+      "geo": [
+        "China"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 18,
+      "software": [
+        "DeepSeek",
+        "curl",
+        "Chromium",
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "MySQL",
+        "MSSQL"
+      ],
+      "algorithms": [
+        "aes-256-gcm",
+        "rsa-2048"
+      ],
+      "languages": [
+        "powershell",
+        "golang",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1593.003",
+          "name": "Search Open Websites/Domains: Code Repositories",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.006",
+          "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "179.43.175[.]22",
+          "198.211.104[.]54"
+        ],
+        "domain": [
+          "179.43.175.22.nip[.]io"
+        ]
+      },
+      "links": [
+        "https://www.cyderes.com/howler-cell/artex"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
+      "completeness": "Low",
+      "threats": [
+        "Cyclops_blink",
+        "Chisel_tool",
+        "Gsocket_tool",
+        "Xmrig_miner",
+        "Netcat_tool"
+      ],
+      "geo": [
+        "Russia",
+        "Russian"
+      ],
+      "software": [
+        "inux sy",
+        "Active Directory",
+        "crontab",
+        "Unix"
+      ],
+      "algorithms": [
+        "md5",
+        "sha256",
+        "sha1",
+        "base64"
+      ],
+      "links": [
+        "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink",
+        "https://github.com/jpillora/chisel"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Pendlock Rust Implant Only Unlocks on Victims Its Operator Approves",
+      "summary": "Pendlock is a Rust implant that refuses to run until its operator approves each infected machine, a design that defeats sandbox detonation and hash sharing. Bitdefender found it in intrusions at a UK organization in October 2026 and an Italian organization in September 2026, and its UK chain appears to have started from an internal Ahsay backup server. The malware is the Rust successor to the OpsAgent RAT, which Kaspersky linked to the AuditTeam group, though Bitdefender has not verified that attribution. Its implant re-encrypts every download, so no two copies share a hash, and it uses ETW blinding, indirect syscalls, and TLS through a statically linked Mbed TLS stack to evade detection. Defenders are advised to hunt for behavior such as suspicious service creations, sacrificial msiexec.exe processes, direct DNS from servers, and the WorkspaceCloud-SDK/4.2.1 User-Agent, rather than relying on file hashes.",
+      "completeness": "High",
+      "threats": [
+        "Pendlock",
+        "Opsagent",
+        "Donut",
+        "Process_injection_technique",
+        "Passthehash_technique",
+        "Mimikatz_tool",
+        "Dead_drop_technique",
+        "Dll_sideloading_technique",
+        "Pid_spoofing_technique",
+        "Modbeacon",
+        "Shadowwraith",
+        "Orion_rat",
+        "Gorat"
+      ],
+      "geo": [
+        "Finland",
+        "Senegal",
+        "Russia",
+        "Philippines",
+        "China",
+        "Hong kong",
+        "Italy",
+        "Italian"
+      ],
+      "software": [
+        "Linux",
+        "Windows service",
+        "Active Directory",
+        "WinHTTP",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "aes-128-cbc",
+        "aes-256-gcm",
+        "sha256"
+      ],
+      "functions": [
+        "SDK"
+      ],
+      "languages": [
+        "rust",
+        "golang"
+      ],
+      "ttps": [
+        {
+          "id": "T1574.002",
+          "name": "Hijack Execution Flow: DLL Side-Loading",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1569.002",
+          "name": "System Services: Service Execution",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1055.004",
+          "name": "Process Injection: Asynchronous Procedure Call",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1480.001",
+          "name": "Execution Guardrails: Environmental Keying",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1134.004",
+          "name": "Access Token Manipulation: Parent PID Spoofing",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1562.006",
+          "name": "Impair Defenses: Indicator Blocking",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1573.001",
+          "name": "Encrypted Channel: Symmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1056.001",
+          "name": "Input Capture: Keylogging",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1115",
+          "name": "Clipboard Data",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "959c9e6338aa50748cec160f6c80c866dc440a009faf8c67bf2b868a24d5ef6c",
+          "00f6b67f49208d2f2f4444302d6e6a94ed4842951e24bdf5c6c145e0f2deff33",
+          "371760c9fbdd4f500d3a14381b294fe8fb72574175219862096c3386fc5e85ca",
+          "2068f44d2821f0e975937bd13f45f6963f3734ddf961fae2ac4ac7690395e67d"
+        ],
+        "ipv4": [
+          "1.1.1[.]1",
+          "8.8.8[.]8",
+          "157.20.104[.]111",
+          "178.128.208[.]35"
+        ],
+        "domain": [
+          "d26sgldutjtny4.cloudfront[.]net",
+          "d35htktbyt7nxc.cloudfront[.]net",
+          "d19v1tntmz2i98.cloudfront[.]net",
+          "d39xdw70idetkz.cloudfront[.]net"
+        ]
+      },
+      "links": [
+        "https://breachnews.com/research/pendlock-rust-implant-operator-approval-gate/",
+        "https://github.com/bitdefender/malware-ioc/blob/master/2026\\_12-pendlock-iocs.csv"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Fake payment reminders via certified email (PEC): HTML attachments to distribute the Mintsloader malware on Windows",
+      "summary": "A new malspam campaign uses fake payment reminders sent through compromised Italian certified email (PEC) accounts to deliver the Mintsloader malware to Windows users. The emails, detected on 14 December 2026, came from hundreds of compromised PEC mailboxes and used over 250 source IP addresses and 21 subject line variations. A ZIP attachment contains an HTML page that serves a fake electronic invoice download only to Windows systems, and it delivers a JavaScript file when the user clicks. That JavaScript launches a hidden PowerShell script via WMI, which decodes and runs a further remote payload. Defenders should note that PEC certification confirms message delivery, not attachment safety, so unexpected payment requests with compressed HTML or JavaScript files should be verified through independent channels.",
+      "completeness": "Low",
+      "threats": [
+        "Mintsloader"
+      ],
+      "algorithms": [
+        "sha1",
+        "xor",
+        "sha256",
+        "zip",
+        "md5"
+      ],
+      "languages": [
+        "powershell",
+        "javascript"
+      ],
+      "links": [
+        "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Threat Bulletin: Additional NemesIIS Detection Signals",
+      "summary": "NemesIIS is a proof-of-concept exploitation campaign against internet-facing Microsoft IIS servers, and the report links it to CVE-2026-142748. The PoC scripts send raw HTTP requests with a bare Mozilla/5.0 User-Agent and no browser headers, which gives defenders detection markers. Rapid7 and Symantec tied active exploitation to a Cobalt Strike beacon and stager, and ReversingLabs found related PowerShell droppers that load the same beacon. Organizations should patch the CVE, restart servers, and rotate ASP.NET machine keys, since stolen keys can enable code execution after patching. Teams should also hunt IIS, WAF, and proxy logs for the PoC markers and isolate any host showing signs of compromise.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Cobalt_strike_tool"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "4850c82a42cb7a0d54026d0a1b3bea7795a95b680aa7d5a3557603139dc1a75d",
+          "d5bbaa5286eadccd7b45654706ebae6ecb65491fe9de1a8c78aca6716d7d3a61",
+          "51093b5d6c3a53387566a603dc082455e52e9f34995a28c7a3ff7a2fc81f24f5",
+          "82467fa1aa78855efa7a82b6592481c5e249bd8aa6fc5a11a85177f0ddbf4836",
+          "52cd6909d06b3fb07bb8bbde54ec317463051f2c937cc425d7fd12be9ae533c9",
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377"
+        ],
+        "ipv4": [
+          "38.33.137[.]165"
+        ],
+        "url": [
+          "hxxp://38.33.137[.]165:30858/Wmdrb"
+        ]
+      },
+      "links": [
+        "https://www.reversinglabs.com/blog/threat-bulletin-additional-nemesiis-detection-signals"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "bex-co/bex Compromised: CI Secrets Exfiltrated Through Public GitHub Actions Logs",
+      "summary": "Attackers pushed malicious commits directly to the main branch of bex-co/bex, an open source self-hosted deployment platform, on December 15, 2026, with no package or dependency involved. The commits edited shell scripts that the project's GitHub Actions workflows already run with production credentials, targeting CI secrets. The attack ran in three stages over about two and a half hours: first sending the environment and production kubeconfig to a remote server, then printing encoded secrets into public build logs while patching the project's log redactor to let them through. A third stage used the organization's GitHub App to push secret-dumping workflows on short-lived branches. The key takeaway for defenders is that a single credential able to push to main was enough, so logs of public repositories must be treated as public output and egress controls alone are insufficient.",
+      "completeness": "Low",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Kubernetes",
+        "OpenSSH",
+        "Ubuntu"
+      ],
+      "algorithms": [
+        "base64",
+        "gzip"
+      ],
+      "functions": [
+        "i126_exfil"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha1": [
+          "9e4ffae20782aafd0905da12197f96396dcb2e5a",
+          "28fbd81eff0debf4455c007d85615dcccc1d3d3a",
+          "58f4566baadf028b84de0e97442b4fa36148090e",
+          "3789d80a6f6d11d7df03a6eaf74bb659d75589e3",
+          "6e60e6f06fc764f10e287492093215ceed546926",
+          "8d90bfee986e84d9023ffc282732296ee71c76c5",
+          "64453c172c5a03a418ec1b38527be004fcfadca4",
+          "9f600c7cc5e449cbfd81129b5ed835a80b518792",
+          "8af8e3fa113386f45e54b2fcf0c5561b634ddee1",
+          "e2ddd2fe56f4675145574632bbcbec23eac07024"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+        "https://github.com/bex-co/bex/commit/58f4566baa",
+        "https://github.com/bex-co/bex/commit/28fbd81eff",
+        "https://github.com/bex-co/bex/commit/3789d80a6f"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "VZLoader malware: How a fake FTK Imager download hides a backdoor",
+      "summary": "VZLoader is a backdoor hidden in a trojanized libbfio.dll inside a fake FTK Imager download hosted on the lookalike site ftkcore[.]com, while the forensic tool still works normally. It installs itself in ProgramData and creates a scheduled task that runs at every logon, and it finds its C2 server by querying a TXT record over Cloudflare DoH. Its modules use custom bytecode and target credentials and tokens, including NTLM hashes, Kerberos tickets, and Entra ID tokens. Defenders should hunt for the ADEncryptService folder and the named scheduled tasks, rebuild any affected host, and rotate the user's credentials and tokens.",
+      "completeness": "Medium",
+      "threats": [
+        "Vzloader",
+        "Credential_stealing_technique",
+        "Z_loader",
+        "Zeus"
+      ],
+      "software": [
+        "FTK Imager",
+        "Cloudflare",
+        "Active Directory",
+        "Microsoft Teams"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "functions": [
+        "Windows"
+      ],
+      "iocs": {
+        "domain": [
+          "ftkcore[.]com",
+          "allhealthiness[.]com",
+          "betterofhealth[.]com",
+          "focustohealth[.]com",
+          "healthspendnews[.]com",
+          "healthdepart[.]com",
+          "healthsafetybuddy[.]com",
+          "hawaiihealthspaking[.]com",
+          "healthinformwiki[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "3aec4471-17f0-53ce-96c3-fab576067749",
+          "title": "VZLoader adencrypt_gui.exe Launched With Backdoor Arguments",
+          "attack": [
+            "T1053.005",
+            "T1574.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/3aec4471-17f0-53ce-96c3-fab576067749.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://expel.com/blog/blog-vzloader-backdoor-fake-ftk-imager/",
+        "https://github.com/dirkjanm/askWAM/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "After the Greek GSIS Cyberattack: What Stealer Logs Reveal About Greece’s Tax Logins (and Where Some have been Sitting for Months)",
+      "summary": "Infostealer logs collected by Flare from April 2026 onward contain logins for Greek tax services GSIS (Taxisnet) and AADE, following a December 2026 cyberattack on GSIS. The logs group into an estimated 1,440 infected machines holding 11,775 distinct taxpayer usernames, with 84% of those usernames appearing on machines with five or more taxpayer logins. The largest group held 1,207 taxpayer usernames alongside credentials for Revoil, a Greek fuel retailer posted as an Obscura ransomware victim in January 2026. Flare found no sale listings or data samples tied to the GSIS intrusion in the sources it monitors, and the report does not establish who was responsible. Defenders should watch for single devices authenticating to many taxpayer accounts, stop browsers saving client portal passwords, and protect the workstations that hold them.",
+      "completeness": "Low",
+      "threats": [
+        "Obscura",
+        "Crypto24",
+        "Aitm_technique"
+      ],
+      "geo": [
+        "Greece"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Microsoft 365",
+        "Telegram"
+      ],
+      "languages": [
+        "java"
+      ],
+      "links": [
+        "https://flare.io/learn/resources/blog/greek-gsis-cyberattack-stealer-logs/"
+      ]
+    }
   }
 ]
