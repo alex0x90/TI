@@ -1496,5 +1496,277 @@
         "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Above the Fold: iOS Exploit Kits Hide in the Front Pages of Global News Sites",
+      "summary": "Between late November and early December 2026, iVerify identified at least nine news sites in several countries serving iOS DarkSword and Coruna exploit chains through an injected exploit kit, including Khaleej Times, whose CDN-served JavaScript carried a hidden iframe to the kit router. The campaign shares tooling with the November 16 Optimizely supply-chain attack, though iVerify assesses that link with only moderate confidence and found no evidence of a shared operator. The kit serves DarkSword to iOS 18.4 through 18.7.2 and nothing to iOS 26 or later, so the risk is concentrated in unpatched iPhones. Compromised devices face a JavaScript stealer that targets keychain data, messages, and cryptocurrency wallets. Defenders should update iOS, enforce third-party script integrity with SRI and CSP, and monitor what their CDNs actually serve.",
+      "completeness": "Medium",
+      "threats": [
+        "Darksword_tool",
+        "Coruna_tool",
+        "Supply_chain_technique",
+        "Watering_hole_technique"
+      ],
+      "geo": [
+        "Venezuela",
+        "Turkey",
+        "Nigeria",
+        "Argentina",
+        "Georgia",
+        "United arab emirates",
+        "Chinese",
+        "Arab emirates"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Optimizely",
+        "Zoom",
+        "Chrome",
+        "iMessage",
+        "WhatsApp",
+        "Telegram",
+        "Outlook",
+        "Android"
+      ],
+      "wallets": [
+        "solflare",
+        "tron"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "825d7889287b74d44ae7c0c2b600636a5e4ebc16fbe8738be6497e9a9c1a6e40",
+          "0ce1d1c47e1a23b97701279fe48f88646e67eacab7f5e64d4a2d9cbba4b0d510",
+          "fd5e234e8a5dc7645fdf1ccd4674a7f44b4c52bf44febdfac4a086d875998e0e",
+          "ef541e1138680c1fa252b894c831c29138aea45bec326a0d4addb64195bbc442",
+          "d1b3167b1ca812b2a0f38284f885e6d18e061706d011c33982a1abaa6dbfa0b2",
+          "4afd22f547c578bc47777b2b788e291b3323e459425e8ca043f43f4f023fdc74",
+          "814a963c0da480e2449d9b6664480156e1cd6d731014117401bf635badec3a0f",
+          "f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40",
+          "b208bb39d30567349cbd962d2871bd49d9264d25eadf571b4e757f76a7e483e4"
+        ],
+        "ipv4": [
+          "93.152.209[.]21",
+          "85.239.144[.]252",
+          "136.113.106[.]136",
+          "34.96.213[.]201",
+          "34.87.36[.]58"
+        ],
+        "domain": [
+          "sabis[.]net",
+          "khaleejtimes[.]com",
+          "2tk1o2d6xrebzjo[.]icu",
+          "eil786npto9u5bq[.]icu",
+          "4uda1n18wkfeta2[.]icu",
+          "xfuaxlw4-afs[.]icu",
+          "cfiunxbmdm[.]monster",
+          "ganh63mks3ys[.]icu",
+          "ebzgddobsbv[.]sbs",
+          "1hhun6r2-q[.]rest",
+          "h67329vrzrzsmc[.]top",
+          "hsnxjtw[.]click",
+          "auuabuub[.]top",
+          "lzios[.]shop",
+          "weifile[.]rest",
+          "trxusdtvip[.]com",
+          "qd.typescripthub[.]com",
+          "usdtsacas[.]my",
+          "1688360[.]cc",
+          "5vobauua3ojpklx[.]icu",
+          "l7bcsnwc7nzr3uo[.]icu",
+          "webshell[.]lol",
+          "je4ft3gn8vxudum[.]icu",
+          "q1ls1ho9x7wsxlu[.]icu",
+          "ios-hack[.]icu",
+          "gm38duxoihbmy5o[.]icu",
+          "p55abnw2pnsz0bo[.]icu",
+          "1y69gy2mdzaltz1[.]icu"
+        ],
+        "url": [
+          "hxxps://2tk1o2d6xrebzjo[.]icu/channel/L.A.OJ/weifile/taiji.html?e=1"
+        ]
+      },
+      "links": [
+        "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "Inside the malware deployed through NemesIIS",
+      "summary": "NemesIIS exploitation of exposed IIS servers has led to deployment of several payloads, which Threatray investigated and compared. DSHBackdoor is a custom backdoor with a C2 protocol, credential and SSH key collection, and remote deployment over SMB, WinRM and WMI. RustAVKiller sideloads a signed Zoom executable and uses kernel drivers to terminate security processes on hosts where IIS application pools run with local-administrator privileges. TDGate is a Rust backdoor that runs commands through cmd.exe, transfers files and tunnels network traffic. WeaXOR ransomware, labelled Mallox by Bitdefender, shares code with a sample K7 Labs analyzed and includes a routine that zero-fills about 98% of a fixed drive's free space. The report's takeaway is that these payloads share code and infrastructure, so hunting should cover all of them together.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Dshbackdoor",
+        "Rustavkiller",
+        "Tdgate",
+        "Weaxor",
+        "Winrm_tool",
+        "Av-killer",
+        "Remcos_rat",
+        "Targetcompany"
+      ],
+      "software": [
+        "mssql",
+        "Zoom",
+        "ProtonVPN",
+        "Cloudflare"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "iocs": {
+        "domain": [
+          "www.ll0c[.]top",
+          "yk.bjgdgn[.]com",
+          "24357.6skw[.]com",
+          "888317[.]xyz",
+          "123872[.]xyz"
+        ],
+        "url": [
+          "hxxps://github[.]com/threatray/threat-research/tree/main/2026-12-11-NemesIIS"
+        ],
+        "email": [
+          "datahelper[@]cyberfear[.]com"
+        ]
+      },
+      "links": [
+        "https://www.threatray.com/blog/inside-the-malware-deployed-through-nemesiis",
+        "https://github.com/threatray/threat-research/tree/main/2026-12-11-NemesIIS"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-11",
+      "title": "NemesIIS and ARTEX: AI-Speed Attacks on IIS and What MSPs Should Do Now",
+      "summary": "NemesIIS is a critical ASP.NET flaw in .NET Framework (CVE-2026-142748, CVSS 9.8) that attackers began exploiting about 13 hours after Microsoft's December 8 patch. ESET reports a self-spreading worm, NemesIIS Autohunt, that finds internet-facing IIS servers running ASP.NET and exploits them, and Mallox, Weaxor and Sorry ransomware have been deployed through it. AI agent framework ARTEX has joined the attacks, with Bitdefender seeing an ARTEX-style deployment about four hours after the first recorded exploitation. Affected systems include on-premises Exchange, SharePoint, RD Web Access and WSUS, and Windows Server 2012 has no fix. Huntress reports most compromised servers were only probed, while the minority with follow-on activity saw stolen machine keys, web shells and backdoors that survive patching. Defenders should apply the December 8 and December 10 updates with a full reboot, rotate machine keys on exposed servers, and hunt for backdoors.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool",
+        "Iis2bleed_vuln"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 8,
+      "software": [
+        "SharePoint",
+        "OpenAI",
+        "Microsoft 365",
+        "NET Framework",
+        "Cloudflare"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.001",
+          "name": "Account Discovery: Local Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.todyl.com/blog/nemesiis-and-artex-ai-speed-attacks-on-iis-and-what-msps-should-do-now"
+      ]
+    }
   }
 ]

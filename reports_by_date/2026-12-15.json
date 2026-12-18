@@ -2178,5 +2178,511 @@
         "https://flare.io/learn/resources/blog/greek-gsis-cyberattack-stealer-logs/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "NemesIIS in the Hands of ARTEX and the Rise of Agentic Exploitation",
+      "summary": "The NemesIIS campaign exploits a single unauthenticated GET request to achieve remote code execution on ASP.NET applications running on Microsoft IIS. A Chinese-speaking operator using the open-source ARTEX agentic framework planted web shells on 81 U.S. government servers and reached SYSTEM control on 31. A second operator used ARTEX to load fileless implants on 532 servers in 56 countries and steal credentials and data from 23 organizations. Ransomware crews, including Weaxor and a \".sorry\" encryptor, now use the exploit. Defenders should install both December fixes, including the out-of-band fix for CVE-2026-105519, hunt for process chains rather than marker strings, and rotate ASP.NET machine keys and credentials after cleaning compromised hosts.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool",
+        "Weaxor",
+        "Iis2bleed_vuln",
+        "Nmap_tool",
+        "Nuclei_tool",
+        "Sqlmap_tool",
+        "Printspoofer_tool",
+        "Godpotato_tool",
+        "Chisel_tool",
+        "Printnotifypotato_tool",
+        "Coercedpotato_tool",
+        "Impacket_tool",
+        "Dcsync_technique",
+        "Kerberoasting_technique",
+        "Xmrig_miner",
+        "Cobalt_strike_tool",
+        "Edr-killer",
+        "Uacme_tool",
+        "Tcpflood_technique",
+        "Credential_dumping_technique",
+        "Uac_bypass_technique",
+        "Byovd_technique"
+      ],
+      "geo": [
+        "Asia-pacific",
+        "Asia",
+        "Singapore",
+        "Italian",
+        "United states",
+        "Asian",
+        "Iran",
+        "Netherlands",
+        "China",
+        "Americas",
+        "United kingdom"
+      ],
+      "ttp_tactics": 11,
+      "ttp_techniques": 25,
+      "software": [
+        "Etherscan",
+        "NET Framework",
+        "HashiCorp Vault",
+        "EfsPotato",
+        "DeepSeek",
+        "SharePoint",
+        "MySQL",
+        "Cloudflare",
+        "Zoom"
+      ],
+      "algorithms": [
+        "sha1",
+        "sha256"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1596.003",
+          "name": "Search Open Technical Databases: Digital Certificates",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1127.001",
+          "name": "Trusted Developer Utilities Proxy Execution: MSBuild",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1505.004",
+          "name": "Server Software Component: IIS Components",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1548.002",
+          "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1564.001",
+          "name": "Hide Artifacts: Hidden Files and Directories",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1003.006",
+          "name": "OS Credential Dumping: DCSync",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1558.003",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1649",
+          "name": "Steal or Forge Authentication Certificates",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.001",
+          "name": "Archive Collected Data: Archive via Utility",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1498",
+          "name": "Network Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "32265dba6092b3a07215cf747b4b74b5102c71121dbc517b536d1c8a2dc6e067",
+          "2aaa6cc9984ccb8c67847a985a37d8f76ddb5d77591fe21e94350296bac10519",
+          "5291c6505d50e3d5797084929f250adddcc36f926bbe1bcf56af46c3bdae513c",
+          "ff8e50436785427fef9aff7c348a7293cbc820a13714d901e057bd7398b555af",
+          "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
+          "f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79",
+          "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856",
+          "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7",
+          "651c19579d6448c72974c71e595fd5053e633a4fbd2cf03d8f6eb1814c51cc08",
+          "5305d8d3ee9aa4b136662a890c3d9b723d5fd35355badb4a32adb7411425cea1"
+        ],
+        "sha1": [
+          "93b2fbc10a13f1ae7f7d2a7fca187e70ccf5724d"
+        ],
+        "ipv4": [
+          "45.39.198[.]18",
+          "180.71.194[.]241",
+          "38.33.137[.]165",
+          "179.43.175[.]22",
+          "193.143.1[.]163",
+          "192.163.172[.]224",
+          "198.211.104[.]54",
+          "179.43.140[.]215",
+          "144.31.6[.]10",
+          "172.245.80[.]44",
+          "2.57.122[.]129",
+          "198.200.58[.]21",
+          "38.242.137[.]130",
+          "134.255.225[.]217",
+          "129.226.91[.]205",
+          "132.243.175[.]158",
+          "38.76.210[.]37",
+          "23.166.88[.]6"
+        ],
+        "domain": [
+          "relay.coral-86.eu[.]org",
+          "filebin[.]net"
+        ],
+        "url": [
+          "hxxps://filebin[.]net/nemesiis2026/"
+        ]
+      },
+      "detections": [
+        {
+          "id": "ff8b158f-e7f9-5553-9288-7129d8841c56",
+          "title": "IIS Worker Process Spawning Shell via Temporary ASP.NET Compiler",
+          "attack": [
+            "T1190",
+            "T1505.003",
+            "T1059"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/ff8b158f-e7f9-5553-9288-7129d8841c56.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "742c9342-bbfd-5fae-acdf-c36760cee75b",
+          "title": "IIS Worker Process Spawning Argument-less Notepad",
+          "attack": [
+            "T1055",
+            "T1190"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/742c9342-bbfd-5fae-acdf-c36760cee75b.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://cyberxtron.com/resources/blogs/nemesiis-in-the-hands-of-artex-and-the-rise-of-agentic-exploitation-8491"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "NemesIIS in the Wild: What 203 Exposed Open Directories Reveal About CVE-2026-142748 Exploitation",
+      "summary": "NemesIIS (CVE-2026-142748) is a pre-authentication code-injection flaw in classic ASP.NET on IIS, patched by Microsoft on December 8, 2026. Threat actors began staging privilege-escalation tooling in open directories on December 9, with 203 exposed endpoints traced in the data. Operators used a single crafted HTTP request for code execution, then GodPotato or PrintSpoofer to exploit SeImpersonatePrivilege and reach SYSTEM. Two victims returned SYSTEM-level proof in their own traffic, one of them an Indonesian payment server, and a third reached a SYSTEM token without confirmed execution. Defenders should patch internet-facing IIS servers now, isolate unpatchable Windows Server 2012 hosts, and hunt back to December 9 for w3wp.exe child processes and new .aspx files.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Havoc",
+        "Godpotato_tool",
+        "Printspoofer_tool",
+        "Stowaway_tool",
+        "Pypykatz_tool",
+        "Plink_tool",
+        "Credential_dumping_technique",
+        "Mimikatz_tool"
+      ],
+      "geo": [
+        "Japan",
+        "Japanese",
+        "Guangdong",
+        "Indonesian",
+        "Indonesia"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 13,
+      "software": [
+        "Linux",
+        "Tomcat",
+        "MSSQL",
+        "OpenAI",
+        "EfsPotato"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip",
+        "md5"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1003.002",
+          "name": "OS Credential Dumping: Security Account Manager",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+          "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
+          "df15eebcccfcbc6898bf59a61e46dd3098db33cd06da2ff234457cbb9ddc59b5",
+          "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+          "94795fd89366e01bd6ce6471ff27c3782e2e16377a848426cf0b2e6baee9449b"
+        ],
+        "md5": [
+          "1fdb1dd742674d3939f636c3fc4b761f",
+          "108da75de148145b8f056ec0827f1665",
+          "8beb06152c82557dbcf35b581f3d68cf"
+        ],
+        "ipv4": [
+          "91.213.189[.]7",
+          "156.234.100[.]66",
+          "185.233.166[.]156",
+          "5.180.31[.]24",
+          "199.233.217[.]13",
+          "199.233.217[.]23",
+          "147.45.116[.]31",
+          "47.94.191[.]186",
+          "194.165.16[.]156",
+          "178.83.164[.]171",
+          "124.221.46[.]164",
+          "204.0.58[.]187",
+          "201.51.30[.]166",
+          "2.27.5[.]5",
+          "64.20.37[.]252",
+          "221.121.2[.]177"
+        ]
+      },
+      "detections": [
+        {
+          "id": "91246847-9873-52db-bf24-845145eac60e",
+          "title": "Potato Privilege Escalation Tool Execution (GodPotato/PrintSpoofer)",
+          "attack": [
+            "T1134.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-15/91246847-9873-52db-bf24-845145eac60e.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories"
+      ]
+    }
   }
 ]

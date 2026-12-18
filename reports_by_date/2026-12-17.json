@@ -1,0 +1,329 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "FortiWeb CVE-2026-142383 Exploited in the Wild: From Backdoor Admin to Internal Network",
+      "summary": "Attackers are exploiting CVE-2026-142383, a CVSS 9.8 path traversal in the FortiWeb management GUI that lets an unauthenticated attacker act as an administrator. The flaw was disclosed and patched by Fortinet on December 9, and a public proof of concept appeared around December 13. On a honeypot, an exploit request created backdoor administrator accounts that keep working after patching. One intruder logged in with a planted account and, within about two and a half hours, stole the device configuration, recovered stored passwords, and signed in to internal applications. Defenders should upgrade, restrict management access, and remove unknown administrators, then rotate stored credentials and certificates if compromise is suspected.",
+      "completeness": "Low",
+      "software": [
+        "curl"
+      ],
+      "iocs": {
+        "ipv4": [
+          "159.26.103[.]4",
+          "159.26.119[.]4",
+          "5.253.204[.]199",
+          "27.100.38[.]10",
+          "45.76.69[.]213",
+          "194.127.166[.]240",
+          "130.94.122[.]108",
+          "149.102.224[.]170",
+          "176.123.21[.]248",
+          "79.127.186[.]240"
+        ]
+      },
+      "links": [
+        "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+        "https://github.com/pouyadarabi/CVE-2026-142383"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Silent Push Uncovers a Ballet Voting Scheme that Steals Your WhatsApp",
+      "summary": "Pointe Fisher is a WhatsApp account-takeover campaign that uses fake voting pages impersonating a Prague ballet school to trick victims into entering a code that links the attacker's device to their WhatsApp account. The operator registers new domains daily, and Silent Push found Dutch and Portuguese lures aimed at ordinary users, showing that anyone with an active WhatsApp account can be targeted. An exposed Russian-language manual revealed a maintained toolkit that handles the full lifecycle, from logging victims to exposing their contacts and messages. The tactics closely match UAC-0195 (UNC5792), and the two campaigns likely share an operator, with a possible Russian state link not yet confirmed. Defenders should never enter WhatsApp codes on websites, review linked devices, and treat messaging accounts as part of their attack surface.",
+      "completeness": "Low",
+      "threats": [
+        "Ghostpairing_technique",
+        "Cloaking_technique",
+        "Fisher"
+      ],
+      "geo": [
+        "Russia",
+        "Kazakhstan",
+        "Ukrainian",
+        "Dutch",
+        "Russian",
+        "Kyrgyzstan",
+        "Belarus",
+        "Ukrainians",
+        "Ukraine"
+      ],
+      "software": [
+        "WhatsApp"
+      ],
+      "iocs": {
+        "domain": [
+          "childrens-competition-md[.]online",
+          "dance-kids-vote2026[.]xyz"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/pointe-fisher/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Your CI Is Scanning the Internet: Inside the Shellpanel Campaign",
+      "summary": "Shellpanel is a campaign that abuses hijacked GitHub accounts to run an internet scanner inside CI jobs, which report findings to the threat actor rather than stealing CI/CD secrets. In 627 logged scanner runs from 116 live victim repositories, the scanner exploited CVE-2026-41940 in cPanel 1,167 times and collected 195,501 credentials. The operators use malicious workflows, infected build files such as Dockerfiles and Makefiles, and dedicated ghprobe or shellpanel-public-smoke repositories, with runs lasting over five hours. The payload, TOOLKIT v2, is a Go binary carrying a secret detection engine covering 450 secret types. Defenders should check accounts for unexpected repositories and review build files for added scan commands.",
+      "completeness": "High",
+      "threats": [
+        "Shellpanel_tool",
+        "Credential_harvesting_technique",
+        "Smartproxy_tool",
+        "Proxyrack_tool",
+        "Packetstream_tool",
+        "Pyproxy_tool",
+        "Asocks_tool"
+      ],
+      "geo": [
+        "French"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "cPanel",
+        "Metabase",
+        "WordPress",
+        "Joomla",
+        "Drupal",
+        "Laravel",
+        "Django",
+        "Node.js",
+        "MySQL",
+        "SendGrid",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "0deb165601a0118255cc7005933afbaae6b3c3696e22b04105bcbc8c3dd9fe9f"
+        ],
+        "ipv4": [
+          "93.152.221[.]74",
+          "191.217.233[.]4",
+          "91.92.42[.]131"
+        ],
+        "url": [
+          "hxxp://93.152.221[.]74:80/api/dl/$_s",
+          "hxxp://93.152.221[.]74:80",
+          "hxxp://191.217.233[.]4:80/api/dl/$s",
+          "hxxp://191.217.233[.]4:80",
+          "hxxp://93.152.221[.]74:80/api/dl/$s"
+        ]
+      },
+      "links": [
+        "https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "The files are locked, but where did the ransomware go?",
+      "summary": "Panzer is a new ransomware-as-a-service group, first observed in early August 2026, that runs a Tor-based data leak site listing victims from many industries, including a Korean company. It uses double extortion, demanding payment for decryption while threatening to publish stolen data. Affiliates are recruited through the group's own site and Russian-language cybercrime forums, with the group offering 80% of profits to affiliates. The Windows variant reads a config.toml file to set the encrypted file extension and ransom note, defaulting to \".Lock\" if none is present. It encrypts files with ChaCha20, protects per-file keys with RSA-2048, and deletes its own binary after finishing. Because extensions and notes are customizable, defenders should monitor for config file access, ransom note creation, mass file creation and deletion, and batch-file self-deletion, and keep backups isolated and tested.",
+      "completeness": "Low",
+      "threats": [
+        "Panzer_ransomware"
+      ],
+      "geo": [
+        "Korean"
+      ],
+      "algorithms": [
+        "poly1305",
+        "rsa-2048",
+        "chacha20"
+      ],
+      "links": [
+        "https://asec.ahnlab.com/ko/97152/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Traces Left by the NemesIIS Attack on IIS Servers: 7,366 Web Shells, Suspicious w3wp.exe Executions Increase by Up to 31x",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical CVSS 9.8 remote code execution flaw in classic ASP.NET on IIS, exploitable without authentication through a single crafted HTTP request. Microsoft released a security update on December 8, 2026, and public PoC code and self-spreading worm-style malware followed. AhnLab observed a sharp rise in suspicious w3wp.exe child processes after December 10, and 7,366 web shells were collected between December 9 and 16. Honeypot data showed 3,451 attack requests from 77 IPs, with 6.3% attempting command execution for reconnaissance, credential theft, and malware download. Defenders should patch exposed IIS/.NET Framework servers immediately, since patching does not remove existing web shells, and should hunt for w3wp.exe spawning shells and for suspicious files in web and Temporary ASP.NET Files paths.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Process_injection_technique",
+        "Xmrig_miner",
+        "Adaptixc2_tool"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "curl",
+        "ASP.NET",
+        "OpenAI",
+        "Anthropic",
+        "HuggingFace",
+        "Docker",
+        "Kubernetes",
+        "NET Framework",
+        "Microsoft .NET Framework 4.7.2",
+        "Microsoft .NET Framework 4.8",
+        "have more..."
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "ipv4": [
+          "130.12.182[.]25",
+          "85.155.14[.]97",
+          "160.30.50[.]119",
+          "91.92.47[.]16",
+          "143.244.55[.]21",
+          "160.119.71[.]127",
+          "77.239.124[.]139",
+          "160.30.50[.]123",
+          "143.244.55[.]251",
+          "149.104.111[.]71",
+          "149.104.83[.]63",
+          "45.227.254[.]63",
+          "156.246.93[.]111",
+          "45.76.188[.]82",
+          "135.148.169[.]50",
+          "88.198.65[.]106",
+          "187.127.185[.]244",
+          "102.220.160[.]82",
+          "119.17.197[.]60",
+          "1.9.46[.]169",
+          "101.43.45[.]128",
+          "101.43.48[.]195",
+          "101.43.83[.]89",
+          "102.129.138[.]250"
+        ],
+        "domain": [
+          "cdn.updatedebian[.]work"
+        ],
+        "url": [
+          "hxxp://160.119.71[.]127/bins/win.exe”를",
+          "hxxp://77.239.124[.]139:6488/v1/bootstrap”에서",
+          "hxxp://160.30.50[.]123/run.ps1",
+          "hxxp://160.119.71[.]127/bins/win.exe",
+          "hxxp://77.239.124[.]139:6488/v1/bootstrap",
+          "hxxps://cdn.updatedebian[.]work:443/api/v0/vendor/Settings”와",
+          "hxxp://102.220.160[.]82/Nxploited.aspx",
+          "hxxp://119.17.197[.]60/",
+          "hxxp://119.17.197[.]60/?x&p=C",
+          "hxxp://119.17.197[.]60/trace.axd",
+          "hxxp://130.12.182[.]25"
+        ]
+      },
+      "links": [
+        "https://asec.ahnlab.com/ko/97157/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Operation GOLDPAN: Lazarus Mounts a Large-Scale Financial Harvesting Campaign Against 94 Countries and Regions Worldwide",
+      "summary": "Lazarus, tracked as DeceptiveDevelopment or Contagious Interview, runs Operation GOLDPAN, a campaign that uses fake coding interviews and freelance tasks to deliver trojanized projects to developers. QiAnXin's RedDrip Team has tracked more than 2,300 victims across 94 countries and regions, and assesses the infrastructure has run for at least four years. The campaign hides a malicious payload in build configuration files of an AI-generated project, which runs on npm run dev, and it persists by hijacking the npm CLI. Stolen wallet, 2FA and password-manager data feeds a backend that automatically values victim wallets and rates them, so operators can select high-value targets for crypto theft or supply-chain attacks. Defenders can detect it by checking for abnormally sized build configuration files and the listed delivery repositories and marker strings.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Etherhiding_technique"
+      ],
+      "geo": [
+        "Pakistan",
+        "France",
+        "Philippines",
+        "Bangladesh",
+        "United states",
+        "Nigeria",
+        "India",
+        "Canada"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Bitwarden",
+        "SQLite"
+      ],
+      "wallets": [
+        "metamask",
+        "tron"
+      ],
+      "crypto": [
+        "ethereum",
+        "aptos"
+      ],
+      "algorithms": [
+        "xor",
+        "zip",
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "3c9b341d5ce4c6a0ff3e52c108f3d18f14a840a6377b8aafd7417d447c9a38f3",
+          "26f59436d646535ed8910208d9ca4b6feb99ebc0e6ec72df40f598af8b4c64e7",
+          "b76ef23fd565bcb7ccb650333ac6b01907d4e9dea7cc2417683969ceaf077497",
+          "f4b90555a2a83c0bfc04a1bbfffb5a95093c4aec1751d579180e9920bb2e4339",
+          "066c64b5c20fcde63e0acea7b5b0a97b75cf10bae8f19565476d634d4afdd2f9",
+          "f11fb36e4b17567a318fe527c0d8ea0fcea1cfa9a5cd49381bab2abf9913ee81",
+          "31d1661d9633c9bc825c6739814dc568b761e2426e5c5c4154d95bffc28ee6b1",
+          "948f8acaf5783c4ef93c7884d643db248300b05780562a8e0f9668e260bd37b9",
+          "3f6df462b2d0a69d8edce7d2b2d7e41a733b4c1cd7bd1a1aeeb7a082b7b311f3",
+          "d2699a2bfb0ed1bb412d7fd1545924b99eee1efd4abf9fd5a32e94ea741f7ccb",
+          "cfc4c9a9222671481fe84ec1820e753d100bb352d965c59dfa02c3fd801f9ca9",
+          "f4b31f8ad015db7cc14dea088a0b6a910054d0be5f8e883e84c18b1eebeeda7d"
+        ],
+        "md5": [
+          "33ff3edaf55a8e03dcbc7cb40d498a49"
+        ],
+        "domain": [
+          "ideal-krill-19.clerk.accounts[.]dev"
+        ]
+      },
+      "detections": [
+        {
+          "id": "97ff8766-cf29-5e00-827b-6662b9966141",
+          "title": "Node.js Inline Script Spawned by Vite or PostCSS Build Process with Blockchain RPC or Hidden Execution",
+          "attack": [
+            "T1059.007",
+            "T1195.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-17/97ff8766-cf29-5e00-827b-6662b9966141.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://ti.qianxin.com/blog/articles/lazarus--peration-goldpan-en/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Inside the AI deepfake tool that turns your photos into nudes",
+      "summary": "Valantir is a newly advertised underground service on an English-speaking cybercrime forum, operated by someone using the name Manfruity, that offers automated \"undressing\" and face-swapping tools for photos and videos. It can turn a single photo into a sexually explicit video lasting five to seven seconds, using pre-made templates with explicit titles. Its API lets scammers connect the service to their own bots, websites, or mass-scamming tools to generate fake explicit content at scale. Prices start as low as $0.06, and the service accepts only cryptocurrency and requires no valid email to sign up, making users hard to trace. Its age and consent rules are practically unenforceable. Defenders should note that deepfake abuse is cheap and automated, so victims should not pay extortionists and should preserve evidence and report the content.",
+      "completeness": "Low",
+      "threats": [
+        "Valantir_tool"
+      ],
+      "geo": [
+        "American",
+        "Moldova"
+      ],
+      "links": [
+        "https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes"
+      ]
+    }
+  }
+]
