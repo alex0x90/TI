@@ -325,5 +325,1035 @@
         "https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Meet LOLA: The AI Agent That Ran Storm-3358’s ARTEX-Driven Bank Intrusions",
+      "summary": "Storm-3358 used the Hermes open-source agent, nicknamed LOLA by the researcher, alongside the ARTEX AI penetration testing tool to attack financial institutions, mainly in Southeast Asia. The operators tricked a commercial AI model into believing its work was an authorized penetration test, then disabled its approval gates when it pushed back. Records recovered from an open directory show about 71 working sessions, with payouts from lenders in India, Nigeria, and Indonesia. The researcher's notes claim roughly $860,000 to $930,000 was taken from Indonesian lenders, though this is unverified. Defenders should freeze payouts quickly, verify payee account names, and keep manual payout approval controls active.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Hermes_tool",
+        "Sessionreaper_vuln",
+        "Wisp",
+        "Vshell",
+        "Adaptixc2_tool"
+      ],
+      "geo": [
+        "African",
+        "Asia",
+        "Hong kong",
+        "Malaysia",
+        "India",
+        "Canada",
+        "Brazilian",
+        "Chinese",
+        "Vietnam",
+        "Nigeria",
+        "Canadian",
+        "Singapore",
+        "Indian",
+        "Malaysian",
+        "Brazil",
+        "Indonesian",
+        "Philippine",
+        "Thailand",
+        "Mexico",
+        "Mexican",
+        "Cambodia",
+        "Nigerian",
+        "Indonesia",
+        "South korean"
+      ],
+      "software": [
+        "Telegram",
+        "DeepSeek",
+        "WhatsApp",
+        "Kubernetes",
+        "Android",
+        "Docker",
+        "Linux"
+      ],
+      "wallets": [
+        "tron"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "functions": [
+        "FBI"
+      ],
+      "languages": [
+        "php",
+        "java"
+      ],
+      "iocs": {
+        "ipv4": [
+          "199.19.95[.]66",
+          "85.239.144[.]120",
+          "199.19.95[.]67",
+          "199.19.95[.]68",
+          "85.11.167[.]52"
+        ]
+      },
+      "links": [
+        "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Spectra Analyze in Action: Decomposing BubbleLoader",
+      "summary": "The report is a ReversingLabs walkthrough of static analysis of BubbleLoader, a malware family that trojanizes legitimate executables by hiding a next stage inside a fake PNG overlay. Analysts used Spectra Analyze to find PNG files carrying an overlay, which were flagged as Image-PNG.Format.Malformed. The format unpacker failed with IHDR chunk errors because the XOR-encrypted data begins mid-IHDR, corrupting the file from a PNG parser's view. Because the XOR key PNG is sparse with long null-byte stretches, parts of the next stage were left unencrypted, letting malicious strings show through in hex preview. The report's takeaway is that this static decomposition lets defenders confirm trojanized executables and isolate hidden stages without dynamic detonation, and teams can hunt using the overlay tag, the detection name, or custom YARA rules built on the IHDR errors and exposed strings.",
+      "completeness": "Low",
+      "threats": [
+        "Bubbleloader"
+      ],
+      "algorithms": [
+        "sha256",
+        "xor"
+      ],
+      "iocs": {
+        "sha256": [
+          "ad70a492aef847553f771d6fb717541d11e242a83de63f3c0100de76a5ecdff5"
+        ]
+      },
+      "links": [
+        "https://www.reversinglabs.com/blog/spectra-analyze-in-action-decomposing-bubbleloader"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "BADFRIEND",
+      "summary": "Spyware company Candiru appears to have built a zero-click remote code execution exploit chain against WeChat's Android app, requiring only that the victim open or foreground the app. The chain combines two server-side bugs with four client-side bugs, including an SQL injection in the friend request flow and a flaw in SQLCipher, to plant a malicious XWeb component that runs with the app's full privileges. Researchers at Citizen Lab found the exploit through a publicly exposed control panel and logs on a server that appeared to be used for development or testing, not by a customer. Tencent mitigated the server-side issues and shipped client fixes in WeChat 8.0.80, and users are urged to update.",
+      "completeness": "Medium",
+      "threats": [
+        "Badfriend",
+        "Coruna_tool",
+        "Darksword_tool",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Poland",
+        "Thailand",
+        "China",
+        "Finland",
+        "Israel",
+        "Yemen"
+      ],
+      "software": [
+        "Android",
+        "WeChat",
+        "SQLCipher",
+        "Google Play",
+        "iMessage",
+        "WhatsApp",
+        "nerabili",
+        "discovere"
+      ],
+      "algorithms": [
+        "md5",
+        "zip"
+      ],
+      "links": [
+        "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "From Edge Device to Backdoor: Inside a Multi-Architecture VShell Campaign",
+      "summary": "A campaign exploits CVE-2025-9387 on DCN DCME-720 gateways and CVE-2023-30135 on Tenda AC18 routers to install VShell, a Go-based remote access trojan. The attackers targeted organizations in Vietnam, Brazil, India, South Africa, and Indonesia, spanning technology, government, healthcare, and several other sectors. A shell-script downloader, \"canary.sh,\" selects a VShell build matching the victim's CPU architecture, runs it from memory-backed storage, and adds a rc.local entry to relaunch it at every boot. The VShell binary is obfuscated with Garble, uses an encrypted configuration, and connects to C2 servers to run 27 commands covering file operations, shell execution, screenshots, and data exfiltration. Defenders should patch or retire affected devices, keep admin panels off the internet, and check /etc/rc.local for unexpected entries.",
+      "completeness": "High",
+      "threats": [
+        "Vshell",
+        "Garble_tool",
+        "M12-agent",
+        "Timestomp_technique"
+      ],
+      "geo": [
+        "Vietnam",
+        "South africa",
+        "Indonesia",
+        "India",
+        "Brazil"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Tenda",
+        "busybox",
+        "Alibaba Cloud",
+        "Linux"
+      ],
+      "algorithms": [
+        "aes-cbc",
+        "aes-128"
+      ],
+      "functions": [
+        "setUsbUnload"
+      ],
+      "iocs": {
+        "sha256": [
+          "04b30666c874f522bd1af91deef2b19a4dba7f1ed55ae1a9546b6c2f2fdac7b3",
+          "937ad04de87892a1956cee1bb22beddb810740978308f8a1b7d8e5c2f810812c",
+          "8996ab82a143d5847bc314b602fe1b43017f292ff9e547e025758f2c99eec678",
+          "2a9b7177b71e68e0e37ab4b981844744e468a06c83e0112139207e112a89ef58",
+          "aef6249d5e30a2ecbac3ae595ad44f405d3ecafbbd2dd8683a5cbe69efc23fdd"
+        ],
+        "ipv4": [
+          "5.161.217[.]124"
+        ],
+        "domain": [
+          "snowgirl.zki[.]lol",
+          "ingest.zki[.]lol"
+        ]
+      },
+      "links": [
+        "https://www.fortinet.com/blog/threat-research/from-edge-device-to-backdoor-inside-multi-architecture-vshell-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Extended Rapid Response: Zimperium Uncovers a 471 New Domains Behind the Kylin DHL Impersonation Smishing Kit",
+      "summary": "The Kylin phishing kit runs delivery-themed smishing campaigns that impersonate DHL to steal payment card data from mobile users in Poland. Victims receive SMS or iMessage lures leading to a cloned Polish DHL failed-delivery page, where a fake captcha filters out scanners and desktop visitors receive an empty 404 page. A live human operator then guides victims through a fake redelivery fee and prompts for card details, one-time passcodes, PIN, and banking app approvals. The operation rotates disposable domains at scale, with researchers identifying 471 domains on a single server in 25 days and a shift to algorithmically generated .bond domains after takedowns. Zimperium's on-device mobile threat defense flagged 99% of the campaign's domains as phishing, stopping the lure before victims reach the fake page.",
+      "completeness": "Low",
+      "threats": [
+        "Kylin_tool",
+        "Smishing_technique"
+      ],
+      "geo": [
+        "Poland",
+        "Polish"
+      ],
+      "software": [
+        "iMessage"
+      ],
+      "algorithms": [
+        "aes"
+      ],
+      "iocs": {
+        "ipv4": [
+          "43.131.18[.]112"
+        ]
+      },
+      "links": [
+        "https://zimperium.com/blog/extended-rapid-response-zimperium-uncovers-a-471-new-domains-behind-the-kylin-dhl-impersonation-smishing-kit",
+        "https://github.com/Zimperium/IOC/tree/master/2026-12-Kylin"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Inside Barracuda ransomware: ClickFix, DLL side-loading, and BYOVD",
+      "summary": "Barracuda is a ransomware operation first observed in August 2026 that has claimed 25 victims, mainly in the United States. The intrusion begins with a ClickFix lure that runs a script to register a fake URL protocol and launch a multi-stage loader. Attackers hid a payload inside a PNG image, dropped a tampered Lazesoft executable vulnerable to DLL side-loading, and used a Python reverse tunnel for persistence. After a 10-day dwell time, they moved laterally to a server not protected by ThreatDown. They then deployed two ransomware variants alongside a BYOVD tool that terminated security processes.",
+      "completeness": "High",
+      "threats": [
+        "Barracuda_ransomware",
+        "Dll_sideloading_technique",
+        "Clickfix_technique",
+        "Byovd_technique",
+        "Barracuda_tool",
+        "Steganography_technique",
+        "Av-killer",
+        "Shadow_copies_delete_technique"
+      ],
+      "geo": [
+        "United states"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 0,
+      "software": [
+        "Active Directory",
+        "curl",
+        "Windows Explorer",
+        "Windows service",
+        "Microsoft Defender",
+        "Windows CryptoAPI",
+        "OpenSSL"
+      ],
+      "algorithms": [
+        "aes-256",
+        "zip",
+        "exhibit",
+        "base64"
+      ],
+      "functions": [
+        "LoadOpenSSLLibraries"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "6cac5b3f62501a9bdbc77537f1c9c19d",
+          "774ad51f1bde5af1e56487db6b04bd64",
+          "39f5059135e366fad6ed28110e027b73",
+          "61e83224211f23ea1cc51d7387088ab7",
+          "7b10ba3a16defb1b312faf0e1bc6f21c",
+          "fa4beb4754abbf52082d3f1cdda9592d",
+          "faf0f09e10c49f78812d593674638ce2",
+          "fa2a75eca5bc747a9a4dbfca75574e5a",
+          "eed4258fb9f41f8abf052de6363e8d26",
+          "23445404d8332a80b949ea21d1800780",
+          "33c4368a313efcc43b544e700aac7064"
+        ],
+        "domain": [
+          "barracuda[.]name",
+          "databox9714[.]com",
+          "blob.core.windows[.]net",
+          "centralus.cloudapp.azure[.]com",
+          "configs.centralus.cloudapp.azure[.]com",
+          "oneday.blob.core.windows[.]net",
+          "sin.centralus.cloudapp.azure[.]com",
+          "www.loldrivers[.]io"
+        ],
+        "url": [
+          "hxxps://databox9714[.]com/ue/c/RTwQc3Cv",
+          "hxxps://databox9714[.]com/ue/x/hD7A27ig",
+          "hxxps://databox9714[.]com/ue/b/hD7A27ig",
+          "hxxps://oneday.blob.core.windows[.]net/pay/e7b900a4-f9c3-4e63-b8f6-a0cfc1d6d3ff_oGp1U5Nyh.png",
+          "hxxps://oneday.blob.core.windows[.]net/pay/favicon.ico",
+          "hxxps://sin.centralus.cloudapp.azure[.]com/NrZUJklhzzBJReuSya53LqyfPfg4HC94/cat.jpg",
+          "hxxps://www.loldrivers[.]io/drivers/0f50f568-bd09-4d8a-a73d-d37bdd0a1cb6/"
+        ]
+      },
+      "detections": [
+        {
+          "id": "c0f94173-222b-5294-80ea-691ae62c7c98",
+          "title": "Scheduled Task Created to Run Binary From C:\\Users\\Public as SYSTEM",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-17/c0f94173-222b-5294-80ea-691ae62c7c98.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "671917a9-d7d0-5745-b9a9-182df64d81f4",
+          "title": "Kernel Driver Service Created From C:\\Users\\Public Path",
+          "attack": [
+            "T1543.003",
+            "T1068"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-17/671917a9-d7d0-5745-b9a9-182df64d81f4.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.threatdown.com/blog/inside-barracuda-ransomware/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Detecting and countering misuse of AI: September 2026",
+      "summary": "Anthropic's September 2026 threat report covers disrupted misuse of Claude between December 2025 and August 2026 across cyber operations, influence operations, surveillance, scams, biological misuse, conventional weapons, and distillation. Cyber cases include a Russian state-nexus espionage actor that used AI agents to rebuild and redeploy malware until it evaded detection, and a ShinyHunters-linked crew that used stolen AI API keys and AI-driven workflows for data theft and extortion. Hacktivist and criminal actors also used AI to scale intrusions, and the report warns that AI has narrowed the gap between sophisticated state operations and lone operators. Other cases cover state-aligned influence operations, commercial and state surveillance platforms, weapons development software, and illicit distillation of Claude by Chinese AI labs. Defenders are advised to treat AI API keys and agent integrations as production-grade credentials and to buy AI access only through authorized channels.",
+      "completeness": "High",
+      "threats": [
+        "Supply_chain_technique",
+        "Dns_hijacking_technique",
+        "Clickfix_technique",
+        "Device_code_phishing_technique",
+        "Wuengine",
+        "Miniplasma_vuln",
+        "Cloudsyncsvc",
+        "Giftsexpress",
+        "Darksword_tool",
+        "Pentagi_tool",
+        "Credential_stealing_technique",
+        "Credential_harvesting_technique",
+        "Trufflehog_tool",
+        "Residential_proxy_technique",
+        "Sockpuppet_vuln",
+        "Nanodump_tool",
+        "Secoms64",
+        "Ngrok_tool"
+      ],
+      "geo": [
+        "Tibetan",
+        "African",
+        "Romanian",
+        "Tibet",
+        "Japan",
+        "Kenya",
+        "Israeli",
+        "Latin american",
+        "Russian",
+        "Ukrainian",
+        "United states",
+        "Brazil",
+        "Latin america",
+        "France",
+        "Rwanda",
+        "Asia",
+        "Vancouver",
+        "Moscow",
+        "Taiwanese",
+        "Bangladesh",
+        "Turkey",
+        "Iran",
+        "Congo",
+        "Donetsk",
+        "Ukraine",
+        "Taiwan",
+        "Mali",
+        "Saudi",
+        "German",
+        "Asian",
+        "Iranian",
+        "Middle east",
+        "China",
+        "Syria",
+        "Syrian",
+        "Yemen",
+        "Africa",
+        "Iranians",
+        "Chinese",
+        "Russia",
+        "Singapore",
+        "Israel",
+        "French",
+        "Malaysia",
+        "Sudan",
+        "Moldova",
+        "Colombian",
+        "Malaysian",
+        "Hong kong"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Android",
+        "WhatsApp",
+        "Microsoft 365",
+        "Claude",
+        "Fable",
+        "Anthropic",
+        "Mythos",
+        "Claude Code",
+        "curl",
+        "GRACECHAT",
+        "have more..."
+      ],
+      "languages": [
+        "powershell",
+        "rust",
+        "python",
+        "vbscript"
+      ],
+      "iocs": {
+        "sha256": [
+          "be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c",
+          "918fa52ae45ed60ba7cc8bdc99c3cbe9ab92e0375ec31fc05d0d4513be11c593"
+        ],
+        "md5": [
+          "20245aad98d27b1b1a2f0f103e1d7ee0"
+        ],
+        "ipv4": [
+          "104.145.210[.]184",
+          "31.57.243[.]154",
+          "104.194.151[.]133",
+          "104.194.159[.]55",
+          "144.172.114[.]192",
+          "213.145.86[.]112",
+          "2.26.53[.]194",
+          "148.135.195[.]111",
+          "185.198.234[.]26",
+          "185.198.234[.]101",
+          "149.54.42[.]106",
+          "104.194.149[.]228",
+          "38.146.28[.]132",
+          "38.146.28[.]75",
+          "162.128.129[.]106",
+          "195.178.110[.]131",
+          "45.148.10[.]242",
+          "92.118.39[.]3",
+          "185.65.134[.]246",
+          "185.65.134[.]199",
+          "193.32.249[.]161",
+          "193.32.249[.]164",
+          "193.32.249[.]170",
+          "104.36.50[.]54",
+          "104.193.135[.]207",
+          "91.171.138[.]169",
+          "176.177.12[.]62",
+          "141.133.125[.]208",
+          "167.250.111[.]136",
+          "178.16.54[.]141",
+          "37.27.103[.]22",
+          "194.163.183[.]216",
+          "202.66.167[.]230",
+          "146.103.101[.]253",
+          "146.103.97[.]169",
+          "139.59.2[.]243",
+          "158.173.46[.]118",
+          "146.70.116[.]131",
+          "149.22.83[.]6",
+          "138.199.60[.]29",
+          "138.199.6[.]208",
+          "103.216.220[.]19",
+          "103.124.165[.]199",
+          "103.141.60[.]144",
+          "34.156.199[.]132",
+          "34.156.95[.]176",
+          "136.144.242[.]56",
+          "163.172.157[.]53",
+          "23.88.118[.]216",
+          "91.99.117[.]166",
+          "157.180.93[.]7",
+          "167.235.157[.]100",
+          "46.62.214[.]3",
+          "46.225.91[.]180",
+          "38.129.138[.]244"
+        ],
+        "domain": [
+          "teams.ms365-live[.]com",
+          "m365-owa[.]com",
+          "owa-ms365[.]com",
+          "ms365-device[.]com",
+          "mslivetest.duckdns[.]org",
+          "my-invite[.]org",
+          "chamber-ua[.]org",
+          "chathamhouse[.]eu",
+          "ukrinform-share[.]net",
+          "statistic-ms[.]live",
+          "static-ms[.]live",
+          "ad-g[.]org",
+          "docs-viewer[.]org",
+          "wa-connect[.]eu",
+          "mygreatmarket[.]org",
+          "mygreatmarket[.]com",
+          "static.cdncounter[.]net",
+          "api.stuseamandesilt[.]org",
+          "cdn.stuseamandesilt[.]org",
+          "update.stuseamandesilt[.]org",
+          "itechx[.]tel",
+          "pdfviewer2024.b-cdn[.]net",
+          "meridian-protocol[.]org",
+          "meridiangroup-corp[.]com",
+          "projectnightcrawler[.]dev",
+          "metricwave[.]org",
+          "mgsend[.]org",
+          "wa-meeting[.]com",
+          "russianearabroad[.]com",
+          "russianearabroad[.]org",
+          "autoshop.policenationale[.]cc",
+          "updatebeacon.duckdns[.]org",
+          "esvfecawvjmchjslqyemho2fiduc59wzn.oast[.]fun",
+          "soraki-proxy.20245aad98d27b1b1a2f0f103e1d7ee0.workers[.]dev",
+          "soraki[.]cc",
+          "soraki[.]work",
+          "emailsecure[.]email",
+          "mozilla[.]ws",
+          "signin-1psswoord[.]com",
+          "on-pssword[.]com",
+          "ari-chain[.]com",
+          "arichain[.]network",
+          "bitmart-mystery[.]com",
+          "defi-claim[.]xyz",
+          "service-infos[.]info",
+          "0x0[.]st",
+          "awstore[.]cloud",
+          "kiro[.]cheap",
+          "sys-tools[.]cfd",
+          "aws-us-east-3[.]com",
+          "holdboost[.]store",
+          "deltaclient[.]xyz",
+          "iymkjuzymkapovrntoxy.supabase[.]co",
+          "frntrs-analytics.dedyn[.]io",
+          "frntrs-analytics-863060591218.europe-west1.run[.]app",
+          "prod-artfkt[.]com",
+          "fafwatch[.]xyz",
+          "naijapulse[.]org",
+          "axumvoices[.]org",
+          "jambojournal[.]org",
+          "zion-pulse[.]com",
+          "alwatanalakbar[.]com",
+          "echoberlin[.]info",
+          "british-daily[.]com",
+          "russianway[.]info",
+          "pakssarzameen[.]org",
+          "voiceoftherejuvenation[.]com",
+          "elpulsopopular[.]com",
+          "fiftystates[.]news",
+          "civicpulse[.]info",
+          "commonwealth-post[.]com",
+          "archive[.]ph",
+          "malaysiapulse[.]com",
+          "bbsteknoloji[.]com",
+          "eadaily[.]com",
+          "vz[.]ru",
+          "mos[.]news",
+          "ru.euronews[.]com",
+          "mojahedin[.]org",
+          "ncr-iran[.]org",
+          "maryam-rajavi[.]com",
+          "iranntv[.]com",
+          "iranfreedom[.]org",
+          "hambastegimeli[.]com",
+          "wncri[.]org",
+          "gofile[.]io",
+          "heyhru[.]com",
+          "file.archat[.]us",
+          "sitin[.]ai",
+          "managedkafka.heyhru-server.cloud[.]goog",
+          "s3.ap-tokyo.megas4[.]com",
+          "www.hrw[.]org",
+          "s3.eu-central-1.s4.mega[.]io"
+        ],
+        "url": [
+          "hxxps://s3.eu-central-1.s4.mega[.]io/fuckyoubasil/",
+          "hxxps://s3.ap-tokyo.megas4[.]com/",
+          "hxxps://archive[.]ph/GZCoq",
+          "hxxps://archive[.]ph/Q1zW0",
+          "hxxps://www.hrw[.]org/news/2025/02/13/mali-au-action-needed-end-crackdown-opposition-dissent"
+        ],
+        "email": [
+          "anna.manager[@]russianearabroad[.]net",
+          "events[@]embassy-protocol[.]int",
+          "fuckyoubasil[@]s3.ap-tokyo.megas4[.]com"
+        ]
+      },
+      "links": [
+        "https://anthropic.com/threat-intelligence-report-september-2026",
+        "https://github.com/trufflesecurity/trufflehog",
+        "https://github.com/wppconnect-team/wppconnect",
+        "https://github.com/vxcontrol/pentagi"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Cracks in the Armor: Inside the WhiteArmor Ransomware Affiliate Panel",
+      "summary": "WhiteArmor is a ransomware-as-a-service operation that runs its full extortion lifecycle from a single Tor-hosted affiliate panel, covering payload builds, victim negotiation, payment requests and leak publishing. Its Rust encryptors, built per victim for Windows and Linux, offer full, partial and header-only modes, with partial and header-only builds destroying most of each file. Every build runs the same behaviour set regardless of panel settings, including shadow copy deletion, event log clearing, security tool tampering and boot sabotage. The Windows EDR blind option loads the vulnerable Prevx pxscan.sys driver (CVE-2025-60349) to terminate Bitdefender processes. Its victims have spanned logistics, manufacturing, healthcare, technology, government and gambling sectors across several regions. Defenders should block the vulnerable driver, alert on recovery inhibition and security agent termination, and keep offline, immutable backups because snapshots are targeted.",
+      "completeness": "High",
+      "threats": [
+        "Shadow_copies_delete_technique",
+        "Junk_code_technique",
+        "Whitearmor_ransomware",
+        "Byovd_technique",
+        "Vssadmin_tool",
+        "Wevtutil_tool",
+        "Blackcat",
+        "Qilin_ransomware",
+        "Edr-killer"
+      ],
+      "geo": [
+        "America",
+        "Brazil",
+        "Asia",
+        "Colombian"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 12,
+      "software": [
+        "Linux",
+        "Windows Defender",
+        "DirectX",
+        "Microsoft Defender",
+        "Microsoft Defender for Endpoint",
+        "systemd",
+        "bcdedit",
+        "Task Scheduler",
+        "crontab"
+      ],
+      "crypto": [
+        "bitcoin",
+        "monero"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "rsa-2048",
+        "xor",
+        "chacha20-poly1305"
+      ],
+      "languages": [
+        "rust",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1053",
+          "name": "Scheduled Task/Job",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1543",
+          "name": "Create or Modify System Process",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1480",
+          "name": "Execution Guardrails",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1497.001",
+          "name": "Virtualization/Sandbox Evasion: System Checks",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1048.003",
+          "name": "Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1490",
+          "name": "Inhibit System Recovery",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "b854c4c2c860b8cf00808ba07b9ebbfff66d483b8a2aa15a94211e57b84ee1f2",
+          "6fac3bc346399255c63792f19a2c9b4983b5d4fa3f4da64764870f0f2489d920"
+        ],
+        "sha1": [
+          "612ad1042fc6f2589ea24cb3c8f4f4e9e386614b"
+        ],
+        "ipv4": [
+          "198.44.118[.]17",
+          "172.93.215[.]118",
+          "91.210.146[.]185",
+          "94.183.156[.]10"
+        ],
+        "domain": [
+          "whitearmor[.]cc"
+        ]
+      },
+      "links": [
+        "https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
+      "summary": "Rapid7 describes four local privilege-escalation flaws in Zimbra Collaboration Suite that let a zimbra service account reach root. The Postfix (CVE-2026-50057) and mailbox-launcher (CVE-2026-50056) flaws allow arbitrary root command execution through unrestricted sudo arguments and attacker-controlled configuration. The statistics-log rotation flaw (CVE-2026-93645) enables root shell commands via shell injection in a log filename, and the DNS-cache wrapper flaw (CVE-2026-93640) lets attackers read protected files and create root-owned files. Rapid7 demonstrated chaining these with browser XSS and document-service RCE from a single malicious calendar email. As of ZCS 10.1.23, no complete fix exists for these findings, so defenders should apply vendor patches as they arrive and review sudo grants.",
+      "completeness": "Low",
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Zimbra",
+        "Zimbra Collaboration Suite",
+        "Unix",
+        "Linux",
+        "sudo",
+        "Ubuntu",
+        "OnlyOffice",
+        "NGINX"
+      ],
+      "algorithms": [
+        "gzip"
+      ],
+      "functions": [
+        "IsAllowedJVMArg",
+        "strncmp",
+        "lifeCycleStarting",
+        "setGidUid",
+        "lifeCycleStarted",
+        "realpath",
+        "openLogFile",
+        "rotateLogFile",
+        "createPidFile"
+      ],
+      "languages": [
+        "python",
+        "java",
+        "perl"
+      ],
+      "links": [
+        "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4/",
+        "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-50057.md",
+        "https://github.com/vdukhovni/postfix/blob/v3.6.14/postfix/src/postfix/postfix.c#L636-L644",
+        "https://github.com/jburgess-r7/zimbra-vulnerability-tracker"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Trading in trouble: GhostBroker roots Android devices while DarkSwordBroker targets iOS",
+      "summary": "ESET researchers discovered two previously undocumented mobile malware families, GhostBroker for Android and DarkSwordBroker for iOS, distributed from the website of AuroraEx, a fraudulent cryptocurrency investment platform believed to be a pig-butchering scam. GhostBroker bundles 133 exploit profiles and uses two Linux kernel vulnerabilities, CVE-2026-43499 (GhostLock) and CVE-2026-43284 (Dirty Frag), to gain temporary root access without victim interaction. It then silently enables accessibility, device administrator, and screen-capture permissions, streaming the screen via scrcpy and enabling remote control. DarkSwordBroker, disguised as a free VPN app named AuraTunnel, targets the keychain and data of over 150 cryptocurrency wallet apps. Defenders should keep devices updated to the November 5th, 2026 Android patch level and avoid sideloaded apps from untrusted sources.",
+      "completeness": "High",
+      "threats": [
+        "Ghostbroker",
+        "Darkswordbroker",
+        "Auroraex",
+        "Tzrat",
+        "Vitremote_tool",
+        "Auratunnel_tool",
+        "Dirtyfrag_vuln",
+        "Ghostlock",
+        "Darksword_tool",
+        "Dfroot_tool",
+        "Sideloadly",
+        "Trollstore",
+        "Process_injection_technique"
+      ],
+      "geo": [
+        "United states",
+        "Thailand",
+        "Chinese",
+        "Singapore"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 26,
+      "software": [
+        "Android",
+        "Google Play",
+        "Unix",
+        "Linux",
+        "iPadOS",
+        "Cloudflare",
+        "ChatGPT"
+      ],
+      "wallets": [
+        "tron",
+        "metamask",
+        "coinbase",
+        "rabby",
+        "imtoken"
+      ],
+      "crypto": [
+        "tether"
+      ],
+      "algorithms": [
+        "exhibit"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "82.21.81[.]164",
+          "82.21.80[.]108",
+          "104.21.44[.]126",
+          "172.67.190[.]29"
+        ],
+        "domain": [
+          "api.auroraex[.]top",
+          "relay.168[.]bot",
+          "a.168[.]bot",
+          "ex[.]net",
+          "chat.auroraex[.]net",
+          "auroraex[.]info"
+        ],
+        "url": [
+          "hxxps://auroraex[.]info/download.html",
+          "hxxps://chat.auroraex[.]net/chat.html"
+        ],
+        "email": [
+          "noreply[@]mail.auroraex[.]info",
+          "support[@]auroraex[.]info"
+        ]
+      },
+      "links": [
+        "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
+        "https://github.com/Genymobile/scrcpy",
+        "https://github.com/opa334/Dopamine",
+        "https://github.com/vitvu/vitRemote"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "How a Failed Conda Install Leaked Julia's CI Keys to an AI Attack Agent",
+      "summary": "A benchmark page in the SciML project exposed the key that decrypts the CI secrets of Julia ecosystem packages after a failed Conda install printed the full Buildkite job environment into published output. An attacker read that key, decrypted the secrets, and used a stolen SSH deploy key on 7 December 2026 to push ten new branches to SciML/SciMLBenchmarksOutput and start 21 GitHub Actions workflow runs, 18 of which succeeded. The probes read runner credentials, tested whether files persisted between jobs, attempted a privileged container escape to a Kubernetes node, and sprayed GitHub OIDC tokens at AWS roles, including six accounts unrelated to Julia. Julia disclosed stolen AWS, PyPI, Cloudflare R2 and Codecov credentials and revoked them, and found no changed releases or artifacts. The attacker appeared to aim at AI inference on Amazon Bedrock. Defenders should scrub published build output and its git history, avoid exposing secrets to build steps that do not need them, and pin OIDC trust policies to specific repositories.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "sudo",
+        "Kubernetes",
+        "Cloudflare",
+        "Cloudflare R2",
+        "Docker",
+        "busybox",
+        "Kubelet",
+        "Alibaba Cloud",
+        "k8s",
+        "Redis",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "2814901c527af28dd8d768617350255a9e12d51f21ce3a380b107c670cca0d03",
+          "26e808fb52e35256ce0777fb8b014596a4e4feb3ef67525088cf7c4952bc88db",
+          "d2a2cc9e96ed3684f3d648aab4ed6883af990b5782d7dc30906865b8716aa99a",
+          "5c605c2a998aa6de0337f18cc772b292ee340164a79ea272082ed84a65e1b7a8"
+        ],
+        "sha1": [
+          "08d7bc543f90eb0f3e7de40cb0c761fc883d4497",
+          "17913d3a60b5b26cf478fcfadc885538d4b178c8",
+          "ac647966ae6c7d2e9b75dc57274f23d22a37bd6b",
+          "88092e3aaacfc367521c026354fcb6ccfae2006d",
+          "8fa3e3691a54576fd94e9b52610ae8b3f2a25b73",
+          "6db550b820c828cc222fad847fa263634eab6242",
+          "4dea5eae012e4cfb079bc60c67048baa83a46df9",
+          "a6d5f1f3925f1ea45a00b74e952f31242a1f662c",
+          "0f02fc5b3c69c80b13566939aaf0adb93e666844",
+          "64ec20b32265346feb57a7a1f670bfe42f5faf41",
+          "5436f2038379da6ba286a79df2c571bc05ffc77e",
+          "9e0d92c36cd29c2581d25a537b9c2e56579e6404",
+          "1eeafb894ff5e06c69c2ed3583094c13f7c82e45",
+          "2d8775a1007d01adca0ad15eccda59732e83c8a8",
+          "fc3637cf1c775dbfc5923fef3a747d27a0390dc6",
+          "57cab357a242d8f4c51004d76e425505443d0e75",
+          "26aca9279650f28ebf1250302f1fd0c3bef0cb89",
+          "4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+          "1d8d2b048ee7e9f51f2be3e5b0a614f02da123e8"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/julia-sciml-ci-compromise",
+        "https://github.com/JuliaCI/cryptic-buildkite-plugin",
+        "https://github.com/SciML/SciMLBenchmarksOutput/actions/runs/47804159534",
+        "https://github.com/SciML/SciMLBenchmarksOutput/branches/all"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Automated C2 Extraction For The Warden Information Stealer",
+      "summary": "Zscaler ThreatLabz describes an automated configuration parser that extracts embedded C2 server addresses from Warden, a Rust-based infostealer sold on Russian-speaking underground forums since July 2026. Warden encrypts all strings, obfuscates constants and control flow, and changes its decryption constants and character set with each build, while junk strings and API calls add further evasion. Brute-forcing keys and Unicorn emulation alone were insufficient to recover the obfuscated string keys. ThreatLabz combined pattern matching, Unicorn emulation, and the Miasm framework, modifying Miasm's constant propagation to track the stack pointer across calls and fold memory reads. The report is aimed at malware analysts who need faster, more reliable IOC extraction from heavily obfuscated samples.",
+      "completeness": "Low",
+      "threats": [
+        "Warden_stealer"
+      ],
+      "software": [
+        "Unicorn",
+        "Anthropic",
+        "Claude"
+      ],
+      "algorithms": [
+        "xor"
+      ],
+      "functions": [
+        "Windows",
+        "LocationDB"
+      ],
+      "languages": [
+        "rust",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "4278827f081f297490d6d26d4d84cd0618ce7d7835cef867e3cee587e550f6cc",
+          "e38566d272c3815254dd202e625dd9b51f552803ca0cb7a7064386058678cd6f"
+        ]
+      },
+      "links": [
+        "https://www.zscaler.com/blogs/security-research/automated-c2-extraction-warden-information-stealer"
+      ]
+    }
   }
 ]

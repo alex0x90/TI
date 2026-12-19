@@ -2549,5 +2549,380 @@
         "https://www.huntress.com/blog/inside-lorem-ipsum-loader"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Oktos: An Agentic C2 Framework for Post-Exploitation",
+      "summary": "Oktos is a Chinese-developed post-exploitation agentic offensive framework that SOCRadar observed in real-world intrusions. It runs its capabilities as in-memory Beacon Object Files and generates Windows and Linux implants, DLLs, shellcode, webshells, and one-liners. An built-in MCP server lets LLMs such as Claude, GPT, and DeepSeek orchestrate post-exploitation workflows toward operator-defined objectives. Observed campaigns targeted Indonesian payment gateways and more than 60 e-commerce and gambling websites. The report stresses that Oktos intrusions still rely on familiar tradecraft, so defenders should focus on endpoint memory and identity monitoring, least privilege, and removing hardcoded credentials.",
+      "completeness": "Medium",
+      "threats": [
+        "Oktos_tool",
+        "Artex_tool",
+        "Cairn_tool",
+        "Pentagi_tool",
+        "Cyberstrikeai_tool",
+        "Amsi_bypass_technique",
+        "Lolbas_technique",
+        "Bitsadmin_tool",
+        "Clickfix_technique",
+        "Cobalt_strike_tool",
+        "Credential_dumping_technique",
+        "Iox_tool",
+        "Stowaway_tool",
+        "Fscan_tool",
+        "Gogo_tool",
+        "Pillager_tool",
+        "Bossai",
+        "Hermes_tool",
+        "Vshell"
+      ],
+      "geo": [
+        "United states",
+        "Taiwan",
+        "Indonesian",
+        "Hong kong",
+        "China"
+      ],
+      "software": [
+        "Linux",
+        "RabbitMQ",
+        "Claude",
+        "DeepSeek",
+        "macOS",
+        "AntiFox",
+        "Active Directory",
+        "Alibaba Cloud",
+        "Redis",
+        "Event Tracing for Windows",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "murmur3"
+      ],
+      "languages": [
+        "php",
+        "python",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "19931731ea35d1d1b5724e26062aa67ad4ee59ac4242e14c1e7315e70a92ed08",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8",
+          "380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a",
+          "e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d",
+          "d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd",
+          "843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4"
+        ]
+      },
+      "links": [
+        "https://socradar.io/blog/oktos-agentic-c2-framework/",
+        "https://github.com/oritera/Cairn",
+        "https://github.com/1y0n/oktos",
+        "https://github.com/BaaRai/ARTEX"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "The 404 that still calls home – auditing one PolinRider node a month after the wave (Dec 2026)",
+      "summary": "PolinRider is a campaign against software developers, linked by several firms to North Korea, that hides code in project settings files and tampered packages so it runs when a developer builds or opens a project. Its command node address is resolved from Ethereum transaction data, so there is no domain to seize and the attackers can move the server cheaply. A node audited in December 2026 was still live, its retired bootstrap path still triggered beacons after 404 responses, and a /24 block was needed to cover successive server addresses. Of 1,715 bot identifiers recorded in November, only 150 remained five weeks later, while 87% of December's identifiers were new. Defenders should block the /24, rotate credentials on any host that ran the config, and treat a failed fetch as no proof of cleanup.",
+      "completeness": "Low",
+      "threats": [
+        "Polinrider",
+        "Etherhiding_technique",
+        "Beavertail",
+        "Nullreceiver_technique",
+        "Dead_drop_technique",
+        "Clickfix_technique"
+      ],
+      "geo": [
+        "Iran",
+        "North korea"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 5,
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "xor",
+        "base64"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1195.001",
+          "name": "Supply Chain Compromise: Compromise Software Dependencies and Development Tools",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha1": [
+          "1eef0849eda15d87f64e51c73c8442cf3c8bcef3"
+        ],
+        "ipv4": [
+          "95.135.181[.]103",
+          "95.135.181[.]84",
+          "95.135.181[.]151"
+        ]
+      },
+      "links": [
+        "https://amirulcyber.com/2026/12/16/polinrider-node-autopsy/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "n0n Ransomware Explained: AI-Assisted Extortion and Credential-Led Intrusions",
+      "summary": "n0n is a ransomware and data extortion group that first appeared in September 2026 and targets Windows and Linux. It gains access mainly through weak or stolen credentials, including credential stuffing against SSL VPN devices and exposed cloud keys, with no CVE exploitation on record. The group uses a double-extortion model, stealing data and threatening to encrypt or destroy backups, and some intrusions delete data outright without deploying an encryptor. In November 2026 it named JPMorgan Chase, Visa, and Mastercard, all of which tied the incidents to third-party vendors. Its encryptors reuse a hardcoded key per build across victims, and the group used an AI coding agent to help write its scripts. Leak-site claims are unverified, so defenders should validate controls against credential-led attack paths.",
+      "completeness": "High",
+      "threats": [
+        "Winrm_tool",
+        "Shadow_copies_delete_technique",
+        "Residential_proxy_technique",
+        "Vssadmin_tool",
+        "Inc_ransomware",
+        "Rhysida",
+        "Krybit"
+      ],
+      "geo": [
+        "Sweden",
+        "United states",
+        "Asia",
+        "Russia",
+        "Asia-pacific"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 0,
+      "software": [
+        "ChatGPT",
+        "Claude",
+        "Linux",
+        "FortiGate",
+        "MSSQL",
+        "MySQL",
+        "chrome",
+        "OpenSSL"
+      ],
+      "algorithms": [
+        "aes-256-cbc"
+      ],
+      "functions": [
+        "DeleteObjects"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "ipv4": [
+          "185.157.161[.]148",
+          "81.161.239[.]10",
+          "198.13.158[.]143"
+        ],
+        "domain": [
+          "ntpsync[.]io",
+          "n0n-cases[.]net"
+        ]
+      },
+      "links": [
+        "https://www.picussecurity.com/resource/blog/n0n-ransomware-explained-ai-assisted-extortion-and-credential-led-intrusions"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "Hunting Known and Unknown Agentic Offensive Frameworks:A Practical Field Guide",
+      "summary": "Hunt.io's field guide describes how to find agentic offensive frameworks (AOFs) such as ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Strix, and Cairn by their exposed infrastructure. These open-source, dual-use tools are identified through self-signed certificate names, static page titles, default ports, and open directories, which remain stable even as project names change. The report stresses that finding a framework does not prove a compromise, since red teams use the same tools. Its main takeaway for defenders is to hunt durable behavioral traces, such as run directories, skill folders, prompt strings, and LLM wiring, rather than relying on framework names.",
+      "completeness": "Medium",
+      "threats": [
+        "Hexstrike_tool",
+        "Artex_tool",
+        "Cyberstrikeai_tool",
+        "Pentagi_tool",
+        "Strix_tool",
+        "Cairn_tool",
+        "Bugtraceai_tool",
+        "Hermes_tool",
+        "Cobalt_strike_tool",
+        "Strikeagent_tool",
+        "Xalgorix_tool",
+        "Redamon_tool",
+        "Pentestgpt_tool",
+        "Pentestagent_tool",
+        "Nuclei_tool",
+        "Chisel_tool"
+      ],
+      "geo": [
+        "Germany",
+        "South korean",
+        "China",
+        "Korean"
+      ],
+      "software": [
+        "Starlink",
+        "FortiGate",
+        "FastAPI",
+        "nginx",
+        "Cloudflare",
+        "Node.js",
+        "Docker",
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "iocs": {
+        "sha1": [
+          "7ffedec311f851f3b529900a7c840a90fb89456e"
+        ],
+        "ipv4": [
+          "1.14.104[.]208",
+          "162.14.70[.]222",
+          "114.132.167[.]206",
+          "203.160.52[.]236",
+          "8.138.176[.]115",
+          "123.207.241[.]22",
+          "118.178.231[.]189",
+          "101.133.146[.]52",
+          "188.166.181[.]202",
+          "185.135.80[.]216",
+          "45.152.66[.]96",
+          "8.166.128[.]186",
+          "107.172.32[.]149",
+          "1.24.215[.]8",
+          "134.122.204[.]223",
+          "152.53.210[.]160",
+          "142.93.66[.]25",
+          "213.202.230[.]191",
+          "82.29.53[.]133",
+          "51.79.89[.]198",
+          "139.99.77[.]8",
+          "64.90.20[.]143",
+          "192.154.96[.]246",
+          "49.12.176[.]185",
+          "107.174.250[.]54",
+          "104.37.184[.]54",
+          "45.153.34[.]235",
+          "169.58.233[.]110",
+          "178.83.181[.]248",
+          "5.181.158[.]8",
+          "172.247.228[.]252",
+          "120.26.249[.]79",
+          "165.154.65[.]156",
+          "43.133.37[.]33",
+          "117.72.64[.]231",
+          "185.28.119[.]18",
+          "20.55.130[.]57",
+          "137.184.85[.]26",
+          "164.68.119[.]160",
+          "45.76.36[.]128",
+          "158.101.44[.]102",
+          "43.167.12[.]173",
+          "120.46.86[.]195",
+          "206.119.104[.]149",
+          "5.199.174[.]80",
+          "95.182.116[.]23",
+          "45.64.52[.]55",
+          "185.87.121[.]140",
+          "34.246.47[.]137",
+          "100.23.141[.]98",
+          "54.200.78[.]55",
+          "54.190.184[.]253",
+          "44.236.59[.]109",
+          "159.89.251[.]97",
+          "45.86.61[.]62",
+          "49.247.40[.]106",
+          "23.227.202[.]3",
+          "46.161.7[.]206",
+          "46.161.7[.]198",
+          "162.35.103[.]16",
+          "82.157.168[.]37",
+          "134.185.80[.]140",
+          "85.222.194[.]6",
+          "43.108.100[.]241",
+          "149.104.29[.]149",
+          "154.8.155[.]90",
+          "8.148.13[.]135",
+          "106.55.135[.]46",
+          "77.90.185[.]232",
+          "45.142.193[.]132",
+          "83.171.248[.]168",
+          "64.111.92[.]149",
+          "84.12.111[.]225",
+          "47.108.78[.]110",
+          "49.233.165[.]198",
+          "45.192.98[.]15",
+          "114.66.23[.]111",
+          "121.196.234[.]58",
+          "103.73.161[.]151",
+          "38.76.169[.]207",
+          "45.207.210[.]148",
+          "154.12.94[.]197",
+          "42.193.21[.]176",
+          "173.212.244[.]40",
+          "45.152.66[.]145",
+          "156.238.123[.]214",
+          "172.252.172[.]33",
+          "102.211.232[.]143",
+          "107.148.38[.]7",
+          "31.57.128[.]190",
+          "172.86.113[.]82",
+          "203.25.119[.]71"
+        ]
+      },
+      "links": [
+        "https://hunt.io/blog/hunting-ai-offensive-frameworks",
+        "https://github.com/BugTraceAI/BugTraceAI",
+        "https://github.com/vxcontrol/pentagi",
+        "https://github.com/AIPentest/CyberStrikeAI"
+      ]
+    }
   }
 ]

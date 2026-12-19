@@ -1,0 +1,954 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "CryRaster: A Four-Stage npm Attack That Drops a Windows RAT",
+      "summary": "CryRaster is a four-stage npm attack that hides a Windows installer inside an 86 MB SVG logo, published across three packages (raster-svg, raster-decode, raster-run) by a newly created account. The installer is an Electron app with a fake Microsoft code-signing certificate, and it obtains per-host decryption keys from the attacker's server before loading the next stage. The final payload is a remote access trojan that steals browser passwords, Discord accounts and cryptocurrency wallets and can stream the screen, webcam and microphone. SafeDep identified it as the Advanced build of CryBound, a remote access trojan sold as a service. Impact was small at the time of reporting, but defenders should remove the packages and treat any host that ran the installer or launcher as compromised.",
+      "completeness": "High",
+      "threats": [
+        "Cryraster",
+        "Crybound",
+        "Crytunnel_tool",
+        "Xagent",
+        "Supply_chain_technique",
+        "Steganography_technique"
+      ],
+      "geo": [
+        "Russian",
+        "Brazil"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Windows installer",
+        "Electron",
+        "Discord",
+        "brotli",
+        "openssl",
+        "Node.js",
+        "Linux",
+        "qemu",
+        "curl",
+        "Cloudflare",
+        "have more..."
+      ],
+      "wallets": [
+        "exodus_wallet",
+        "bitcoincore",
+        "electrum",
+        "trezor"
+      ],
+      "crypto": [
+        "ethereum",
+        "monero"
+      ],
+      "algorithms": [
+        "xor",
+        "hmac",
+        "aes-gcm",
+        "ed25519",
+        "aes-256-gcm",
+        "base64",
+        "sha256"
+      ],
+      "functions": [
+        "JavaScript"
+      ],
+      "languages": [
+        "javascript",
+        "powershell",
+        "python",
+        "java"
+      ],
+      "iocs": {
+        "sha256": [
+          "35a7f15a14d9b3898a24ae8662f648050e60ed14abf9d8e5eb07b4e6c1e677a5",
+          "2d453e6bb605a42dd8e96265b57b20033a08f623ae81a0c1ccab0dd973e91b2f",
+          "5550e0862b85a329c07a7011506aa2bf46fb7bf641f68ac66b971ff92a458c97",
+          "b5517a2213d4ea9095011717025bf6e6c75976887bb07428e08f4ad896f729c2",
+          "08028c9f9b93be24124569b325d4c63aa22f49b0e1fd4eecbdab57c012874d66",
+          "1ec69ff66addfeea9f59e602e8bd16c90175505996e52e7feebbef9239c5bf82",
+          "8c98e2473b551bd169d9348818c84375415d0373352b7baf549e31fe7201abd8",
+          "5713f05de876d75384eb51c41dfbecaa65725582d89d96e8b878ecb5f8194227",
+          "f796f77d41fe7c2f07e6fcc1ffedd492870733c803ece66b16dfb59bc8113de6",
+          "9ad082d9e788f6d7870c72f45e64b789a0e44423927ee6a7a04838bc06fec13d",
+          "89c82948859923d17747ff8f6104dfb6add4596995ff6882d403d46f6a7648c9",
+          "260d30a876963024d3a0a481b354ca6d9dac002515dbefed5087160111d39153",
+          "b281406876c7d90d97b6ee19ba812d7a7a6f184207ff50b26ee8ca0e5173c4c1",
+          "27c9fbf820ef5ce042eea3d5a06c7ec63b3a92b93b4762a71f84f599788680a2",
+          "2d0f3b843af70d8a8e9a52bd6fbc98c25d7a4130702d04974ea85fc501c98dcb"
+        ],
+        "md5": [
+          "09b7c60c84c24472572e8d00990194c8"
+        ],
+        "domain": [
+          "breakingxz[.]lat",
+          "artxz[.]lat",
+          "crybound[.]pw",
+          "crycry[.]lat"
+        ],
+        "url": [
+          "hxxps://breakingxz[.]lat/xd",
+          "hxxps://artxz[.]lat",
+          "hxxps://breakingxz[.]lat",
+          "hxxps://breakingxz[.]lat/in/checkin",
+          "hxxps://breakingxz[.]lat/in/blob",
+          "hxxps://artxz[.]lat/c2/register/",
+          "hxxps://artxz[.]lat/c2/commands/",
+          "hxxps://breakingxz[.]lat/c2/sender/"
+        ],
+        "email": [
+          "zenite.bondes_4q[@]icloud[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "fbf4b8fb-56fb-547c-aff6-65a3e51cb513",
+          "title": "advapi32.dll Dropped in User Windows Caches Folder",
+          "attack": [
+            "T1574.001",
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-18/fbf4b8fb-56fb-547c-aff6-65a3e51cb513.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+        "https://github.com/ViniciusZanonato/crybound-cti"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Iranian espionage campaign uses fake Atlantic Council and CBS News pages to stage macOS and Windows backdoors",
+      "summary": "The RandApp campaign is an Iranian-linked espionage cluster that uses lookalike Atlantic Council meeting portals and CBS News guest-invitation pages to deliver macOS and Windows backdoors. The macOS backdoor, DotNetAgent, is built with .NET NativeAOT and persists as a LaunchAgent disguised as an update checker. The lure pages use a fake Cloudflare check that tricks visitors into pasting a Terminal or Run-box command. The campaign appears to target think-tank fellows, former officials and outside foreign-policy experts, though no victims have been identified. Defenders should treat meeting or guest-booking pages that ask users to paste commands as malicious, and watch for the LaunchAgent and scheduled task persistence.",
+      "completeness": "High",
+      "threats": [
+        "Dotnetagent",
+        "Launchagents_tool",
+        "Dll_sideloading_technique",
+        "Clickfix_technique",
+        "Spear-phishing_technique"
+      ],
+      "geo": [
+        "Iranian",
+        "Israeli",
+        "Iran"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 18,
+      "software": [
+        "macOS",
+        "Cloudflare",
+        "NativeAOT",
+        "Firefox",
+        "curl",
+        "Chrome",
+        "Windows scheduled task",
+        "Task Scheduler",
+        "WinHTTP",
+        "Gatekeeper",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "xor"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1008",
+          "name": "Fallback Channels",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1566.002",
+          "name": "Phishing: Spearphishing Link",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1546.015",
+          "name": "Event Triggered Execution: Component Object Model Hijacking",
+          "tactics": [
+            "Privilege Escalation",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1543.001",
+          "name": "Create or Modify System Process: Launch Agent",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.001",
+          "name": "Stage Capabilities: Upload Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1222.002",
+          "name": "File and Directory Permissions Modification: Linux and Mac Permissions",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1684.001",
+          "name": "Social Engineering: Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "8a21ce8b7448f7fae8e1a4122b581d1c0f91952f32c3c83a313fe9123b139930",
+          "afa276e9e3539bf0ba3f946b837fff9013911693b70be4da7118b92f08c7e357",
+          "49ae6615e50973ea7775182aa821fa662cf60de79eebb18c6555d93b90040180",
+          "a10f2262f00dbabd45ef9c0646537175515b4a11abd6bcb919bca59d1c2bcd3e",
+          "224e1ac4867f1639dbe6c002aab0bf34d6a997fc4dffb020d362dcf85618176a",
+          "29b0b72430d0acdce3e367b80fed4e7b5bc22608aba64fbba071997c3c48f14e",
+          "4fea302b4c2c150aa42e2779d15c2101501d0748a5c934d3db225ffd91f320db",
+          "493b20635496708c38c68b2d923fca8816235f7a818d1d81506112515cd2d68e",
+          "27c6ce5b3dc4ebda91a54c067542bca3e030572f440dda9a0f28141fa43581e5",
+          "a161b00ecc60e4c53924921336d394f2fc44b2f8f5929738b3015e420ab0b03b",
+          "e1b8f23f390256f5e162c99a579c871cf2d215d932943fe4096e60c9e200a21f",
+          "27413dc144e9440717b59f5bd97d973addfb2a82ea6850067bd9f7a04a5bf4c5"
+        ],
+        "ipv4": [
+          "89.117.0[.]134",
+          "194.0.206[.]18",
+          "95.164.93[.]127",
+          "77.239.120[.]155",
+          "185.53.179[.]146"
+        ],
+        "domain": [
+          "cbsnews[.]date",
+          "politicsurvey[.]com",
+          "meet.atlanticcouncil[.]co",
+          "apoliticsurvey[.]com",
+          "bpoliticsurvey[.]com",
+          "cpoliticsurvey[.]com",
+          "dpoliticsurvey[.]com",
+          "politicrand[.]org",
+          "apoliticrand[.]org",
+          "bpoliticrand[.]org",
+          "cpoliticrand[.]org",
+          "dpoliticrand[.]org",
+          "meet.atlanticcouncil[.]live"
+        ],
+        "url": [
+          "hxxps://meet.atlanticcouncil[.]co/RandApp",
+          "hxxps://meet.atlanticcouncil[.]co:7443/isvfied/",
+          "hxxps://meet.atlanticcouncil[.]co:3443/calendar",
+          "hxxps://meet.atlanticcouncil[.]live:7443/setvfied/mac",
+          "hxxps://meet.atlanticcouncil[.]co:7443/setvfied/mac",
+          "hxxps://cbsnews[.]date/tgv/RandApp",
+          "hxxps://cbsnews[.]date/communication/Guest-Invitation-Form/getverification",
+          "hxxps://politicsurvey[.]com/scf/api/relay/",
+          "hxxps://politicsurvey[.]com/scf/api/dtf/",
+          "hxxps://politicsurvey[.]com/scf/api/ut_cf/",
+          "hxxps://politicsurvey[.]com/scf/api/str/",
+          "hxxps://politicrand[.]org/scf/api/relay/pi",
+          "hxxps://cbsnews[.]date/tgv/file2.t",
+          "hxxps://cbsnews[.]date/tgv/umpdc.b",
+          "hxxps://cbsnews[.]date/tgv/comdll.b",
+          "hxxps://politicrand[.]org/scf/api/relay/",
+          "hxxps://politicrand[.]org/scf/api/str/",
+          "hxxps://politicrand[.]org/scf/api/dtf/",
+          "hxxps://politicrand[.]org/scf/api/ut_cf/",
+          "hxxps://politicrand[.]org/vfffv/setvfied/win",
+          "hxxps://meet.atlanticcouncil[.]live/wsmsvc.b",
+          "hxxps://meet.atlanticcouncil[.]live/file2.t",
+          "hxxps://meet.atlanticcouncil[.]live/aa.b",
+          "hxxps://meet.atlanticcouncil[.]live/comdll.b",
+          "hxxps://meet.atlanticcouncil[.]live/setvfied/win"
+        ]
+      },
+      "links": [
+        "https://www.iru.com/blog/randapp-iranian-espionage-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Technical analysis of the November 2026 security incident",
+      "summary": "A threat actor obtained a stolen GitHub CLI OAuth token from a 1Password developer, who had been targeted by a fraudulent job interview, and used it to clone internal repositories starting November 17, 2026. The actor found hard-coded and workflow-exposed secrets, then rewrote a CI workflow on an unprotected branch to print encoded secrets to logs, which exposed GitHub App private keys. Using a misconfigured tag rule, the actor pushed a malicious release that 1Password's pipeline deployed to production, where it exported user records and file-reference metadata from the US environment. Encrypted vault contents and the keys protecting them were not accessed, according to 1Password. Defenders should note that tag protection rules must restrict release tags, that branch protection should cover all branches that can access secrets, and that encoded secrets can evade log masking.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 16,
+      "software": [
+        "1Password",
+        "Linux",
+        "Kubernetes",
+        "curl",
+        "Okta"
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1588.007",
+          "name": "Obtain Capabilities: Artificial Intelligence",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.006",
+          "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1087.004",
+          "name": "Account Discovery: Cloud Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1526",
+          "name": "Cloud Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1619",
+          "name": "Cloud Storage Object Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1213.003",
+          "name": "Data from Information Repositories: Code Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1213.006",
+          "name": "Data from Information Repositories: Databases",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1560.002",
+          "name": "Archive Collected Data: Archive via Library",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1074.002",
+          "name": "Data Staged: Remote Data Staging",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1677",
+          "name": "Poisoned Pipeline Execution",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1072",
+          "name": "Software Deployment Tools",
+          "tactics": [
+            "Execution",
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1610",
+          "name": "Deploy Container",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "md5": [
+          "46531b76d4d69e9c86d481cf71fa4933",
+          "0149f47eabf9a20d0893e2a44e5a6323"
+        ],
+        "ipv4": [
+          "45.155.39[.]82"
+        ]
+      },
+      "links": [
+        "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
+        "https://gist.github.com/Chick3nman/09bac0775e6393468c2925c1e1363d5c"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "LawfulRAT malware allows hackers to secretly control your Mac",
+      "summary": "LawfulRAT is a new macOS remote access trojan that bundles a powerful stealer, according to Jamf's analysis. Attackers distribute it through fake installers such as a spoofed TradingView app, and the malware bypasses Gatekeeper because it is unsigned and not notarized. Once installed, it uses three redundant persistence methods, with a component that restores the others if removed. Operators can take live remote control, open hidden desktops and browsers, capture keystrokes, screenshots, webcam and microphone, and swap cryptocurrency addresses on the clipboard. Defenders should avoid installers that require Gatekeeper bypass steps and be wary of fake system password prompts.",
+      "completeness": "Medium",
+      "threats": [
+        "Lawfulrat",
+        "Typosquatting_technique",
+        "Clickfix_technique",
+        "Launchagents_tool"
+      ],
+      "geo": [
+        "Italian"
+      ],
+      "software": [
+        "TradingView",
+        "macOS",
+        "Gatekeeper",
+        "Chromium",
+        "Chrome",
+        "Microsoft Edge",
+        "Opera",
+        "Opera GX",
+        "1Password",
+        "Bitwarden",
+        "have more..."
+      ],
+      "wallets": [
+        "trezor",
+        "electrum",
+        "bitcoincore",
+        "wassabi",
+        "daedalus",
+        "zcash",
+        "metamask"
+      ],
+      "crypto": [
+        "monero",
+        "dogecoin",
+        "litecoin",
+        "ethereum"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "domain": [
+          "serevantaitalio[.]pro",
+          "support.ministryofsound2026[.]digital"
+        ]
+      },
+      "links": [
+        "https://moonlock.com/lawfulrat-malware-controls-macs"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "North Korean TraderTraitor Operated Fictitious Company CITA Lab to Target Blockchain and Cryptocurrency Company DevOps Employees",
+      "summary": "North Korean TraderTraitor actors ran a fictitious company, CITA Lab, to target DevOps employees at blockchain and cryptocurrency companies. The actors posed as recruiters on job sites and social platforms such as LinkedIn and Maimai, offering fraudulent employment. Targets were asked to clone and run a repository containing malware as part of a skills test or code review. The malware allowed the actors to steal credentials, escalate privileges, and exfiltrate cryptocurrency holdings. The FBI notified affected companies after the campaign's infrastructure was taken offline, and it recommends verifying recruiters independently and never running code from recruitment tests on company devices.",
+      "completeness": "Low",
+      "geo": [
+        "Chinese",
+        "North korean"
+      ],
+      "software": [
+        "Telegram",
+        "WhatsApp"
+      ],
+      "iocs": {
+        "domain": [
+          "git.citalab[.]com",
+          "git.citalab[.]net"
+        ]
+      },
+      "links": [
+        "https://www.ic3.gov/PSA/2026/PSA261217"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "A new Rekoobe variant seen in the wild",
+      "summary": "Kaspersky GERT found a new variant of Rekoobe, a Linux backdoor derived from the open-source Tiny SHell, during an incident response engagement. The malware waits for an attacker to connect on a configured port, then provides a shell and file upload and download over an encrypted channel. It hides its XOR-encoded configuration, spoofs its process name and arguments, disables core dumps, and changes its SELinux context. Kaspersky attributes Rekoobe to APT31, though other actors may use the open-source code. Defenders should use the provided YARA rule to scan running processes and extract configurations, rather than relying on process names or open ports alone.",
+      "completeness": "Low",
+      "threats": [
+        "Rekoobe_rootkit",
+        "Tiny_shell",
+        "Syslogk_rootkit"
+      ],
+      "ttp_tactics": 5,
+      "ttp_techniques": 10,
+      "software": [
+        "Linux",
+        "SELinux",
+        "systemd",
+        "Unix"
+      ],
+      "algorithms": [
+        "xor",
+        "hmac",
+        "aes-128",
+        "sha1",
+        "aes",
+        "hmac-sha1"
+      ],
+      "functions": [
+        "getopt",
+        "readlink",
+        "execvp",
+        "getrlimit",
+        "setrlimit",
+        "fork",
+        "setsid",
+        "syscall",
+        "unshare",
+        "mount",
+        "have more..."
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1036.011",
+          "name": "Masquerading: Overwrite Process Arguments",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.011",
+          "name": "Hide Artifacts: Ignore Process Interrupts",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.013",
+          "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1690",
+          "name": "Prevent Command History Logging",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1573.001",
+          "name": "Encrypted Channel: Symmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha1": [
+          "b1862e1f31e79fa2388da314f50146761e3a7b64",
+          "95cac022787ff610c593d4cf5f903e49f3e4d1da",
+          "284e8a0b6b8d5bd7fd657fbe011137914ec1fb61",
+          "517a4f1c197b1c757df23a57b85562dd07e13d4e",
+          "3f6f9c376c6049131374aaaf2518c91db28501a8",
+          "a7a1b6191ca1c39111bc6381e2c9003d38918bcf",
+          "86ac9177d8cd0bd02b4a3b010a528c8f4db9d586",
+          "254fb4f4ebb48d779dad37c672e26a6b9a67bbf8",
+          "ebb9f634ae7fec9b4627b7d33479ea802454e661",
+          "2c659f552f54428dc6bc8c7212741e897344b7a0",
+          "6f01cd49c559ff36f86ddb79d1833f591f81c9ea"
+        ],
+        "md5": [
+          "2e10ed8b541a705934f4c70e18b2a840",
+          "6e1e4094c9ac41f589625f590f3f2d1b",
+          "120003feb248a00cf323b661786aa587",
+          "a23e0bbca9fbbdf7ef89e2601138cfea",
+          "629cf77e0f29841d2e2ef9d093e8ec30",
+          "b6101b08f4014c30b18ae99d7ecff542",
+          "bbb7236bbf57c2ccfab767fe1107fe15"
+        ],
+        "ipv4": [
+          "194.233.171[.]63",
+          "172.105.131[.]142",
+          "95.179.148[.]90"
+        ]
+      },
+      "links": [
+        "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "WA Extractor and WA Sync: Inside a large-scale WhatsApp account-theft operation in Asia Pacific",
+      "summary": "Acronis TRU documents a WhatsApp account-theft operation targeting small and medium businesses in Asia-Pacific, mainly Southeast Asia, and still active. Victims are lured by a fake business document sent over WhatsApp, which installs a rogue ManageEngine Endpoint Central agent that reports to an attacker-run server, with no exploit required beyond a repeatedly displayed UAC prompt. A human operator uses tools such as WA Extractor and WA Sync to copy WhatsApp Web sessions, browser cookies and saved passwords, then reuse those sessions to take over accounts and send fake invoices. The latest WA Sync build automates the path from stolen archive to working account and runs at every startup. TRU assesses with moderate confidence that one operator or small team uses tools from two developers, and the activity is unattributed. Defenders should audit RMM agents, and remediation must remove the rogue agent, not just log out sessions.",
+      "completeness": "Medium",
+      "threats": [
+        "Uac_bypass_technique",
+        "Shadow_copies_delete_technique",
+        "Panda_workshop",
+        "Rathat",
+        "Residential_proxy_technique",
+        "Winos",
+        "Meshcentral_tool",
+        "Poisonx",
+        "Go-stealer",
+        "Blackcat"
+      ],
+      "geo": [
+        "Hong kong",
+        "China",
+        "Asian",
+        "Singapore",
+        "Malaysia",
+        "Indonesian",
+        "Asia-pacific",
+        "Philippines",
+        "Asia pacific",
+        "Asia",
+        "Chinese"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "WhatsApp",
+        "twitter",
+        "Alibaba Cloud",
+        "curl",
+        "Windows Update client",
+        "Chrome",
+        "Microsoft Store",
+        "Visual Studio",
+        "Android"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "powershell",
+        "python",
+        "vbscript"
+      ],
+      "iocs": {
+        "sha256": [
+          "4eaaea27a076ba8f92880cc6c89b753509a073106c3965549757cada6816b01d",
+          "c2b475b3b64f77e0be44e9468d01e31459957747d24bdba72fbc51e4093d19fa",
+          "e1638416c33a00f0a0870996ac03dde9acd109102cfecdfb02653b7116e749ef",
+          "098235da1c52adddfa082f62767de1ff92325dd12d9a7c9fa3f6dbc293b9adaf",
+          "4a76cbee0983b8cfecc7997a767708f17b8120c8c085ea8604065996cdc96844",
+          "3a1f030342d86371ddc4bfe6ff7477d8b8c8005190cfe49dd64354f0d6f8a00c",
+          "b9a33cb7e35498b23718e32e21750461f6ce7a06c018eea736227b86d0ee8c40",
+          "bfd694cb640cf26b0f40abd7cccd3fe22439b9061c1cca982c06cbc0262725ff",
+          "d3a84d988e8765b75ddd5bbb69fe641deded4c2d3d618f12ae2b6bc748051c58",
+          "422dc3cc753e74423c5a50cde5804153c08c7c9bc91dc9cd45935e139b4fa0db",
+          "071a24bc30b545f853eea480ac49a50eb3a9b08a2769009bff682239b74d74a9",
+          "1cc2570f88dc4a5d2ac7f131b383efb385534b02fd91bb0313e1f6d05d7e7a45",
+          "f21499bc0e9a00d00e7083597b84877e004b909a03d32277121b0d7831197358",
+          "95770d2301a9dd1ed115caa38021736abc9618e05ccf7105c814167a5bfa7f4c",
+          "9e7bb35da966325eba5ff8d7d672dae40fd541b0d82533ee34854f0c13f767f2",
+          "449b259cc42e47caad44f266149fe0bf3108e63209a91dfe8d6e12ff3daa495c"
+        ],
+        "ipv4": [
+          "143.92.40[.]187",
+          "143.92.40[.]224",
+          "192.229.81[.]189",
+          "182.16.109[.]18",
+          "216.118.251[.]2",
+          "103.203.48[.]26",
+          "119.42.146[.]46",
+          "111.68.6[.]142",
+          "103.70.77[.]22",
+          "207.57.188[.]168",
+          "134.122.173[.]212",
+          "137.220.205[.]159"
+        ],
+        "domain": [
+          "12shu20.oss-cn-hongkong.aliyuncs[.]com",
+          "qwwweeeqq.oss-ap-southeast-3.aliyuncs[.]com",
+          "zpalmd178-1431217372.cos.ap-jakarta.myqcloud[.]com",
+          "xxkren.hkg.bcebos[.]com",
+          "poiucx.eu[.]cc",
+          "qeshdud.eu[.]cc",
+          "ahalud.eu[.]cc",
+          "nmzkyap.eu[.]cc",
+          "dow-world[.]com",
+          "fc.haoyunlai1688[.]com",
+          "xz.haoyunlai1688[.]com",
+          "qqq.gooddowning[.]com",
+          "whatsapp.esgo[.]top"
+        ]
+      },
+      "links": [
+        "https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "A Different Type of Pest Control: Squashing Everyday Cybercrime",
+      "summary": "Huntress describes \"Everyday Pests,\" low-effort but frequent tactics that often precede serious intrusions, with about 70% of its SOC's active intrusions starting with an attacker logging in through a VPN. The three highlighted pests are exposed edge devices such as VPNs and RDP, ClickFix fake CAPTCHA or error prompts that trick users into pasting malicious commands, and malicious email attachments, where PDFs were the most common type in 2025 reports. Attackers exploit exposed services through guessed, reused, or stolen passwords, and one case involved a SonicWall VPN vulnerability leading to Akira ransomware. Nearly 99% of ClickFix detections in 2026 were high severity. The report's main advice is to add MFA, restrict the Windows Run dialog, use EDR and SIEM, and train staff to spot lures early.",
+      "completeness": "Low",
+      "threats": [
+        "Clickfix_technique",
+        "Akira_ransomware"
+      ],
+      "software": [
+        "SonicWall",
+        "Docker",
+        "Microsoft 365"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "links": [
+        "https://www.huntress.com/blog/tragic-quadrant-everyday-pests"
+      ]
+    }
+  }
+]
