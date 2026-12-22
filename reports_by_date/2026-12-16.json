@@ -2924,5 +2924,357 @@
         "https://github.com/AIPentest/CyberStrikeAI"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "PyGhost: A ghost in python311.zip",
+      "summary": "PyGhost is a remote access trojan delivered through a VHDX disk image disguised as a confidential partnership teaser for an oil-refining project. Opening the disk runs a genuine, signed Python 3.11 runtime, which loads malicious files hidden inside its standard-library zip via the sitecustomize hook. The installer shows a decoy PDF, then persists through a scheduled task named Update under a folder styled to look like OneDrive, and ejects the disk image. The agent checks in with a Cloudflare Workers server every minute and can run PowerShell, cmd and Python commands, self-update, and install a hidden ScreenConnect remote-desktop client. It also scores its host for virtual-machine and sandbox signs and can uninstall itself if the server rejects it. Defenders should watch for pythonw.exe in the OneDrive StandaloneUpdater path, the Update task, and sitecustomize.pyc inside user-writable python3*.zip files.",
+      "completeness": "High",
+      "threats": [
+        "Pyghost_tool",
+        "Screenconnect_tool",
+        "Dead_drop_technique"
+      ],
+      "geo": [
+        "America"
+      ],
+      "software": [
+        "Claude",
+        "Opus 5",
+        "Claude Code",
+        "Cloudflare",
+        "Microsoft Edge",
+        "Chrome",
+        "Microsoft OneDrive",
+        "Task Scheduler",
+        "Windows service"
+      ],
+      "algorithms": [
+        "zip",
+        "xor",
+        "sha256"
+      ],
+      "languages": [
+        "python",
+        "powershell"
+      ],
+      "ttps": [
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1219",
+          "name": "Remote Access Tools",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1497",
+          "name": "Virtualization/Sandbox Evasion",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "a489dcbcf43c941fe50d2f0de1c59548e0637d9deb5d3b14b3862717587eb3ea",
+          "7bfe2e1a1730089e2092fd83dc37cae767353df7c49f8ee8ac05d3f8c210973a",
+          "0dbf409001f12b946d6c6fab3e65ad09c346993245983720341eef7fa2e3f861",
+          "260468eee769085bba00756d66bcf550ddb9df888d2ff10501b2e541408e5903",
+          "6216ee313e3f0b9dc834f47e8ca1271f5b5c5e4e46dcabdfc798805ddd1f92df",
+          "0dd984e3007ca3b28da349813e397d6e7368c79cf8022067659daaae02996e84",
+          "1fffc697c80a546e379325fa5a776af51c75efbb897b227732a60035a1553e67",
+          "976beabaad4b6e312a93b2bc95d19cabee8c0e3ef1fa55b9520f0d0f6af3ca3e"
+        ],
+        "domain": [
+          "programmingupdates3[.]to",
+          "pt-relay.himatinoorcikiw.workers[.]dev"
+        ],
+        "url": [
+          "hxxps://pt-relay.himatinoorcikiw.workers[.]dev/api/heartbeat"
+        ]
+      },
+      "detections": [
+        {
+          "id": "94cad7fc-f078-5809-944a-d27cac0a9314",
+          "title": "Python Runtime Executed from Fake OneDrive StandaloneUpdater Folder",
+          "attack": [
+            "T1036.005",
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-16/94cad7fc-f078-5809-944a-d27cac0a9314.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://rogueauthority.org/vhdx-investment-brief-python-sitecustomize-pyghost-rat"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-16",
+      "title": "No honour among cryptojackers: How a macOS cryptojacking operation targeted a rival deployment",
+      "summary": "A macOS cryptojacking incident was uncovered by WithSecure after Amazon GuardDuty flagged cryptocurrency-related DNS activity on an internet-exposed EC2 Mac build runner. The host was likely compromised through a Screen Sharing pre-authentication RCE, CVE-2026-65400, which Apple patched in August 2026. Two toolsets were delivered through the exposed service: a downloader called navi, which failed to stage its payload, and a later mining installer. The installer removed rival miners, redirected a competitor's Monero payouts to its own wallet, overwrote root's SSH keys and shell startup hooks, and installed XMRig. Defenders should patch promptly and manage exposure of internet-facing Screen Sharing services.",
+      "completeness": "Medium",
+      "threats": [
+        "Xmrig_miner",
+        "Navi",
+        "Adaptixc2_tool",
+        "C3pool"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 22,
+      "software": [
+        "macOS",
+        "GuardDuty",
+        "Cloudflare",
+        "sudo",
+        "trycloudflare",
+        "Unix",
+        "Gatekeeper"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "MakeUniqueName"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1543.004",
+          "name": "Create or Modify System Process: Launch Daemon",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1546.004",
+          "name": "Event Triggered Execution: Unix Shell Configuration Modification",
+          "tactics": [
+            "Privilege Escalation",
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1053.003",
+          "name": "Scheduled Task/Job: Cron",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1037.002",
+          "name": "Boot or Logon Initialization Scripts: Login Hook",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1098.004",
+          "name": "Account Manipulation: SSH Authorized Keys",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1548.003",
+          "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.011",
+          "name": "Masquerading: Overwrite Process Arguments",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.001",
+          "name": "Hide Artifacts: Hidden Files and Directories",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1553.001",
+          "name": "Subvert Trust Controls: Gatekeeper Bypass",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1496.001",
+          "name": "Resource Hijacking: Compute Hijacking",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "07a3c030c36fb8108523c89699dab5fd49349b2623ba04d28de2b637b917a27f",
+          "799e7e52a7a6133a9ba7694b6c6270a1ba659525b36ec18ae338f7c7c5bba717",
+          "e106873229b65d1e82b265ffd0ebefcc90f42783796b441dadfdc25fad428baa",
+          "275bd9ee96960af69439d587b3fa8d5134404584fac3a384a6fd0d29e2cab269",
+          "35cf55e1b278476a658f2c66734068c923ac8b5ea30cb03c6d71f9bb37f88ff2",
+          "16d93be0ad2b59712ec89ef04666882916d6816c71ab34304b2c5ecc1195afad",
+          "df6de6cfab8d9046418e135ad96adbb5d56e2960a7d796902926ff6ebb2380ea",
+          "a21cc564e1984cd9cb0610a129215a59f6637f0604622a2b8dbcd8b5adc8c59c",
+          "1b5588a44b40d6fc57d9cc065d19e90b8022b86a1260fa59e6ba6283dcafd613",
+          "1e22d4764c61dd2885285c924082df8c2c247adb6620e1479d90bc7411a94104",
+          "c722f60e9a1cdf550ecb6b8e978330b21eb0a636a91c5f4303d6ed01b4752673",
+          "6aba4558ae98f6d52a086061d46d226cc64fddc941d365d0aca3af1a0ee191f0",
+          "72fd64f87a8564969df22bedc7c2e36e46776b3ad6bc4d2014f4b8029599ac5a"
+        ],
+        "ipv4": [
+          "185.182.9[.]153",
+          "57.129.119[.]218"
+        ],
+        "domain": [
+          "auto.c3pool[.]org",
+          "thomson-cartoons-researcher-nested.trycloudflare[.]com",
+          "donate.ssl.xmrig[.]com",
+          "tailcat[.]dev"
+        ]
+      },
+      "links": [
+        "https://www.withsecure.com/en/resources-hub/w-labs/macos-cryptojacking-via-screensharing-rce/"
+      ]
+    }
   }
 ]

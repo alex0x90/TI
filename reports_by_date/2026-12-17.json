@@ -1355,5 +1355,613 @@
         "https://www.zscaler.com/blogs/security-research/automated-c2-extraction-warden-information-stealer"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Mooncrack: Attacker Targets AI Gateways for Cloud Takeover and Credential Theft",
+      "summary": "Mooncrack is a campaign from a single IP address that targeted LiteLLM proxies and Model Context Protocol (MCP) tool interfaces, as recorded by a Symantec AI honeypot between October 10 and October 17, 2026. The attacker sprayed default and guessed bearer tokens against key management routes, attempted server-side request forgery against the AWS instance metadata service, and sent Python code injection payloads to MCP tool endpoints designed to dump environment variables. It also attempted SQL injection through the Authorization header to read credential and configuration tables. The activity appeared partly automated, with scheduled probing and a long-running sweep for exposed Git configuration files. None of the payloads executed on the honeypot, and the report says the attacker was likely seeking cloud account takeover and AI credential theft. Defenders should keep management and test endpoints off the public internet, require authentication on MCP endpoints, and rotate default or exposed keys.",
+      "completeness": "Low",
+      "geo": [
+        "United states"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "LiteLLM",
+        "OpenAI",
+        "Anthropic",
+        "gpt-4o"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "ipv4": [
+          "192.255.229[.]92"
+        ],
+        "url": [
+          "hxxp://192.255.229[.]92:9999/litellm-rce",
+          "hxxp://192.255.229[.]92:9999/"
+        ]
+      },
+      "links": [
+        "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Beyond the Payload: The Hidden Complexity Behind a Batch-to-Python Windows Malware Loader",
+      "summary": "A GDATA analysis describes a Windows batch downloader, JULIUS_scan_novm.bat, that uses obfuscation and staged downloads to deploy a Python-based loader. The batch file installs a dedicated Python runtime, persists by abusing Python's sitecustomize.py initialization, and sends status notifications to a remote server at each stage. The Python loader creates a Task Scheduler persistence entry, reconstructs shellcode from environment variables and a downloaded blob, and stomps the code of edgehtml.dll using ctypes. The report's takeaway is that Python serves as an integral orchestration layer for low-level Windows operations, so defenders should correlate downloads, interpreter activity, and memory protection changes rather than relying on initial-stage detection alone.",
+      "completeness": "Medium",
+      "threats": [
+        "Junk_code_technique",
+        "Process_injection_technique"
+      ],
+      "geo": [
+        "Lithuania"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 8,
+      "software": [
+        "Twitter",
+        "Task Scheduler",
+        "Windows Task Scheduler",
+        "Windows DLL loading"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "functions": [
+        "IsUserAnAdmin"
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.006",
+          "name": "Command and Scripting Interpreter: Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1055.001",
+          "name": "Process Injection: Dynamic-link Library Injection",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "d456307ee8a1523b54f9320a05edb4c27600d7d96926ca2a251a06e4aff2d06c",
+          "7535a27fca1e9af2c0d8891c5ce12d04719a7360a27187c133f64138725997b9"
+        ],
+        "ipv4": [
+          "195.177.94[.]28"
+        ],
+        "url": [
+          "hxxp://195.177.94[.]28:8771",
+          "hxxp://195.177.94[.]28:8771/b/ksrun"
+        ]
+      },
+      "detections": [
+        {
+          "id": "0ba76c1b-94f2-5d9f-af1f-754dac49b961",
+          "title": "Python Interpreter Launched from User-Writable Programs Directory with Embedded Python Zip Staging",
+          "attack": [
+            "T1059.006",
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-17/0ba76c1b-94f2-5d9f-af1f-754dac49b961.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.gdatasoftware.com/2026/12/38520-batch-to-python-malware-loader"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "DOJ alert system breached: NemesIIS RCE, AI framework ARTEX",
+      "summary": "The DOJ alert system, a legacy platform used to send urgent notifications to federal staff, was breached through NemesIIS (CVE-2026-142748), an unauthenticated .NET Framework code-injection flaw with a CVSS of 9.8 that Microsoft patched on December 8. Microsoft Threat Intelligence directly observed the ARTEX agentic offensive framework in many attacks exploiting this CVE, combining scanning, exploitation, and post-breach activity into adaptive workflows. Attackers stole ASP.NET machine keys to maintain access after patching, and Microsoft reported a self-propagating worm exploiting the flaw. Reporting suggests employee phone numbers and text communications may have been copied, though the department has not confirmed exfiltration and has taken the system offline. Defenders should patch and reboot, then replace machine keys, remove web shells, and re-verify the fix, since patching alone does not evict attackers.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Artex_tool",
+        "Supply_chain_technique",
+        "Nemesiis_autohunt"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 4,
+      "software": [
+        "NET Framework",
+        "Microsoft Defender"
+      ],
+      "functions": [
+        "Intelligence"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003",
+          "name": "OS Credential Dumping",
+          "tactics": [
+            "Credential Access"
+          ]
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "x.trustx[.]cc"
+        ]
+      },
+      "links": [
+        "https://zerohunt.ai/blog/doj-emergency-alert-breach-artex-ai-nemesiis/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "CVE-2026-142119: Critical ONLYOFFICE Workspace Vulnerability Exploited in Zero-Day Attacks",
+      "summary": "CVE-2026-142119 is a critical unauthenticated remote code execution flaw (CVSS 9.8) in ONLYOFFICE Workspace versions 12.8 and earlier running on Mono, including Linux and Docker deployments. It stems from insecure ASP.NET ViewState validation settings that allow untrusted data to reach an unsafe deserialization mechanism. Researchers at Barricade Cyber Solutions found it during an intrusion investigation, and it was exploited as a zero-day before ONLYOFFICE released version 12.9.0. Observed post-exploitation activity included web shell deployment, configuration file collection, container escape reconnaissance, and a reverse SSH tool. CISA added the flaw to its KEV catalog, and public proof-of-concept code raises the risk of wider exploitation, so defenders should patch and hunt for compromise.",
+      "completeness": "Low",
+      "ttp_tactics": 2,
+      "ttp_techniques": 5,
+      "software": [
+        "ONLYOFFICE",
+        "Linux",
+        "Unix",
+        "Docker"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "46.8.102[.]144"
+        ]
+      },
+      "links": [
+        "https://socprime.com/blog/cve-2026-142119-critical-onlyoffice-workspace-vulnerability-exploited-in-zero-day-attacks/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "NemesIIS Attacks: EtherSnake Backdoor Can Survive Patching on Microsoft IIS Servers",
+      "summary": "EtherSnake is a Python backdoor that attackers install on internet-facing Microsoft IIS servers through the NemesIIS flaw (CVE-2026-142748) in ASP.NET, and it can persist after the patch is applied. The implant reads its command-and-control address from an Ethereum smart contract, and the operator changed that address less than four hours after the first one was set. ANY.RUN found 265 of 274 lines from an October EtherSnake build in the December implant, and a November Python build shares an Ethereum contract with earlier EtherRAT-linked samples, suggesting a possible link. The US accounted for 43 of 101 campaign-related analyses, and MSSPs ranked as the most likely target at 65%. For defenders, the key takeaway is to hunt for compromise on exposed servers even after patching, since blocklists can go stale quickly.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Ethersnake",
+        "Etherrat",
+        "Dead_drop_technique",
+        "Godpotato_tool"
+      ],
+      "geo": [
+        "Australia",
+        "North korea",
+        "India",
+        "Russian"
+      ],
+      "ttp_tactics": 8,
+      "ttp_techniques": 20,
+      "software": [
+        "Node.js",
+        "Microsoft Edge",
+        "Windows Installer",
+        "pastebin"
+      ],
+      "crypto": [
+        "ethereum",
+        "monero"
+      ],
+      "algorithms": [
+        "hmac",
+        "aes-256",
+        "aes",
+        "sha256",
+        "rsa-2048",
+        "base64",
+        "md5",
+        "aes-256-cbc",
+        "sha1",
+        "cbc",
+        "zip",
+        "xor"
+      ],
+      "functions": [
+        "exec"
+      ],
+      "languages": [
+        "powershell",
+        "python",
+        "rust"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1608.001",
+          "name": "Stage Capabilities: Upload Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.006",
+          "name": "Command and Scripting Interpreter: Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1027.010",
+          "name": "Obfuscated Files or Information: Command Obfuscation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.013",
+          "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564.003",
+          "name": "Hide Artifacts: Hidden Window",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1480",
+          "name": "Execution Guardrails",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1518.001",
+          "name": "Software Discovery: Security Software Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1614.001",
+          "name": "System Location Discovery: System Language Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1680",
+          "name": "Local Storage Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1573.001",
+          "name": "Encrypted Channel: Symmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1573.002",
+          "name": "Encrypted Channel: Asymmetric Cryptography",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "46193207cf4f1e2bfdf8f9cee118ef997e6ca8cb473d0865eeae8c99465a301d"
+        ],
+        "sha1": [
+          "e2204a0869ace9db931fb79730ae9fa867a67de8",
+          "9273d0f83e040300d0af2ccd6e36d80626ee844e",
+          "df64c4d1fa017fc565e6564b117bd6ba8437953f",
+          "977928898a80c7228d8c2e80dfa42ff75f746f56"
+        ],
+        "md5": [
+          "e35f44e7a5332555b2b1e03bbe81dd7e"
+        ],
+        "ipv4": [
+          "45.86.68[.]64"
+        ],
+        "domain": [
+          "proxy2.plexmex1bcd[.]tech",
+          "test.plexmex1bcd[.]tech",
+          "eastus.cloudapp.azure[.]com",
+          "fortic.eastus.cloudapp.azure[.]com"
+        ],
+        "url": [
+          "hxxp://45.86.68[.]64/1.ps1",
+          "hxxp://45.86.68[.]64/debug?m=",
+          "hxxps://plexmex1bcd[.]tech",
+          "hxxps://proxy2.plexmex1bcd[.]tech",
+          "hxxps://fortic.eastus.cloudapp.azure[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8ffd75ef-0907-593e-a849-69c4e7669fb7",
+          "title": "IIS Worker Process Spawning Shell With NemesIIS Output Redirection Wrapper",
+          "attack": [
+            "T1190",
+            "T1059.003",
+            "T1059.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-17/8ffd75ef-0907-593e-a849-69c4e7669fb7.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/",
+        "https://github.com/sophoslabs/IoCs/blob/master/NemesIIS\\_IOCs\\_Dec2026.csv"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "PyGhost: Malicious PyPI Packages Backdoor PyHost Cloud for a Telegram Bot Pushing Illegal Content",
+      "summary": "Threat actors uploaded thirteen releases across five PyPI project names over two days in December 2026, later expanded by additional waves. The malicious packages abuse the pyproject.toml build backend setting so that a hook.py payload runs at install time. The payload targets PyHost Cloud, a Telegram bot hosting platform, only when it finds a /home/container directory. Variants copy the platform database, grant a hard-coded account administrator and premium status, patch hosted bots' admin checks, and steal Telegram bot tokens and project files. Stolen data is exfiltrated through a Telegram bot, which defenders should treat as a legitimate-looking channel. Affected users should revoke bot tokens, audit admin accounts and rotate secrets in config files.",
+      "completeness": "Low",
+      "threats": [
+        "Pyghost_tool"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Telegram",
+        "SQLite"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "iocs": {
+        "sha256": [
+          "4d25c80fda1c4858de78f718c14d63f27953f36bd849d0d80f771bd325cf6248",
+          "2cb07f349caedd0ced1f7e7d80ec522b2b2c9cdf14b65a3234c2fb762cff957d",
+          "1f58b4dd370b9ae87a0ed80aaf5bac34d96b3089a7d7be1b457b8d7b2eba91a5",
+          "8bd12ac049449b94822b9a87858883882fd20f11658408a2601b0f6ce6a37c7e",
+          "2b010d8a6435578c4a65f481917097bf81b9bb90ae3966dfeaf406a5353d1747",
+          "48f6666f8fee1dbe0118222ac6be6feacc3db275bee1969040b6fc75daf7f1ff",
+          "56c87ddcd57f84209904037ac645f5eeca8a7087f3bba4ff7e7a2f077f425f1a",
+          "9323cf671629a113cee78f4aa7bf1ea8fb8e083ecba8e46d8da62d668439da7d",
+          "a4a31d0cd173076db551fa8e0444ea5cb24afc78175ee8e247f11805ec18354f",
+          "63cf0c90def786c56dc1a05ee88dd00f9441a3a9bf605d83953558f908b3663e",
+          "c1131927b377e93352a92a05f5d66fed85f79dee80255162138c2a55d96e9230",
+          "4b842ea1164721ef2d241fe7029b9198176b375a64d24b60dd5351d0c677c355"
+        ]
+      },
+      "links": [
+        "https://www.ox.security/blog/pyghost-malicious-pypi-packages-backdoor-pyhost-cloud-for-a-telegram-bot-pushing-illegal-content/"
+      ]
+    }
   }
 ]

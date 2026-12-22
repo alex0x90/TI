@@ -2009,5 +2009,29 @@
         "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-13",
+      "title": "BranchHop ClickFix kit",
+      "summary": "BranchHop is a WordPress injection that abuses the platform's script loader to register a tag under the handle custom-inject, loading a ClickFix bootstrap from a rotating pool of controller domains. The controller domains and paths change over time, but the handle, query string pattern and path length stay recognizable. Some infected sites use an inline script that decodes a list of URLs into window[.]us and falls back to the next address on failure, while others pass a literal URL array. Once loaded, the bootstrap sets a storage guard, masks the page with an opacity animation, and requests fingerprint and host-data stages. Defenders should inspect page source for these tags and scripts, and also check caching plugin attributes such as data-src, since those plugins can rewrite them.",
+      "completeness": "Low",
+      "threats": [
+        "Branchhop_tool",
+        "Clickfix_technique"
+      ],
+      "software": [
+        "WordPress",
+        "nginx",
+        "Cloudflare",
+        "curl"
+      ],
+      "languages": [
+        "php"
+      ],
+      "links": [
+        "https://ohey.ca/threats/clickfix/branchhop/"
+      ]
+    }
   }
 ]

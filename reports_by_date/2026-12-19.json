@@ -1,0 +1,514 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "The NemesIIS case that wasn’t: how a hands-on intruder hid among the exploiters",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Pyrat",
+        "Godpotato_tool",
+        "Printspoofer_tool",
+        "Zoho_assist_tool",
+        "Gpotato_tool"
+      ],
+      "software": [
+        "Linux",
+        "NET Framework",
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "WordPress",
+        "curl",
+        "Windows authentication",
+        "Microsoft Teams",
+        "Microsoft Edge",
+        "QEMU",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "python",
+        "vbscript",
+        "java",
+        "powershell",
+        "javascript"
+      ],
+      "links": [
+        "https://www.sophos.com/en-us/blog/the-nemesiis-case-that-wasnt"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "axios: North Korea hid a backdoor in JavaScript's most-used web library",
+      "summary": "The axios npm package, a widely used JavaScript HTTP library, was compromised on 31 March 2026 by UNC1069, a financially motivated North Korea-nexus group according to Google. The attacker hijacked the lead maintainer's long-lived publishing token and released two malicious versions that kept the axios code unchanged but added a new dependency, plain-crypto-js. Its install script ran automatically, downloaded a cross-platform remote-access trojan called WAVESHAPER.V2, and then deleted its installer. Because projects commonly accept newer versions by default, any fresh installation during the short compromise window received the malicious code. Defenders should use exact-version lockfiles, consider disabling install scripts and delaying adoption of brand-new versions, and rebuild and rotate secrets on any machine that installed affected versions.",
+      "completeness": "Low",
+      "threats": [
+        "Plain-crypto-js_tool"
+      ],
+      "geo": [
+        "North korea"
+      ],
+      "software": [
+        "macOS",
+        "Linux"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "links": [
+        "https://www.deepinstinct.com/blog/axios-north-korea-npm-backdoor"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "Three checkout card skimmers still live on 402 stores",
+      "summary": "Three separate web skimmer crews, KghRtc, CompatSkim and ChatSDK, planted card-stealing scripts on retail, ticketing, accessibility and furniture checkout pages in late 2026. The crews poisoned shared vendor files, such as RenCommerce's jQuery file and SeatEngine's shared script, so one edit reached hundreds of stores at once. KghRtc and ChatSDK move stolen cards over WebRTC data channels, which helps them avoid standard web logs, while CompatSkim uses ordinary encrypted HTTPS posts. Twelve SeatEngine comedy clubs were hit by two skimmers on the same checkout page. After major vendors cleaned up between 15 and 18 December, 402 storefronts still served live skimmers on 19 December, and 39 of 40 ChatSDK backend servers remained online.",
+      "completeness": "High",
+      "threats": [
+        "Kghrtc",
+        "Compatskim",
+        "Chatsdk",
+        "Payhijack",
+        "Webrtc_technique"
+      ],
+      "geo": [
+        "Latin american",
+        "Azerbaijan",
+        "Australian",
+        "America",
+        "Canada",
+        "Suriname",
+        "Colombian",
+        "Quebec",
+        "California"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "WebRTC",
+        "PaperCut",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "rsa-2048",
+        "sha256",
+        "aes-256-gcm",
+        "pbkdf2",
+        "base64"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a",
+          "b5c153a9be8ccb933438c19f07f60dd3bba3863fabbcedea3311f2df004874b5",
+          "e0a00d93e4d6d4ad8d41409b6fb89c00d036c54b6e7e7f6512d4a25143a2d7c4",
+          "fc3656547694e1fbb1580df735a76d647a707a5e78a92a710b00948519dc869a",
+          "783477261dcd4b59331094c85832e66974b02773cd8ef424d50a6ffe42e16070",
+          "97bb2cdbc0a777806e883822052a492fb44ad136099383a02aaa8c1539d9a017",
+          "855025da93a6704d21b943894a68ae595dfb640d7978fe75b1f2d48686433fb3",
+          "499c65e3945c961d2b51f77a27d9982d192d545f6cc3761b9519359c7ef5f793",
+          "ef10f1816f048383cc3323fac5cb258df395109608930ba25797285698ca09e3",
+          "02877b57289c6ed63fc9076c6a5581f0c7731b2f0502c2065652eedd2dc39a19",
+          "43aa2a9d41d73178d049a120a138e6e27502924bbff6ee081cf92ae2de06c674",
+          "90be9537969da123a97987dad4d814883c0356ed2bbe50c527100f2f15d87565",
+          "a3161e4737dbf0fc576cec1d4d69e74309b7a62ef7cbd50e353a274f1be2376f",
+          "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+          "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0",
+          "ed47082fe6203ab144a75ce7b06b6123457bb7e9aa85918fc78599715f5e89a4",
+          "c96423e1cf2b1296e27ee61685f16154839366bdbf9b973cb090892b314633d2",
+          "72818fd00f8b027e4b541783285a9f9823863d3e0cdfdbf2c07135d540edbd0c"
+        ],
+        "md5": [
+          "f89b033a6264cd37cd7bd7f0c67a807e"
+        ],
+        "ipv4": [
+          "89.116.246[.]4",
+          "187.52.42[.]27",
+          "187.52.42[.]25",
+          "104.234.172[.]128",
+          "104.234.172[.]198",
+          "204.194.49[.]175",
+          "204.194.50[.]215",
+          "204.194.51[.]216",
+          "107.149.55[.]159",
+          "107.149.55[.]134",
+          "89.117.172[.]130",
+          "89.116.171[.]109",
+          "89.117.134[.]66",
+          "89.116.44[.]80",
+          "89.116.171[.]223",
+          "89.117.172[.]15",
+          "187.52.42[.]14",
+          "80.78.19[.]173",
+          "107.149.55[.]130",
+          "50.115.46[.]54",
+          "23.167.252[.]79"
+        ],
+        "domain": [
+          "breezechat.nonoviraa.workers[.]dev",
+          "fk.meroovano.workers[.]dev",
+          "us.mohid[.]co",
+          "pay-relay.wordpressadmin001.workers[.]dev",
+          "pay.pay-cloud[.]online",
+          "awscloud[.]live",
+          "jquerycloud[.]ink",
+          "www.aco.com[.]au",
+          "vevor.vevorcdn[.]site",
+          "cdn.loweclick[.]com",
+          "donorprefect[.]net",
+          "seatengine.newrefcl[.]com",
+          "www.topadi[.]com",
+          "cdnjs[.]ink",
+          "oss-nodejs[.]site",
+          "heliumcomedy.heliumcomedy[.]site",
+          "eticket[.]gt",
+          "cdn.jsdelivr[.]net",
+          "anthorpic.workers[.]dev",
+          "posterburner.jscdn[.]shop",
+          "woodworkerssource.jscdn[.]shop",
+          "limitedfares.lepointdevente[.]site",
+          "heliumcomedy.okokde28jjm.workers[.]dev",
+          "bigbullmarketing[.]com",
+          "northbridgeads[.]com",
+          "www.gilisu[.]com",
+          "www.zjxwqa[.]com",
+          "www.xzwqen[.]com",
+          "www.taruke[.]com",
+          "www.qzmxui[.]com",
+          "www.wqxzom[.]com",
+          "libgyjka[.]top",
+          "hgnklghtu[.]top",
+          "liveghotbfg[.]top",
+          "kghbghjg[.]xyz",
+          "img.amoneg[.]com",
+          "cdn-vevor[.]top",
+          "cdn-etix[.]shop",
+          "tomcat-cloud[.]online",
+          "ticketnet[.]site",
+          "staticjs[.]online",
+          "gstatic-cloud[.]online"
+        ]
+      },
+      "links": [
+        "https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "Fake Claude Desktop security update delivers Cobalt Strike through a signed Python sideloader",
+      "summary": "A fake Claude Desktop security update email, sent through a delegated SendGrid account abused from coastapp[.]com, leads to a cloned download page at amthorpic[.]com that serves an ISO from a Cloudflare R2 bucket. The ISO bundles a legitimate signed pythonw.exe renamed Claude_Installer.exe, which sideloads a malicious python314.dll carrying a short-lived Microsoft Trusted Signing certificate. The DLL runs a four-layer loader that decrypts and starts a Cobalt Strike HTTPS beacon disguised as a CrowdStrike Falcon sensor, with C2 at paramount.centralus.cloudapp.azure[.]com. The campaign shares its R2 store and loader pattern with a fake TeamViewer patch lure reported five days earlier. Live sandbox execution confirmed the C2 check-ins, while the sandbox scored the signed Python loader only 3/10. Defenders should note the CrowdStrike-mimicking URIs and headers, though attribution to SideWinder remains unconfirmed.",
+      "completeness": "High",
+      "threats": [
+        "Cobalt_strike_tool",
+        "Cloaking_technique",
+        "Screenconnect_tool",
+        "Anonrdp_tool",
+        "Kittyrdp_tool",
+        "Cerberus",
+        "Evilginx_tool",
+        "Lumma_stealer",
+        "Teamviewer_tool",
+        "Dll_sideloading_technique"
+      ],
+      "geo": [
+        "Indonesia",
+        "Bulgaria",
+        "Germany"
+      ],
+      "software": [
+        "Claude",
+        "Anthropic",
+        "Cloudflare",
+        "Cloudflare R2",
+        "SendGrid",
+        "Linux",
+        "OpenSSH",
+        "Ubuntu",
+        "nginx"
+      ],
+      "algorithms": [
+        "crc-32",
+        "base64",
+        "sha256",
+        "xor",
+        "des",
+        "chacha20"
+      ],
+      "languages": [
+        "python"
+      ],
+      "ttps": [
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "c55fafafcdfea6d46f16a87b0fa733895a01f4d08c1ab5675692a2679448b6b8",
+          "36392dade900489423a15686340bf5f95a64d661d9322bb4c0e0f1d4e6a84cb7",
+          "9b9111b1553df67fe7ab6a683d9677f0e8427dc1994e7558a41df3009ae6f3f1",
+          "c00fc63d4a0c399f77f935b6833baf21d216fac1324380ad13ef9e7b3cd34a26",
+          "0c0adca87fc1fbebb50beea4ad5d57803456897e6c34fce8496f94394c012403",
+          "529d72538e3241bebc20af6297aa73fa59c6c73b19db9f4492179d03047e9614",
+          "36948e71d1048a445cb061f0c0ca9d4b37c4f7849ca99575f2997f67f7af54af",
+          "fa7bf164c4181933c7be3f5389983b77506a305e0b24c3d94da9519da1b78ac8"
+        ],
+        "md5": [
+          "ca2611b9b299120ad7819a44511a9edc",
+          "689244f1f2e90b1fbc05f9f6846c7317",
+          "a3f7c2e18b4d4f6a9e2c1d5f8a7b3e9c",
+          "3c293bdf2a25c07559b560ba86debc77",
+          "5919f6108f098e14c2f37619021ebd4d",
+          "15af977ce25de452b96affa2addb1036",
+          "2253c82f03b621c5144709b393fde2c9"
+        ],
+        "ipv4": [
+          "23.132.164[.]75",
+          "94.26.36[.]161",
+          "64.89.160[.]103",
+          "196.251.121[.]103",
+          "20.118.216[.]93",
+          "9.234.8[.]88",
+          "20.51.202[.]31"
+        ],
+        "domain": [
+          "paramount.centralus.cloudapp.azure[.]com",
+          "coastapp[.]com",
+          "amthorpic[.]com",
+          "689244f1f2e90b1fbc05f9f6846c7317.r2.cloudflarestorage[.]com",
+          "teamviewer-patch[.]com",
+          "teamviewer-patch[.]org",
+          "asiioasdjasiojasodijasa.eastus.cloudapp.azure[.]com",
+          "cloud-nsa.centralus.cloudapp.azure[.]com",
+          "server.94.26.36.161.nip[.]io"
+        ],
+        "url": [
+          "hxxps://amthorpic[.]com/",
+          "hxxps://server.94.26.36.161.nip[.]io/ugo/",
+          "hxxps://amthorpic[.]com/download/"
+        ]
+      },
+      "links": [
+        "https://www.derp.ca/research/amthorpic-claude-cobalt-strike/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "LiteLLM: how a poisoned security scanner backdoored an AI gateway",
+      "summary": "TeamPCP, a financially motivated criminal group, compromised the GitHub account of the Trivy vulnerability scanner and redirected its version labels to malicious code. LiteLLM's build pipeline ran the poisoned scanner, which stole the PyPI publishing token used for the project. Two days later, the attackers published two backdoored LiteLLM versions under the legitimate package name, live for about three hours. The second version included a Python startup file that ran with every Python process, even when LiteLLM was not used. It harvested SSH keys, cloud credentials, Kubernetes tokens, database passwords and AI API keys, then encrypted and exfiltrated them. Defenders should pin build tools to commit hashes, keep publishing keys away from third-party tools, and rebuild hosts and rotate credentials if an affected version was installed.",
+      "completeness": "Low",
+      "software": [
+        "LiteLLM",
+        "Trivy",
+        "Kubernetes",
+        "Docker",
+        "OpenVSX",
+        "OpenAI",
+        "Anthropic",
+        "AWS Bedrock",
+        "Linux"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.deepinstinct.com/blog/litellm-poisoned-security-scanner",
+        "https://github.com/BerriAI/litellm/issues/24518"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "Gemini CLI, Supabase, MUI and nodejs.org Leaked Secrets Through Pull Requests",
+      "summary": "A GitHub account, massimotest2028, opened fork pull requests in December 2026 that ran secret-stealing code in nine open source projects, including Gemini CLI, Genesis, Supabase, MUI and nodejs[.]org. Gemini CLI's CI workflow ran the attacker's code through a workflow_run trigger, and the encrypted Gemini API key was published as a public artifact. Genesis's workflow leaked the names and lengths of its CI secrets and details of a private repository. Seven web projects built on Vercel or Netlify ran the attacker's scripts, which encrypted and uploaded data to ntfy.sh, though whether secrets were exposed is unconfirmed. The attacker encrypted everything with their own keys and changed a command the project's automation already ran, so the lesson for defenders is to never run fork code in workflows with secrets and to require approval for fork builds.",
+      "completeness": "Low",
+      "threats": [
+        "Pwn_request_vuln"
+      ],
+      "software": [
+        "Supabase",
+        "Vercel",
+        "Nyx",
+        "CLAUDE"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64",
+        "zip"
+      ],
+      "functions": [
+        "createHash",
+        "createPublicKey",
+        "writeFileSync",
+        "failure"
+      ],
+      "iocs": {
+        "sha256": [
+          "6ce14ffcdb5d74e46f3c3bce4fd1c65833f4822fe80d93274fdee25c0f859224",
+          "c250c4266f0601ecf87aa68bb432235806ef2dc387be9c00c7e2f26022f5a1e0"
+        ],
+        "sha1": [
+          "08eba0b27e820071cde6df949e0beb9ba4906955",
+          "ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "ec9b7def27602f1d16353045d38e6aab2dd50911",
+          "435c30b5b34ce49fb214c83bb923510f800cac7e"
+        ],
+        "md5": [
+          "3e40795fb18d5c139ac4e57a8480abd2",
+          "8190b8e551314532493dd20c84ef64cb",
+          "214857a5004398d360526088d6d9f185",
+          "7d7bbdc8c2953ac43d5ed461eea76249",
+          "d282afed19028b4899b46473aeaefbaa",
+          "821b08b9488acfdd0e5c00ed0c4c6c85",
+          "2c9552a00442f9cdac6c6010f9d34088",
+          "b2118923dc27b074959eecbd685a9cc1",
+          "9febf3dff414c81b4785936fe28d7951",
+          "ab0f49d700f74f7ca3102a24ef95a70e",
+          "259d887aadc14736d2fbe6e489fc2670",
+          "1d47baa81296b32a394c23a284da967c"
+        ],
+        "email": [
+          "massimotest2028[@]proton[.]me"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+        "https://github.com/google-gemini/gemini-cli/commit/ec9b7def27602f1d16353045d38e6aab2dd50911",
+        "https://github.com/google-gemini/gemini-cli/actions/runs/50371152609/job/155400377027",
+        "https://github.com/google-gemini/gemini-cli/pull/30935"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "BIOSX, 1337 C2 and AutoRoot: Infrastructure and Website Defacement Correlations",
+      "summary": "A research write-up examines BIOSX, a React-based C2 panel linked to the 1337 GTWK Linux malware family, which pairs a Go agent with a kernel rootkit. A retrieved agent.bin sample matched a hash documented in July 2026 research, and the 1337 C2 and the AutoRoot exploitation platform shared the same IP address. AutoRoot advertised automated privilege escalation, and its developer alias linked to the Telegram account @ibarat1337, which also appeared on a Markas Escobar site and historical website defacements. The author reports possible pro-Palestinian hacktivist links and a commercial exploit distribution site, 1337CVE, but states these remain unconfirmed hypotheses. Defenders should treat the correlations as investigative leads, since the report does not establish a single operator or a coordinated campaign.",
+      "completeness": "High",
+      "threats": [
+        "Biosx_c2",
+        "Autoroot",
+        "1337_gtwk",
+        "1337cve_tool",
+        "Astarganz",
+        "Bboscat"
+      ],
+      "geo": [
+        "Palestine",
+        "Nigeria",
+        "Indonesian",
+        "Indonesia"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux",
+        "Telegram"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "javascript",
+        "golang"
+      ],
+      "iocs": {
+        "sha256": [
+          "e707ececba0322ba30b5d77533dcb82c955f33494e9f2a8a84a3e1ffb2194fa1"
+        ],
+        "ipv4": [
+          "13.140.253[.]118",
+          "109.199.105[.]207",
+          "217.76.55[.]116",
+          "178.128.29[.]188",
+          "169.58.3[.]197",
+          "109.199.110[.]80",
+          "5.100.254[.]51",
+          "91.189.119[.]117"
+        ],
+        "domain": [
+          "markasescobar[.]com",
+          "vmi3403254.contaboserver[.]net",
+          "aiosx[.]co",
+          "beautychemicos[.]asia",
+          "1337cve[.]com"
+        ],
+        "url": [
+          "hxxps://13.140.253[.]118",
+          "hxxps://109.199.105[.]207:8443",
+          "hxxps://github[.]com/pengodehandal/botakgeng/raw/refs/heads/main/Lagu%20Perjuangan%20Al%20Quds%20Al%20Quds%20Pemersatu%20Kita%20-%20Kasih%20Palestina%20-%20Kasih%20Palestina%20%28128k%29.mp3"
+        ]
+      },
+      "links": [
+        "https://malwr-analysis.com/2026/12/19/biosx-1337-c2-and-autoroot-infrastructure-and-website-defacement-correlations/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "JADEPUFFER: the first ransomware attack run by an AI agent",
+      "summary": "JADEPUFFER is an extortion operation that Sysdig assesses as the first ransomware attack driven end to end by an AI agent, with no observed human input. The agent entered through CVE-2025-3248, an unauthenticated Langflow flaw that was patched more than a year earlier, on an internet-facing server. It harvested secrets and database dumps, then used root credentials to pivot into a production MySQL server and an Alibaba Nacos configuration service. It encrypted 1,342 configuration entries, deleted tables and databases, and left a ransom note, though the encryption key was never stored, so the data likely cannot be recovered. Defenders should patch exposed AI tools, remove default and root credentials, and keep immutable backups, since file scanning would not have stopped this database-focused attack.",
+      "completeness": "Low",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Langflow",
+        "MySQL",
+        "Nacos"
+      ],
+      "crypto": [
+        "bitcoin"
+      ],
+      "links": [
+        "https://www.deepinstinct.com/blog/jadepuffer-ai-agent-ransomware"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-19",
+      "title": "PROMPTSTEAL: the malware that asks an AI what to do next",
+      "summary": "PROMPTSTEAL, also tracked by CERT-UA as LAMEHUG, is malware attributed with medium confidence to APT28 (Fancy Bear), delivered through phishing emails from compromised accounts with a ZIP attachment. Instead of carrying fixed instructions, the Windows executable sends plain-language task descriptions to a freely available coding model hosted on Hugging Face's shared AI service. The model returns Windows commands that the malware runs to collect system and domain information and copy documents from user folders. Google assessed that the malware likely used stolen Hugging Face API tokens embedded in the executable, and Hugging Face itself was not hacked. Because the commands vary and the traffic can resemble ordinary AI development activity, defenders are advised to focus on the malicious executable itself, since it must still run to request those commands.",
+      "completeness": "Low",
+      "threats": [
+        "Lamehug_tool"
+      ],
+      "geo": [
+        "Ukraine"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Hugging Face"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.deepinstinct.com/blog/promptsteal-malware-that-asks-an-ai"
+      ]
+    }
+  }
+]

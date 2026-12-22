@@ -1,0 +1,443 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "Fork Pull Request Attack Returns With a New Account: Genesis, tRPC and Chakra UI Hit Again",
+      "summary": "A new GitHub account, nespresso2020, opened 14 pull requests against 11 open source projects in three hours on 20 December, continuing a fork pull request attack that hit earlier. Each pull request looked like a small documentation fix but planted a script that sends build environment variables to an attacker-controlled webhook[.]site address. The script encrypts its upload with the attacker's RSA key, and it runs from postinstall so it starts as soon as dependencies install. No secret leak is confirmed in any project, though the Genesis Nyx Plugin workflow ran the script to completion and may have exposed its private plugin's file list and configuration files. A quoting error stopped the script in cybersemics/em, and fork protection blocked it on svelte[.]dev. Defenders should check build logs for _env_check.cjs, rotate exposed secrets, and monitor webhook[.]site traffic.",
+      "completeness": "Low",
+      "software": [
+        "Vercel",
+        "Nyx",
+        "Node.js",
+        "StackBlitz"
+      ],
+      "iocs": {
+        "domain": [
+          "webhook[.]site"
+        ],
+        "url": [
+          "hxxps://webhook[.]site/8f0ea1bd-a7b1-4725-aa82-2f047c8cdb92",
+          "hxxps://webhook[.]site/890e943a-d8a9-40ea-8a83-4e07a1f4ae65",
+          "hxxps://webhook[.]site/18f285d9-70b0-46cd-929a-ede08fa7864a",
+          "hxxps://webhook[.]site/bb6ea415-7bd5-4209-901a-f22a30ead231",
+          "hxxps://webhook[.]site/cd75dd1b-1768-4c37-ac78-60d5ac9d5deb",
+          "hxxps://webhook[.]site/97f8a215-81f4-4f67-9c07-ec87b65a0ed0",
+          "hxxps://webhook[.]site/99a8a3a3-2c88-4b63-a466-fe441a3723e8",
+          "hxxps://webhook[.]site/a0c6a1f6-016b-4260-9efc-8558048fc941",
+          "hxxps://webhook[.]site/f597f71a-a6d8-49f6-a0ce-3aa4c00146ab",
+          "hxxps://webhook[.]site/49d04cae-cdf0-469f-a88e-065b509980db",
+          "hxxps://webhook[.]site/ac262df9-6397-467b-b117-bc1ed610f94f",
+          "hxxps://webhook[.]site/73358370-4529-4740-8922-0c0c565a3ae9",
+          "hxxps://webhook[.]site/aed1c68d-5718-4386-961f-b47c20184f5e",
+          "hxxps://webhook[.]site/fbd4b3a6-f9c1-4ae5-9cbc-8f1bfe47df44"
+        ],
+        "email": [
+          "nespresso2020[@]proton[.]me"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis",
+        "https://github.com/Genesis-Embodied-AI/genesis-world/pull/4165",
+        "https://github.com/Genesis-Embodied-AI/genesis-world/pull/4164",
+        "https://github.com/trpc/trpc/pull/8336"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "NemesIIS in the Wild – A Crowded Server and a Self-Installed Patch",
+      "summary": "NemesIIS (CVE-2026-142748) exploitation hit an unpatched IIS server at a German company, with about a hundred addresses sending exploit requests and seventeen gaining code execution within five days. One intruder deployed a PowerShell guard that repeatedly closed the exploit path, though the hole reopened whenever IIS created a new application domain. The persistent operator escalated to SYSTEM via BadPotato through the print spooler, installed a miner and a genuine Velociraptor agent pointing to look-alike servers, and used a Veeam service account in the Administrators group to reach domain controllers. It then created a domain administrator and tried to disable endpoint protection with a signed IObit driver. Defenders should patch internet-facing services as emergencies, disable the print spooler on web servers, and block vulnerable signed drivers. The toolset overlaps with public Warlock reporting, a link Hexastrike assesses with low confidence.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Babuk",
+        "Warlock",
+        "Badpotato_tool",
+        "Xmrig_miner",
+        "Godpotato_tool",
+        "Sigmapotato_tool",
+        "Printnotifypotato_tool",
+        "Bitsadmin_tool",
+        "Yuze_tool",
+        "Edr-killer",
+        "Zoho_assist_tool",
+        "Impacket_tool",
+        "Netexec_tool",
+        "Cloudflared_tool",
+        "Dead_drop_technique",
+        "Windows_locker",
+        "Lockbit",
+        "Upx_tool",
+        "Supportxmr"
+      ],
+      "geo": [
+        "German"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Velociraptor",
+        "Windows Installer",
+        "ESXi",
+        "Microsoft Defender",
+        "Windows PowerShell",
+        "NET Framework",
+        "Aegis",
+        "Visual Studio",
+        "Linux",
+        "Windows service",
+        "have more..."
+      ],
+      "wallets": [
+        "wassabi"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "gzip",
+        "sha256",
+        "ed25519",
+        "des",
+        "rc4",
+        "base64",
+        "chacha20",
+        "randomx"
+      ],
+      "functions": [
+        "GetType",
+        "Set-MpPreference",
+        "Get-Process",
+        "Win32_Process",
+        "Get-ScheduledTask",
+        "Get-NetTCPConnection",
+        "Write-Output",
+        "Substring",
+        "TaskCache"
+      ],
+      "languages": [
+        "php",
+        "python",
+        "visual_basic",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "735c942ac905c83c85ec05dd922a4e65f46bc4a9e9d7825cd50234c2c4e61089",
+          "81cbe2ffbc6096c0aa689e98799bbaf1abe813103110ebf94042e27420941aaa",
+          "b82b727955851ff500ce6e72ee1aff32fdd6566248bf3ce6c4b0eff636b03f7f",
+          "9f7a14b34eb814228bf4e89e2a7b1a4b6a06b11f8217c40e0d3f83ffab268eab",
+          "e971e0f74c6bbafa5f55129198c2ea151c7f34be0ff83920204db9c609774244",
+          "3d04c327a4873be65885a66aa6393650e6703dd8908226cf2cd31b3e6becc5a6",
+          "7e866f007b8e42b0888c922c290c92d4f5f285089865a8e62788a9b4409e2bcf",
+          "fb3221bdfaf9eec3551082a9c2a1f9b56ae798656f93821c232c21712501e8b8",
+          "d385734fb7db1b2006cbb4230e44e763da010213acfaca9763d4e65bf81b9122",
+          "d28b7955f9fe3fe271701bd47aaf7f2cf03184ddb37b72d0c97001c563f77b98",
+          "040a5e6110dec6d2864ac2c0f0429f7b6e535f161bd08e37ef3782180ebe58bb",
+          "dab89e9dba61d6b7cb6321c4fff3bd729c43af0d42977778a2e8de305fc6ab1f",
+          "b8f5e6fa03b10ff16e28cf9d85cabddead1841bd00a4af4df14260550ff033df",
+          "f05c5c66131f9dc42387bae2f32e1b842d0463bf6cd29cc815ca499d301ec413",
+          "acf3176d702aed52f53d0129061369263047bc7456f563a57c65b3158488f978",
+          "c6e50ac7b540e20979b9928867bacf738fab41e0543b0587cd8c0fe90273a577",
+          "b5b01937291ed8660d725b8466c9b901c0daa1aab657736ac27a231f52af017d",
+          "84b5a753c589743a36b5242a6a09f617db53a894b2dd900f70fdc79bac042ce4",
+          "9a7da213936bbbda65ac511ed57a73c816e1c0dc5678156db335fa3ac97e0347",
+          "495215f9b6e0c12214086daafa7ed82087b1dab72217580ba9b48f92c86aaaa6",
+          "c6185a366c5b1bddde7289257a6c4e070f6deeada4e510e37d9f9efa36f27eb9",
+          "b958673f310dc204efa32c18abd7d4630fa77883e25b10f08332543ef8194dfd",
+          "3a558852db49d1b1e1b8e6ff6624c18f07c5823d7ed5aad9a24a1500f038733b",
+          "332075131be21a281bee995880247d9057d41a1fb609d8f65954bd57e2c8676e",
+          "30d8a30a0a9606cf7b4813eed6ed7f7e031b899718f608194a0a90364caeff8f",
+          "84784b82c32048f2078383f27c7f6de3ba1c3205bb08ff10dfe07a490eb90256",
+          "33b6c96ed79198244e0c6a1b3fa05dca4518308d4c34335a9989579aa8f06948",
+          "dba6791f415dade18738c9f5211ee8e3397ed601ddff13b65cd9270fe61200ec",
+          "dd6fd82f1df4ed2968a938d92d3b2bd74309286881ae0b89b30a8196ddea534c",
+          "d4809aa6d81eff60aeb80e23a7a0b5faa061b61ccf4755d9f24443cdc6a82bac",
+          "239f212153b581a80904ee6ca52203da20a67486f69895bf53c9a73df1892a13",
+          "db0ea097d977f8a933009afc8be07c73e0047970efbe2819130d8836acfc6a5a"
+        ],
+        "md5": [
+          "93f948d3e215806894904346fdcb4c55"
+        ],
+        "ipv4": [
+          "45.61.178[.]155",
+          "84.200.87[.]203",
+          "193.187.132[.]28",
+          "86.153.174[.]192",
+          "80.193.19[.]84",
+          "151.231.226[.]29",
+          "61.68.192[.]101",
+          "85.158.111[.]97",
+          "143.198.146[.]220",
+          "107.174.228[.]78",
+          "45.138.12[.]46",
+          "146.59.70[.]235",
+          "54.36.62[.]45",
+          "135.148.169[.]50",
+          "177.93.11[.]110",
+          "89.40.145[.]75",
+          "45.192.105[.]149",
+          "69.162.93[.]68",
+          "192.3.255[.]47",
+          "167.160.190[.]9",
+          "23.94.139[.]112",
+          "15.235.234[.]220",
+          "45.61.137[.]19",
+          "129.159.95[.]100",
+          "153.127.17[.]178",
+          "64.120.92[.]37"
+        ],
+        "domain": [
+          "sg2.supportxmr[.]com",
+          "pool-sg.supportxmr[.]com",
+          "api3.rapidseven[.]org",
+          "api2.rapidseven[.]org",
+          "gulf.moneroocean[.]stream",
+          "pool.hashvault[.]pro",
+          "www.supportxmr[.]com",
+          "webcast-lou-operating-fellowship.trycloudflare[.]com",
+          "s3.us-west-1.wasabisys[.]com",
+          "s3.us-east-1.wasabisys[.]com"
+        ],
+        "url": [
+          "hxxps://api3.rapidseven[.]org/",
+          "hxxps://api2.rapidseven[.]org/",
+          "hxxps://s3.us-west-1.wasabisys[.]com/ztestxxx/x/DeviceHealthAgent.msi",
+          "hxxps://s3.us-east-1.wasabisys[.]com/ztestxxx/pub/vpro/ve3.msi",
+          "hxxps://s3.us-west-1.wasabisys[.]com/ztestxxx/x/ZA_Access_embedded.msi",
+          "hxxps://153.127.17[.]178/Uploads/000000/rollback.zip",
+          "hxxp://64.120.92[.]37/NewRollback/rollback.zip",
+          "hxxp://129.159.95[.]100:8000/is/poop.txt"
+        ],
+        "email": [
+          "uydjsndf10[@]euploading[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "aeb650ad-30bf-5ac6-afae-e1d1e62ef62a",
+          "title": "IIS Worker Process Spawns PowerShell With Hidden Window and Encoded Command",
+          "attack": [
+            "T1059.001",
+            "T1505.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-20/aeb650ad-30bf-5ac6-afae-e1d1e62ef62a.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://hexastrike.com/resources/blog/threat-intelligence/nemesiis-in-the-wild-a-crowded-server-and-a-self-installed-patch/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "Twenty Pull Requests, Eleven Projects: How One Account Ran Code in gemini-cli's CI and in Vercel and Netlify Preview Builds",
+      "summary": "A GitHub account named massimotest2028 opened 20 pull requests against 11 public repositories on 18 and 19 December, testing whether fork code could reach secrets in CI and preview builds. In gemini-cli and genesis-world, the attacker's code ran in workflow_run jobs that held secrets, encrypted the collected data, and left it in public workflow artifacts that remain downloadable. Seven other projects had Vercel or Netlify preview builds that failed within 40 seconds of pull request creation, which the report infers means the payloads ran and sent data to the ntfy.sh relay. Two projects, ophis and gcp-metrics-action, were set up similarly, but the report cannot confirm whether their payloads ran. Defenders should rotate any secrets reachable by fork code, stop checking out untrusted head commits in workflow_run jobs, and lock build commands and fork build approval in preview settings.",
+      "completeness": "Low",
+      "software": [
+        "Vercel",
+        "Unix",
+        "Supabase",
+        "CLAUDE",
+        "Claude Code",
+        "openssl",
+        "Nyx",
+        "Anthropic",
+        "OPENAI"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256",
+        "aes-256-gcm"
+      ],
+      "functions": [
+        "failure"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "6ce14ffcdb5d74e46f3c3bce4fd1c65833f4822fe80d93274fdee25c0f859224"
+        ],
+        "email": [
+          "massimotest2028[@]proton[.]me"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+        "https://github.com/Genesis-Embodied-AI/genesis-world",
+        "https://github.com/njayp/ophis",
+        "https://github.com/google-gemini/gemini-cli"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "BTMOB v4.6: Inside a Three-Stage Android Banking RAT",
+      "summary": "BTMOB v4.6 is an Android remote access trojan sold as malware-as-a-service and linked to the SpySolr codebase, delivered through a three-stage chain disguised as a Mercado Livre-branded Google Play update. The dropper runs a VPN that routes only Google Play, Google Play services and Google Services Framework traffic into an unread tunnel, which blocks Google's security checks while the payload installs. It installs the RAT through a PackageInstaller session, which keeps accessibility access available on Android 14. Once accessibility is enabled, the RAT can capture keystrokes and lock-screen PINs, grant itself permissions, and block removal through Settings. A persistent VPN returns NXDOMAIN for Brazilian banking anti-fraud domains, and defenders should watch for the /yaarsa/private/ probe, and remove the malware over ADB or in safe mode.",
+      "completeness": "High",
+      "threats": [
+        "Btmob_rat",
+        "Spysolr",
+        "Httpflood_technique",
+        "Xmrig_miner"
+      ],
+      "geo": [
+        "Portuguese",
+        "Brazilian"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 0,
+      "software": [
+        "Android",
+        "Google Play",
+        "Telnet client"
+      ],
+      "algorithms": [
+        "aes-128-cbc",
+        "aes",
+        "sha256",
+        "pbkdf2",
+        "cbc",
+        "xor",
+        "md5",
+        "gzip",
+        "aes-cbc",
+        "base64",
+        "aes-256-cbc",
+        "zip"
+      ],
+      "functions": [
+        "L0",
+        "T",
+        "U",
+        "x0",
+        "hashCode"
+      ],
+      "languages": [
+        "php",
+        "java"
+      ],
+      "iocs": {
+        "sha256": [
+          "14a570f6056609dfa0fbdc53f756c26fd9287622412dd165a28340fb683c2265",
+          "34bca8c886acffe48fde7c6037337eee0b5cab353b06143945e45da4dae11ed6",
+          "492682f877607ee99df2ddd2bd5953fd727bdf6e19d397de9dbbafd582bcad75",
+          "138ff50eaa1d37fd8d709f87329c4fb24ee0cacf9b4f61c523243237ba9af2df",
+          "7a5cb7552fc2af73df75f66abe30d2d37172a6dea6b4132b41f4ab013e92677c",
+          "fc1f7ffc3d6b2bf00c0207474ad3e190f84d852b6002f7cb01ad5ff76deb8756",
+          "ae3447953d83d8d8b4b1d6c2ba3936b872e1e6ffa3fadb36c0f10cec97481d01"
+        ],
+        "md5": [
+          "e6e3a0f5348bede40a0f3823529d4363"
+        ],
+        "ipv4": [
+          "200.9.154[.]200"
+        ],
+        "domain": [
+          "caixa.gastecnologia.com[.]br",
+          "api.ipify[.]org",
+          "icanhazip[.]com",
+          "ifconfig[.]me",
+          "autopecasmolina[.]com",
+          "dnofd[.]com"
+        ],
+        "url": [
+          "hxxps://autopecasmolina[.]com/coleta/index.html"
+        ]
+      },
+      "links": [
+        "https://darkatlas.io/blog/btmob-v4-6-android-banking-rat"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "ArrowPOS Supply Chain Attack: One Line Added to a Trusted JavaScript File",
+      "summary": "ArrowPOS, a restaurant online ordering provider, had one line appended to its shared JavaScript bundle, app.js, served to about 290 store ordering pages. On cart pages, the line loads a payment card skimmer hosted on a third-party domain. The file was infected on December 7, cleaned on December 11, and re-injected on December 16, and it appeared still compromised as of December 20 (UTC). Reflectiz assesses the same operator is behind a prior compromise of the UserWay accessibility widget, based on near-identical skimmer code and a shared domain. Whether card data was stolen has not been established. Defenders should monitor script behavior, not just vendor domains, and treat vendor-hosted files as changeable.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "WebRTC",
+        "Optimizely"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "JavaScript"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26",
+          "cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d"
+        ],
+        "ipv4": [
+          "39.109.59[.]58"
+        ],
+        "domain": [
+          "arrowpos.northbridgeads[.]com",
+          "www.cuxjib[.]com"
+        ],
+        "url": [
+          "hxxps://www.cuxjib[.]com/v1/infoca.js"
+        ]
+      },
+      "links": [
+        "https://www.reflectiz.com/blog/arrowpos-supply-chain-skimmer/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "Vite CVE-2026-140097: Backdoor Steals Claude Code and Codex Logins",
+      "summary": "The Vite dev server flaw CVE-2026-140097 is being exploited by a backdoor that targets developer machines. Its /_sw_rpc implant runs attacker JavaScript inside the dev server and first steals logins for Claude Code, OpenAI Codex, Google Antigravity and the Gemini CLI. Exploitation began on 15 November, six days after the fix was published and about four weeks before CISA's 11 December catalog listing. Censys counted about 40,176 internet-facing Vite dev servers, most on ports other than Vite's default 5173. Defenders should check for servers bound to all interfaces, verify the resolved Vite and Rolldown versions, since advisory version lists contain errors, and rotate AI coding tool and other credentials on any exposed host.",
+      "completeness": "Low",
+      "threats": [
+        "Lilith_vite",
+        "Havoc",
+        "Hermes_tool",
+        "Ai_hulud",
+        "Promptmink"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "OpenAI",
+        "Docker",
+        "sudo",
+        "macOS",
+        "OpenClaw",
+        "Kubernetes",
+        "Supabase",
+        "have more..."
+      ],
+      "functions": [
+        "Kubernetes"
+      ],
+      "languages": [
+        "javascript",
+        "rust"
+      ],
+      "links": [
+        "https://blog.barrack.ai/vite-cve-2026-140097-dev-server-ai-credential-theft/"
+      ]
+    }
+  }
+]

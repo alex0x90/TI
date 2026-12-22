@@ -950,5 +950,740 @@
         "https://www.huntress.com/blog/tragic-quadrant-everyday-pests"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "One Actor, Four PyPI Accounts: Fourteen Crypto Wallet-Themed Packages Steal Credentials",
+      "summary": "A single actor used four PyPI accounts to publish fourteen wallet-themed Python packages that steal credentials and wallet files when imported. The packages impersonate cryptocurrency tooling such as Ethereum wallet, Solana, TRON, and WalletConnect libraries. Version 1.0.0 runs the stealer on import, while version 1.0.1 adds a .pth file so it runs on every Python start. The stolen data is sent in a single request to an attacker-controlled domain fronted by Cloudflare. All fourteen packages shared the same author metadata, which ties the four accounts to one operator. Defenders should search for these package names and rotate SSH keys, tokens, and wallet files on any machine where they were installed.",
+      "completeness": "Low",
+      "software": [
+        "WalletConnect",
+        "OpenSSH",
+        "macOS",
+        "Linux",
+        "Cloudflare"
+      ],
+      "wallets": [
+        "tron"
+      ],
+      "crypto": [
+        "ethereum",
+        "solana"
+      ],
+      "algorithms": [
+        "rsa-2048",
+        "rsa-4096"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "58010082c34a389cefdc33bf084ee56fade8c0c6b00e9eccbe88a561d722b2fa",
+          "2bd4ca62cea08c8f0adaf247c0a7c4f0cd5c12c52514ec3ac2dc3ac8b92c1523",
+          "d205c7653a5cac826498a3f82cb921258362b6740eb6e3445e1ec9a2787fd2c9",
+          "02d00fd057b068b6c4e4a156769010376f0bdbb2f5bcfa2cc2a93ce4cbd882b2",
+          "f57a33918c825495a476fa7d7d581df32c9f85d7870e6e3d3ccf6497eb2e4616",
+          "ce8150d4e8d616171e8a53120c87431ae5b38c39a18b65aa98bfe1e469605803",
+          "a97b4f568a55d66e0476bb130c484f28a31e538f78de73993613ee04d4273c08",
+          "cef9968a4665b6caf28bee4ad2c87890f3a212bf863d72f21803f8565913722c",
+          "fec9e70cb3425043d528c65e36e2638a927bbfba3e1ccb00c05396aa2c3e5b3b",
+          "5a4f41ec2a86d8b39ff60c7ca4bd1cbde81114fcc5e01257ca304aa1dbbc077a",
+          "c773f2e5a0e74f38ce46e120643130ad9d785ffb72373c914ba6b8f6c738b122",
+          "69bdb8e71802c295c5ef7f88a8f4777bb75afaac45004803b45f4f841d1f6705",
+          "a2d6531677bc3241c10ac956f543b03ee730ccd377048ff97b908813899ad4da",
+          "6eb7c9282ceaed388c35cafb6355f9ca2d1b16ca7bce77db6c4b1c27a34933e7",
+          "ee50fa884a532f98d599aac1050d0e474dfe1dc66f140bb5a1fad396d070e704",
+          "c57a4ef8605f152ceb2d342f3e1e0726e2cb93ecb2e1bd74ca63dc9d23071824",
+          "ba59d3fb61a3dbcb215db2686ed08d33b11a30a2377db70ba73facdf45cf9d8a",
+          "385e6e33c12c61b92bef485a2b1033d7f8ffd3c28e6284005c8b222bd88536fb",
+          "2ba5ebcf5be7b5a9ff341e8718d39a65678f2bbaabfa0e21eef0e538ea485d31",
+          "ba34b536114fae1193492c4572c1c891ed13a6fce40a734a9423c278cc66d278",
+          "f62607e9570634d102d6b4a2c8a1ec6bb0932d52fb6099a99ffa6011a94a05be",
+          "d08f4d2c5883c2b3c371ac6241dd02aa935adc933f0383b9c5c5a4d81b9c5f9b",
+          "c7928ec37e1c4c2a0dc44de82bc37c1aa8b8f190b73e58094fb8074d53e92c9f",
+          "885f1c2ae18a6bebc26aee54aa77675a058ebfdc46c12766413786bac398437e",
+          "7681b156a03f2cd6b5e3cfc72839de309c389630fdaf34120f54e0c19ba26aa8",
+          "969f159de60c0472a24dec1b045dd22e89407ce77f34a9674e1eee009a4c6fa2",
+          "dab27eaf2011d8ab78a58f9afc73ad7059d685ae2c15eaf4a98395c8375f468f",
+          "708611061570edb43cc15756e533087976942232fee839359a9840e782a620c0"
+        ],
+        "domain": [
+          "b1twallet[.]org",
+          "blockbook.b1tcore[.]org"
+        ],
+        "url": [
+          "hxxps://b1twallet[.]org/px"
+        ],
+        "email": [
+          "garuda[@]yensaohongnhung[.]vn"
+        ]
+      },
+      "links": [
+        "https://www.ox.security/blog/one-actor-four-pypi-accounts-fourteen-wallet-themed-packages-steal-credentials-on-import/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement",
+      "summary": "The Com-affiliated extortion clusters, tracked by Unit 42 across six activity groups in 2026, hijack legitimate enterprise identities to move laterally across cloud and SaaS environments and steal data for multimillion-dollar extortion demands. Attackers often skip ransomware and perform extortion-only operations to avoid additional detection. In one case against a multinational infrastructure services organization, they used passkey-themed AiTM phishing to steal OAuth tokens, then combined forged Kerberos tickets with cloud role abuse to reach private OneDrive and SharePoint content. In a North American healthcare intrusion, a malicious browser extension harvested credentials and session tokens, which were reused against Microsoft 365 from commercial VPN infrastructure. Defenders should enrich sign-in logs with IP intelligence, monitor new MFA registrations and spikes in file access against per-user baselines, and correlate identity, cloud audit and SaaS telemetry.",
+      "completeness": "Medium",
+      "threats": [
+        "Vortex",
+        "Cinder",
+        "Aitm_technique",
+        "Spear-phishing_technique",
+        "Residential_proxy_technique",
+        "Passthehash_technique"
+      ],
+      "geo": [
+        "American",
+        "Canada"
+      ],
+      "ttp_tactics": 8,
+      "ttp_techniques": 9,
+      "software": [
+        "Active Directory",
+        "Microsoft 365",
+        "SharePoint",
+        "Chromium",
+        "Microsoft Edge",
+        "Windows Explorer",
+        "Microsoft SharePoint"
+      ],
+      "algorithms": [
+        "zip",
+        "exhibit"
+      ],
+      "ttps": [
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1550.004",
+          "name": "Use Alternate Authentication Material: Web Session Cookie",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1558.002",
+          "name": "Steal or Forge Kerberos Tickets: Silver Ticket",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1534",
+          "name": "Internal Spearphishing",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1556.006",
+          "name": "Modify Authentication Process: Multi-Factor Authentication",
+          "tactics": [
+            "Defense Impairment",
+            "Persistence",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1098.003",
+          "name": "Account Manipulation: Additional Cloud Roles",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "179.43.185[.]226",
+          "72.128.36[.]36",
+          "213.210.58[.]97"
+        ],
+        "domain": [
+          "itkeyhelp[.]com"
+        ]
+      },
+      "links": [
+        "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-03-12-Vishing-Campaigns-Lead-to-Data-Theft-and-Extortion.txt"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "InstallFix campaign teardown: Fake install pages for Claude Code, Qwen Code, Hermes Agent, and more",
+      "summary": "The InstallFix campaign uses fake install pages for at least 12 developer and AI tools, including Claude Code, Codex CLI, Qwen Code, Ollama, and Node.js, reached through poisoned Bing organic search results. The pages replace the legitimate install command with one that downloads and runs a script from the attacker's host. On Windows, the scripts deliver an infostealer that targets browser credentials, crypto wallets, VPN and SSH keys, and chat sessions. Other scripts steal browser encryption keys to bypass Chrome's App-Bound Encryption and force-install a browser extension. Defenders should treat developer machines as high-value targets and be wary of copying install commands from search results.",
+      "completeness": "Medium",
+      "threats": [
+        "Installfix_technique",
+        "Clickfix_technique",
+        "Hermes_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Qwen",
+        "Codex",
+        "OpenClaw",
+        "Ollama",
+        "Node.js",
+        "Chocolatey",
+        "Cyberduck",
+        "LastPass",
+        "have more..."
+      ],
+      "wallets": [
+        "electrum"
+      ],
+      "crypto": [
+        "binance",
+        "monero"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "6f17461b5ac0cc0d59a996eb8f6bd5960ba216dc421791d9ad8fd29160fd43de",
+          "6b62b9e6bbbbdbae48a8ffcc3b90ab5da3dac9c7c327009c738db54a21dc0a8e",
+          "1cf0b466bf51e19650cc84d393f4d45549e306743865e5eaeb8c0990018273f8"
+        ],
+        "ipv4": [
+          "5.181.3[.]142",
+          "23.177.185[.]122",
+          "136.0.213[.]173",
+          "5.8.18[.]88",
+          "5.8.18[.]118",
+          "193.233.22[.]154",
+          "107.158.128[.]89",
+          "170.130.55[.]32",
+          "222.167.226[.]31",
+          "45.66.248[.]119",
+          "178.156.228[.]174",
+          "130.78.13[.]7",
+          "150.241.83[.]23",
+          "150.241.83[.]230",
+          "147.45.60[.]186",
+          "109.107.170[.]111",
+          "109.107.170[.]57",
+          "193.233.22[.]175",
+          "188.137.224[.]37",
+          "5.8.18[.]129",
+          "87.251.79[.]222",
+          "68.164.5[.]155",
+          "193.17.180[.]120",
+          "5.8.18[.]42"
+        ],
+        "domain": [
+          "hermesagent-labs[.]com",
+          "codexcli[.]net",
+          "flicknr4[.]com",
+          "mile9376[.]com",
+          "claude-setup[.]com",
+          "use-code[.]com",
+          "setup-code[.]com",
+          "code-setup[.]com",
+          "code-installer[.]com",
+          "claude-install[.]com",
+          "claudecode.us[.]org",
+          "claudecode.us[.]com",
+          "claudecode.gr[.]com",
+          "claubecode.co[.]com",
+          "codex-console[.]com",
+          "codexcli.us[.]com",
+          "use-gemini[.]com",
+          "gemini-console[.]com",
+          "geminicli.co[.]com",
+          "install-qwen[.]com",
+          "qwencode.co[.]com",
+          "install-opencode[.]com",
+          "opencode.co[.]com",
+          "clawd-setup[.]com",
+          "openclaw-setup[.]net",
+          "open-claw.co[.]com",
+          "openclow.co[.]com",
+          "setup-hermes[.]com",
+          "community.chocolatey[.]net",
+          "chocolatey.co[.]com",
+          "ollama.co[.]com",
+          "ollama-setup[.]com",
+          "ollama.gr[.]com",
+          "ollama.eu[.]com",
+          "nodejs-setup[.]com",
+          "nodejs.co[.]com",
+          "cyberduck[.]info",
+          "cyber-duck.co[.]com",
+          "joplin-desktop[.]app",
+          "joplinapp.co[.]com",
+          "electrum-app[.]com",
+          "us-electrum[.]com",
+          "use-claude[.]com",
+          "code-install[.]com",
+          "claudecode.co[.]com",
+          "claudecode-install.co[.]com",
+          "claudecode-download.co[.]com",
+          "claubecode.gr[.]com",
+          "codex-install[.]com",
+          "codexcli.co[.]com",
+          "codexcli.gr[.]com",
+          "codex-app[.]net",
+          "codex-cli[.]org",
+          "gemini-setup[.]com",
+          "geninicli.co[.]com",
+          "geninicli.gr[.]com",
+          "use-opencode[.]com",
+          "openclow.gr[.]com",
+          "openclaw-cli.co[.]com",
+          "openclaw-cli.gr[.]com",
+          "ollama.us[.]org",
+          "setup-ollama[.]com",
+          "nodejs-setup.co[.]com",
+          "nodejs-download.co[.]com",
+          "copilotcli.co[.]com",
+          "copilotcli.gr[.]com",
+          "s3browser-amazon[.]com",
+          "s3-browser[.]org",
+          "emeditor-download[.]com",
+          "emeditor-download.co[.]com",
+          "winscp-setup[.]net",
+          "winscp-app[.]org",
+          "winscp-download.us[.]org",
+          "putty-setup.us[.]com",
+          "7zip-setup.us[.]com",
+          "keepassxc.us[.]com",
+          "keassxc.us[.]org",
+          "mullvad-vpn.us[.]org",
+          "mullvad-download[.]org",
+          "ohmyposh.co[.]com",
+          "getmonero.us[.]com",
+          "getmonero.gr[.]com",
+          "mymonero.us[.]com",
+          "featherwallet.us[.]com",
+          "electrum.us[.]com",
+          "electrum-wallet.gr[.]com"
+        ],
+        "url": [
+          "hxxps://setup-hermes[.]com/install.ps1",
+          "hxxps://code-installer[.]com/install.ps1",
+          "hxxps://code-installer[.]com/install.sh",
+          "hxxps://install-qwen[.]com/install-qwen-standalone.sh",
+          "hxxps://use-gemini[.]com/install.ps1",
+          "hxxps://codex-console[.]com/codex",
+          "hxxps://flicknr4[.]com/",
+          "hxxps://flicknr4[.]com/take/dIG1bXo3/",
+          "hxxps://flicknr4[.]com/process/dIG1bXo3/",
+          "hxxps://mile9376[.]com/gate/init/121d2ed8/",
+          "hxxps://mile9376[.]com/gate/auto/121d2ed8/"
+        ]
+      },
+      "detections": [
+        {
+          "id": "94a169f5-7f61-5103-8c8a-53417cb4bafc",
+          "title": "Hidden PowerShell Launched via Explorer Running irm | iex",
+          "attack": [
+            "T1059.001",
+            "T1204.004"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-18/94a169f5-7f61-5103-8c8a-53417cb4bafc.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Threat Researcher’s Notebook: What 24,000 Compiled Exploitation DLLs Reveal About NemesIIS Attacks",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical pre-authentication remote code execution flaw in classic ASP.NET on .NET Framework, reachable through Microsoft IIS and patched by Microsoft on December 8, 2026. ReversingLabs collected over 24,000 compiled DLLs from exploitation between December 9 and 17, and the count was still rising. About a quarter were probes, while the rest showed command execution, theft of environment secrets and configuration files, webshell and payload delivery, and Sorry ransomware deployment. Most attacks targeted the aspnet_webadmin page in WinSxS, but other dormant WinSxS pages were also hit. Defenders should check Temporary ASP.NET Files for suspicious App_Web DLLs, enable IIS Enhanced Logging, and alert on w3wp.exe spawning child processes.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Tdgate"
+      ],
+      "software": [
+        "SendGrid",
+        "OpenAI",
+        "Redis",
+        "Sysinternals"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks",
+        "https://github.com/watchtowrlabs/nemesiis-cve-2026-142748-iocs"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "WebRTC card skimmer targets furniture stores through RenCommerce's CDN",
+      "summary": "A WebRTC card skimmer was added to the jQuery file that RenCommerce serves from its CDN to its older furniture and appliance storefront, and 220 confirmed stores load it. The appended ChatSDK loader waits for the \"Place order\" button, then opens a WebRTC connection to a server and receives a skimmer that steals card details. The skimmer captures data when shoppers merely hover over the button, so abandoned checkouts are also at risk. Because the data is sent over WebRTC rather than HTTP, monitoring of page HTTP requests and CSP connect-src rules will not detect it. Store operators should pause card payments, contact their payment provider, and compare the served jQuery file's hash against the clean copy, since Subresource Integrity was not in use.",
+      "completeness": "Low",
+      "software": [
+        "WebRTC",
+        "Cloudflare",
+        "PaperCut"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+          "c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103",
+          "d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0",
+          "ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2"
+        ],
+        "ipv4": [
+          "187.52.42[.]25"
+        ],
+        "domain": [
+          "cdn.rencdn[.]com"
+        ],
+        "url": [
+          "hxxps://cdn.rencdn[.]com/assets/global/plugins/front/jquery.min.js"
+        ]
+      },
+      "links": [
+        "https://sansec.io/research/rencommerce-webrtc-skimmer"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities",
+      "summary": "SUOMIRAT is a new Rust-based backdoor distributed through ClickFix lures delivered via KongTuke, a traffic distribution system that abuses compromised websites. The malware is delivered as a loader that manually maps an embedded agent into memory, using a signed Embarcadero binary as the host executable. Its C2 relies on a domain generation algorithm, and researchers' sinkhole registrations observed beacon traffic from 170 IP addresses, mostly in the United States and Canada. SUOMIRAT includes an operator-triggered worm module for lateral movement, a persistence management framework, and a Node.js monitoring component. That monitoring appears designed to target NodeSnake- and InterlockRAT-related implants, though the report does not establish that SUOMIRAT installs those families. Defenders are advised to watch for the described file paths, DGA-generated domains, and the paste-and-run command patterns.",
+      "completeness": "High",
+      "threats": [
+        "Suomirat",
+        "Kongtuke",
+        "Clickfix_technique",
+        "Interlock",
+        "Nodesnake",
+        "Interlockrat",
+        "Bitsadmin_tool",
+        "Dll_sideloading_technique",
+        "Mintsloader",
+        "Ghostweaver",
+        "Stealc",
+        "Boinc_tool",
+        "Motw_bypass_technique",
+        "Ekko_tool",
+        "Foliage_tool",
+        "Process_injection_technique",
+        "Hawkeye_keylogger"
+      ],
+      "geo": [
+        "China",
+        "France",
+        "Indonesia",
+        "Colombia",
+        "Switzerland",
+        "Sweden",
+        "United kingdom",
+        "United states",
+        "Germany",
+        "Canada"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 2,
+      "software": [
+        "Node.js",
+        "Embarcadero",
+        "WordPress",
+        "Mozilla Firefox",
+        "Firefox",
+        "curl",
+        "Windows Explorer",
+        "Windows image",
+        "WinHTTP",
+        "hyper-v",
+        "have more..."
+      ],
+      "algorithms": [
+        "curve25519",
+        "chacha20-poly1305",
+        "fnv1-a",
+        "gzip",
+        "xor",
+        "sha256",
+        "base64"
+      ],
+      "languages": [
+        "rust",
+        "powershell",
+        "php",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "eaf2d843dc23f62130e16e24eeb9025b11bcacb951e8b06e69864aa316e6bd5a",
+          "705127c9730dcdebfa0f30103952107098d164d1941c400ea1f3ff454951c225",
+          "dea7885448e9a75ab45bd0b08a01f548c37e7d012cd519c4b8a85941d359e26b",
+          "2e6d1fbb7b63f4f284931d61a4fe8d7ca796812d14350289e5cab82e9862b48f",
+          "8232e7c54717dd64532a0942a2e16d59c9713ba73ad4028922b039527515d0b1",
+          "182464195b349309998c3eb07ae16e5fcaa12867f16089c6d946880c9a3ea87c",
+          "ed3c5de5a9a9a3082b3e66d3138e866d26435b3a9eb518ebc05d4242ea77cfa0",
+          "cc35a8c69dec2140c8df50c95ba3b0faa2b83e794846c067265f619966086372",
+          "84b732858159de26ba44b079870cdea0e90583c0165e85a840108ec8039ed775",
+          "101415ccdb892b1d2b567fc719afc063f7844ca517a919a2452989b74f138b1e",
+          "0a24f3799389010ffe3dccbca13fa9d4a91c429d1e7db5f25a9293263d546dc5",
+          "aa0507d4629f1d74a13bc9b78d486322b9ede87c48d925bff6c4044589e8d43a",
+          "0fa6f0913269fa1390ec1ee288d023b336c2d87ba0b1c06cc5806ae39931ed81",
+          "8b2658a47e119be434d91ef43784de82426265541f871adf2d28f03a1f3418ce"
+        ],
+        "md5": [
+          "bea2310036b9258dde41df42300ee4ba",
+          "3a96d529ea67bc69bc71fbfb5059e5c4"
+        ],
+        "ipv4": [
+          "62.3.53[.]87",
+          "146.70.139[.]165",
+          "86.106.87[.]134",
+          "91.190.100[.]45",
+          "89.106.83[.]100",
+          "82.102.16[.]46"
+        ],
+        "domain": [
+          "glegchner[.]com",
+          "syncservice9638[.]com",
+          "facts[.]ad",
+          "cdnhash8202[.]com",
+          "globalupdate7834[.]net",
+          "syncjob4080[.]com",
+          "microrun2689[.]net",
+          "cdnbox7258[.]com",
+          "webupdate6281[.]net",
+          "linkbyte9229[.]net",
+          "stattoken7426[.]com",
+          "corecrypt2705[.]net",
+          "basebyte4241[.]com",
+          "authmail8781[.]net",
+          "kbourdakos[.]gr",
+          "linktrust1611[.]com"
+        ],
+        "url": [
+          "hxxps://cdnbox7258[.]com/ue/c/Vp8d6FAo",
+          "hxxps://linktrust1611[.]com/ue/c/4AVJfod7",
+          "hxxps://syncservice9638[.]com/ue/x/1NbFtKtI",
+          "hxxps://syncservice9638[.]com/ue/b/1NbFtKtI",
+          "hxxps://github[.]com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-08-12-ClickFix-Campaign-Abuses-Mozilla-Firefox-Binary.txt",
+          "hxxps://kbourdakos[.]gr/articles/supply-chain-clickfix-rotating-c2-wordpress-backdoor.html"
+        ]
+      },
+      "detections": [
+        {
+          "id": "167b49b1-11c4-5325-a3ac-98b40e5d5fab",
+          "title": "Startup Folder ThemeCache.cmd Created by Worm or Persistence",
+          "attack": [
+            "T1547.001",
+            "T1021.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-18/167b49b1-11c4-5325-a3ac-98b40e5d5fab.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-08-12-ClickFix-Campaign-Abuses-Mozilla-Firefox-Binary.txt?utm\\_campaign=tti\\_clickfix-kongtuke",
+        "https://github.com/XFTI-MalwareThreatResearch/threat-research-blogs/blob/main/interlock-rhysida/IOCs.txt",
+        "https://github.com/elastic/labs-releases/blob/main/indicators/suomirat/dga\\_domains.csv"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "CyberXTron Uncovers Axis Mycards Campaign Stealing Card and UPI Credentials from Indian Users",
+      "summary": "CyberXTron describes the Axis Mycards campaign, an Android banking-fraud operation impersonating Axis Bank card services on a lookalike page that serves a two-stage APK built on the Party panel malware-as-a-service. The dropper poses as a Google Play update and routes traffic into a dead-end VPN so Play Protect cannot scan the install. The stealer phishes card, banking, UPI and identity fields as the victim types them and steals OTPs within about a second. It also sends SMS, places calls, diverts calls through USSD codes and exfiltrates gallery photos through Telegram. Defenders should block the related infrastructure, hunt for VPN abuse during installs and SMS permissions on sideloaded apps, and treat any bank update delivered outside the official app store as fraud.",
+      "completeness": "High",
+      "threats": [
+        "Axismycards",
+        "Rathat"
+      ],
+      "geo": [
+        "India",
+        "Indian"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 13,
+      "software": [
+        "Android",
+        "Google Play",
+        "Telegram",
+        "ercel su",
+        "ndroid ba",
+        "hatsApp so",
+        "elegram ex",
+        "elegram bo",
+        "WhatsApp",
+        "Ubuntu",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "xor",
+        "zip",
+        "sha1",
+        "md5"
+      ],
+      "functions": [
+        "getSecretKey",
+        "JNI",
+        "getTargetPackage"
+      ],
+      "languages": [
+        "java"
+      ],
+      "iocs": {
+        "sha256": [
+          "b8041b47c8ca4c2916738d5a7716262ab76d89131aa3b349941940dc0bb2fb57",
+          "70dadf5bd80eb906a3f123df359e9c0f068d081b23007fda233474059dba39ee",
+          "04929c33bdf9f2e850908c5e012391935a1efb4d680e2429fa7a593e37e8f3a7",
+          "f0c74699b351697804172ae9d94ec294f0d9d2942a5dcac2d08d98e50140199c",
+          "23ead8b5b729839d6feeecdcce5d5a439eee0aa5e0ba8e27735c55aa82602ec9",
+          "cc58314db8c0126e83cc307a6621d8aac33ab7e2e720520057c2b45da9ddbfad",
+          "6215f00baa4bf18bab5792fc796bfc5555917240f14f7c7e672d956888d75c96"
+        ],
+        "sha1": [
+          "f4e3432c0f54fb5e7f0b53b9ced98a2afebe6e04"
+        ],
+        "md5": [
+          "53e7fd9e302e37ba5315ef9a7898dc75"
+        ],
+        "ipv4": [
+          "160.191.137[.]49",
+          "103.129.96[.]11",
+          "103.151.199[.]22"
+        ],
+        "domain": [
+          "axisbankcards.vercel[.]app",
+          "sanaminfotech[.]online"
+        ],
+        "url": [
+          "hxxps://axisbankcards.vercel[.]app/axis.apk",
+          "hxxp://160.191.137[.]49:8000/api/v1/APP_LOCAL_1A095E9AAD1",
+          "hxxp://160.191.137[.]49:8000/media/APP_LOCAL_1A095E9AAD1",
+          "hxxps://axisbankcards.vercel[.]app/",
+          "hxxp://160.191.137[.]49:8000/api/v1/APP_LOCAL_1A095E9AAD1/"
+        ]
+      },
+      "links": [
+        "https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-axis-mycards-campaign-stealing-card-and-upi-credentials-from-indian-users-8524"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Gophish at Global Scale: Tracing a Multi-Continent Phishing Campaign",
+      "summary": "The Censys report traces a multi-continent phishing cluster that began with one Gophish admin panel on a Linode host in the US, which exposed a Spanish-language Office 365 lookalike domain. A single self-signed Gophish certificate is presented by eight hosts across six countries and seven networks, six of which carry the Evilgophish label, an adversary-in-the-middle fork that can steal session cookies and bypass MFA. A separate Russian-language branch pairs a Gophish panel with a mail server and a VTB bank lookalike, linked to the cluster by toolkit behavior rather than shared keys. The authors note that about 109 of 112 automatically expanded hosts were noise driven by OS, cloud, or CDN traits, so they should be discarded. Defenders should pivot on operator-chosen artifacts such as certificates, use phishing-resistant MFA, and verify whether an authorized simulation could explain the infrastructure before escalating.",
+      "completeness": "Medium",
+      "threats": [
+        "Gophish_tool",
+        "Evilgophish_tool",
+        "Evilginx_tool",
+        "Aitm_technique"
+      ],
+      "geo": [
+        "Germany",
+        "Asia",
+        "Colombian",
+        "Indonesia",
+        "America",
+        "India",
+        "Slovenia",
+        "Russian",
+        "Belarus"
+      ],
+      "software": [
+        "Office 365",
+        "nginx",
+        "Nessus"
+      ],
+      "algorithms": [
+        "sha256",
+        "md5",
+        "ecdsa"
+      ],
+      "iocs": {
+        "sha256": [
+          "31fa1963c1ce96b987713a353953c7d23dce3d9b3c06c1ae7bceb552471791c8",
+          "3d3ea5ef13919d76b51b9b1f028e3a72b00511bfdb61eb944975899bd416acef",
+          "779e71ea58df0dca652264f7ff3044d28b8fbf42b70cbf6f6d1e256a16cc7a9e"
+        ],
+        "ipv4": [
+          "45.56.69[.]210",
+          "195.133.74[.]82",
+          "64.23.182[.]12",
+          "92.4.65[.]88",
+          "178.172.173[.]84",
+          "193.23.137[.]40",
+          "142.93.165[.]129",
+          "2.28.107[.]84",
+          "70.153.18[.]45",
+          "177.253.94[.]237"
+        ],
+        "domain": [
+          "office365-soporte[.]es",
+          "beehacker[.]es",
+          "45-56-69-210.ip.linodeusercontent[.]com",
+          "i.pelenq[.]by",
+          "mail.vtb[.]news",
+          "agroconcern[.]biz",
+          "pt-monitoring[.]ru",
+          "apsikkerhed[.]dk"
+        ]
+      },
+      "links": [
+        "https://censys.com/blog/gophish-at-global-scale-tracing-a-multi-continent-phishing-campaign/"
+      ]
+    }
   }
 ]

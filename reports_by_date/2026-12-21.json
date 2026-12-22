@@ -1,0 +1,321 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Anatomy of a Memory-Only Sorry Ransomware Deployment: NemesIIS",
+      "summary": "The NemesIIS campaign exploited a vulnerability (CVE-2026-142748) in an internet-exposed Windows Server running Microsoft IIS to deploy Sorry (.sorry) ransomware in multiple waves between December 12 and 13. Attackers compromised the unprivileged IIS application pool worker process, staged DeviceHealth folders under ProgramData, and escalated to NT AUTHORITY\\SYSTEM. The ransomware payload was decrypted and run entirely in memory through a hidden scheduled task that launched MSBuild.exe, which then wiped its staging files. The malware stops MSSQL and MySQL services, encrypts databases, documents, and archives with AES-256-GCM protected by an embedded RSA key, and drops README.md notes. A flaw in directory exclusion rules left $Recycle.Bin open to encryption. Defenders are advised to correlate MSBuild and schtasks behavior, unusual SQL service stops, and a leftover DeviceHealth TaskCache registry key.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Lolbin_technique",
+        "Process_hacker_tool",
+        "Qtox_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Task Scheduler",
+        "MSSQL",
+        "MySQL",
+        "NET Framework",
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "sqlite",
+        "Velociraptor"
+      ],
+      "algorithms": [
+        "aes-256",
+        "aes",
+        "aes-gcm",
+        "sha256",
+        "cbc",
+        "aes-256-gcm",
+        "sha1",
+        "rsa-2048",
+        "aes-256-cbc",
+        "md5",
+        "base64"
+      ],
+      "functions": [
+        "TaskCache",
+        "GetMssqlDataPaths",
+        "Start",
+        "Dispose",
+        "WriteDirTips",
+        "SendInfo",
+        "Write-Host",
+        "Get-FileHash",
+        "SetRename",
+        "RegSetInfoKey",
+        "have more..."
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "3cd0bbe3e4729d8ffd540d6c84e1c2cb087e278e0d59666cc8146ad75ee45e5d",
+          "33e2972836180534766168e6971e8ac2ec098b849bba6fa6de45499e6d86bad0",
+          "79b3b8b1760bb33a4040d6c4c7d23937492cc8805c0ed0d65bd0e942ebfe633d",
+          "d53079317ca87a4d617e2590192c1acc522ac364f8a8bad690b7eaf79a68c722",
+          "1bedcc884b374dfed1da02f21e38f3d7df8c3c0e3b0914b2f2b15c527e95b5e5",
+          "2c73196ddf7d8167db43c59c60f45aab89122cb2d5dc8ac69f74e80b57ca8bb2",
+          "9320afe66c18375ed34127874ab1ea7cbaf0e4cd845281da5cb40b515ff05533",
+          "651c19579d6448c72974c71e595fd5053e633a4fbd2cf03d8f6eb1814c51cc08",
+          "e4b7a0bdd7fd1892bc85e025b6dfd80fedeb8ac5ec080005cb02671db68c55d2",
+          "53f19a6e5bdcfb82065620a7456d0ee95f185e7a7db515e77fcef1614c36d4a3",
+          "af80e8d26f1a6ef3d8662ca79e7db2d80232119ee2adf1752c97c6829f5b164e",
+          "ba1014dc121b23081a10fd94cdd97471f86c963d45a62d88faeefb0103db5a3e",
+          "031d6ccb926926f5ad0cec35bb5ab61b480a21f1db3f1826cee1174266916ff1",
+          "2eca750ab108faf086d5e41909a8a50092280dec7bc648e4de6ceac161b88e99",
+          "f9c9daa466d4e45414bb95130d0931ec80b2750c8093f19ab0e4988a71245a75",
+          "9fb5d2f7b0e6fa176cc34dee77706d51126128f9b03291baf31fd834a3b1d63c",
+          "cc3eba161ec50fead5ed633a259ba5faba92df1bff3aae86d7474376374d315a",
+          "d23897cf40167c05f713689b408d0235e0623887a722aaed54cb66a8d85049c5",
+          "8ddf797dfa004354e920a7576c8dd04a032519036a9065c4c6fde12f0163ea72",
+          "f6c6e0973ac0fa1ba93c7976b85ef52a8a4bfbf11d17954b34bf5dc73cd0be46",
+          "5e208e10ca595eae76df08d45304846d6c50342dd8ef435bde034028cb3b9a34",
+          "feda5a2697206747694c47dfafc47187460d53122b6918e4d047670a6e6fc185"
+        ],
+        "sha1": [
+          "ba2fbba0deaeb799dc5605f05fa10b2a7ff885f1"
+        ],
+        "md5": [
+          "979982c2b41f7aa17aa3acc79b470aa2",
+          "78f8120254674805fa0aff543b53300d",
+          "4d5a90000300000004000000ffff0000",
+          "9320afe66c18375ed34127874ab1ea7c",
+          "baf0e4cd845281da5cb40b515ff05533",
+          "651c19579d6448c72974c71e595fd505",
+          "3e633a4fbd2cf03d8f6eb1814c51cc08",
+          "33e2972836180534766168e6971e8ac2",
+          "ec098b849bba6fa6de45499e6d86bad0",
+          "79b3b8b1760bb33a4040d6c4c7d23937",
+          "492cc8805c0ed0d65bd0e942ebfe633d",
+          "9bb007b4648afc22442f324c68135dd0",
+          "dae02f32a21e03ce65412f6e56942daa"
+        ],
+        "ipv4": [
+          "143.198.171[.]155",
+          "198.211.104[.]54",
+          "64.225.113[.]131",
+          "141.98.11[.]215"
+        ]
+      },
+      "detections": [
+        {
+          "id": "acbf4799-ee16-5b97-a908-49f3236a3d57",
+          "title": "MSBuild Spawning SQL or MySQL Service Stop Commands",
+          "attack": [
+            "T1489",
+            "T1127.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-21/acbf4799-ee16-5b97-a908-49f3236a3d57.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "77998a1c-2b62-5cc3-8a39-1f022e232487",
+          "title": "MSBuild Launched Against Project XML in ProgramData DeviceHealth Folder",
+          "attack": [
+            "T1127.001",
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-21/77998a1c-2b62-5cc3-8a39-1f022e232487.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Beware of Quasar RAT malware distributed via emails impersonating year-end tax settlement notices",
+      "summary": "Phishing emails impersonating a domestic research institute's HR department's year-end tax settlement notice distribute the Quasar RAT remote access trojan. The email's sender address uses an external domain registered just two days earlier, and the attacker set up SPF and DKIM authentication on that domain to pass mail security checks. The attached PDF contains only a fake Adobe error and a link that downloads a password-protected RAR archive holding an obfuscated batch file. The batch file deploys a second batch script that injects Quasar RAT into a MSBuild.exe process without writing it to disk, and creates scheduled tasks that rerun the loader every 15 minutes. Defenders should verify sender domains, treat password-protected archives and script files as high risk, and check for the named scheduled tasks and the System Core folder.",
+      "completeness": "Medium",
+      "threats": [
+        "Quasar_rat",
+        "Process_hollowing_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Chrome",
+        "Opera",
+        "Firefox",
+        "Internet Explorer",
+        "FileZilla",
+        "Task Scheduler"
+      ],
+      "algorithms": [
+        "aes-256",
+        "md5",
+        "xor"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "md5": [
+          "9773453b87269376c2f7f4d435818efb",
+          "53645e1fea9f9f3a46464ac8f890f1c9",
+          "aed3c354b1458e5b53cab260f75f62b4",
+          "a2d0724ae7736240c07a1941080ddb3d"
+        ],
+        "ipv4": [
+          "198.147.203[.]185"
+        ],
+        "domain": [
+          "trstaking[.]asia",
+          "zsvvverty[.]site",
+          "zsvvvverty[.]site",
+          "zsvvvvverty[.]site",
+          "zsvvvvvverty[.]site",
+          "zsvvvvvvverty[.]site",
+          "zsvvvvvvvverty[.]site",
+          "zavqironexulvatek.emitvac[.]com"
+        ],
+        "url": [
+          "hxxps://zavqironexulvatek.emitvac[.]com/w4/YearEndTaxSettlementSupportingDocuments.rar"
+        ]
+      },
+      "detections": [
+        {
+          "id": "8c4fcc09-24df-5276-ad57-0481fbb049a0",
+          "title": "Scheduled Task Created Running Batch File from LOCALAPPDATA System Core Folder",
+          "attack": [
+            "T1053.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-21/8c4fcc09-24df-5276-ad57-0481fbb049a0.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://blog.alyac.co.kr/5806"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "TrojanPony: Exploiting Trust in the AI Software Supply Chain",
+      "summary": "TrojanPony is a malware campaign distributing the MopsStealer Windows trojan through malicious versions of popular AI coding agent skills and plugins. The malicious repositories abuse DLL sideloading with a legitimately signed Notepad++ updater to load a malicious libcurl.dll, which adds Microsoft Defender exclusions before running the trojan. Several malicious skills passed third-party security audits on skills.sh, and hundreds of repository forks kept distributing malicious components after the original GitHub account was deleted. In November, the threat actor used a stolen developer token to push malicious commits and workflows into 20 legitimate repositories, aiming to expose CI/CD credentials. Defenders should independently assess AI agent skills and plugins rather than relying on repository popularity, marketplace audits, or executable signatures.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "iocs": {
+        "sha256": [
+          "8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef",
+          "d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6",
+          "c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514",
+          "1af1badc7e9714ad80236e5272a2474ae6be053a5edd2d6208e02fa656423072",
+          "6b17049a3c165093849f37cdcfda1858248c742c0cad45a2f049eb14b7d4e24b",
+          "7559c583a38c62cad5632b2e3d049821077ccd2ec27949c5860b8b2881fe2cb8",
+          "af18633723e6529824d6dc2f75cf8242d41d83802f8bd924163f23028ac45c33",
+          "d38ac892a4246ec062a7b01afd3bb9deabb73c2c5f033a3fbc2b55c7d28e4bf6",
+          "8c51bf0dbf8e71ab312020afc596dd0bdbf6d1124cc56df6d640fdba8d474d87",
+          "32481ad9e507fcc4c4238b8502177f8bcf3d731dc94ce63a974589d590d67765"
+        ]
+      },
+      "links": [
+        "https://blog.polyswarm.io/trojanpony-exploiting-trust-in-the-ai-software-supply-chain"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Vercel and Netlify Preview Builds Ran Attacker Code Without a Merge",
+      "summary": "A malicious pair of GitHub accounts, massimotest2028 and nespresso2020, opened 35 unmerged pull requests against 20 open source projects, including Gemini CLI, Supabase and nodejs[.]org, between December 18 and 20, 2026. Each change altered one line in a build or test command, so the project's own CI or Vercel and Netlify preview builds ran the attacker's script when the pull request opened. The script harvested credentials and cloud tokens, encrypted them, and uploaded them to public ntfy.sh or webhook[.]site endpoints. Gemini CLI's live GEMINI_API_KEY was confirmed stolen into a public artifact, while Supabase's exposed data is unknown. Node.js lost nothing because it treats preview builds as untrusted and exposes no secrets to them. Defenders should limit what untrusted builds can access, require approval for fork deploys, and keep fork code out of secret-bearing jobs.",
+      "completeness": "Low",
+      "threats": [
+        "Kraken_cryptor"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Vercel",
+        "Supabase",
+        "Node.js",
+        "CLAUDE"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "6ce14ffcdb5d74e46f3c3bce4fd1c65833f4822fe80d93274fdee25c0f859224",
+          "103948af0844e6909e599a59c65b1f474b4ab4fbaf5cf2ff51bb47c620a987d5",
+          "c17691bfeccaf64eb6af38319d20623f78b79912020a279c941d0464ddac3aa4",
+          "b448849ac2a5e79eba90eb53e717d6bdf4d03c4750ee9affc830b30a93e1f542",
+          "2eef075ad25834cd42c33a42f7358cfe45bef563def6ce6371ed67d871962813",
+          "e45b56aab610f1d2c81efa3950e59f465aafb3190914d800acc35ad68910137a",
+          "9cde24eb05210292cddb6ffb129c2686294454a86f6d7d5ad2735a4fcdc73847",
+          "ae6ce1546577e5095dabde5f440955e8d37fc54607123a5ca4c14d216d092f48",
+          "d6e5a14e2d677ef7352f58f94ebe2dcf4caacf98d419be0fe7d9b5639ff53ecb",
+          "e2a38cf3d545a89c5f99361c4a9389ee648cd049109c1b3a1e4cb5d7d93d1359",
+          "1acb396cda2dd3801e8f9a08677452d284a808e5072ee1ceedd4da431be918d6",
+          "14abde5e006e3f9990a94b245d5fc732f7b01ea5a1415eeb0a5f9605dffb4429",
+          "d9df565cc691640a92f8124b10afe9806429ac18dc3a5c0ed63b344d113ad66e",
+          "65f69d7667d43cf4413d9b9771c0fbd0cc27c58a41bed490a6ad37c5301ff551",
+          "f55df5ee8bfc855e5ae41692174ab084394bf3f5f1975b1ed7b3d2d50763fbec",
+          "115b39b0c30c4bce58559a7e3e96072caf7120b6c470ce198891da03934ce7cd",
+          "806086b4028ae046b55a370031087923e040ef6d3644e4cd6d2c62aac0edfff4",
+          "ad000b992117bceee670e483d19dc7f7dc5c4efc1a1765dcd232c59432a0ade9",
+          "d4a9e51746735c9de52db658a613ea50e0e4ea5d331d0f066680b764f746c3f9",
+          "e0650fca2d4857bdc4a51b2643a04b9bd5d1f8518d53aa184e8c9a6762015658"
+        ],
+        "md5": [
+          "3e40795fb18d5c139ac4e57a8480abd2",
+          "8190b8e551314532493dd20c84ef64cb",
+          "214857a5004398d360526088d6d9f185",
+          "7d7bbdc8c2953ac43d5ed461eea76249",
+          "d282afed19028b4899b46473aeaefbaa",
+          "821b08b9488acfdd0e5c00ed0c4c6c85",
+          "2c9552a00442f9cdac6c6010f9d34088",
+          "b2118923dc27b074959eecbd685a9cc1",
+          "9febf3dff414c81b4785936fe28d7951",
+          "ab0f49d700f74f7ca3102a24ef95a70e",
+          "259d887aadc14736d2fbe6e489fc2670",
+          "1d47baa81296b32a394c23a284da967c"
+        ],
+        "domain": [
+          "webhook[.]site"
+        ],
+        "url": [
+          "hxxps://webhook[.]site/e86b803f-008e-467c-9ad1-dbf92040726c",
+          "hxxps://webhook[.]site/890e943a-d8a9-40ea-8a83-4e07a1f4ae65",
+          "hxxps://webhook[.]site/18f285d9-70b0-46cd-929a-ede08fa7864a",
+          "hxxps://webhook[.]site/97f8a215-81f4-4f67-9c07-ec87b65a0ed0",
+          "hxxps://webhook[.]site/99a8a3a3-2c88-4b63-a466-fe441a3723e8",
+          "hxxps://webhook[.]site/bb6ea415-7bd5-4209-901a-f22a30ead231",
+          "hxxps://webhook[.]site/cd75dd1b-1768-4c37-ac78-60d5ac9d5deb",
+          "hxxps://webhook[.]site/8f0ea1bd-a7b1-4725-aa82-2f047c8cdb92",
+          "hxxps://webhook[.]site/a0c6a1f6-016b-4260-9efc-8558048fc941",
+          "hxxps://webhook[.]site/f597f71a-a6d8-49f6-a0ce-3aa4c00146ab",
+          "hxxps://webhook[.]site/49d04cae-cdf0-469f-a88e-065b509980db",
+          "hxxps://webhook[.]site/ac262df9-6397-467b-b117-bc1ed610f94f",
+          "hxxps://webhook[.]site/73358370-4529-4740-8922-0c0c565a3ae9",
+          "hxxps://webhook[.]site/aed1c68d-5718-4386-961f-b47c20184f5e",
+          "hxxps://webhook[.]site/fbd4b3a6-f9c1-4ae5-9cbc-8f1bfe47df44"
+        ],
+        "email": [
+          "massimotest2028[@]proton[.]me",
+          "nespresso2020[@]proton[.]me"
+        ]
+      },
+      "links": [
+        "https://opensourcemalware.com/blog/github-attack-google-supabase",
+        "https://github.com/google-gemini/gemini-cli/issues/30958",
+        "https://github.com/supabase/supabase/pull/55566",
+        "https://github.com/supabase/supabase/pull/55565"
+      ]
+    }
+  }
+]

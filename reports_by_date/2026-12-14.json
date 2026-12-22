@@ -2427,5 +2427,38 @@
         "https://norforge.com/blog/camouflaged-artex"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-14",
+      "title": "Multiple Stages Phishing with Lure Stored in an HTML",
+      "summary": "A phishing email themed \"December Salaris Bonus\" carried an attached HTML file with no malware binary, instead using a two-stage credential-stealing kit. The HTML hid a cloned, benign Florida rental housing website inside a div set to display none, a technique meant to dilute phishing scanner and reputation crawler scoring. The first-stage loader decodes a second-stage script from Base64, which overwrites the page with a fake Microsoft-style \"Email Security Login\" and geolocates victims. Stolen credentials, including a password entered twice, are sent to a Telegram bot, and victims are then redirected to an Adobe InDesign document. The kit also disables common browser inspection shortcuts to hinder analysis.",
+      "completeness": "Low",
+      "software": [
+        "Telegram"
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "domain": [
+          "wildwoodlandingfl[.]com",
+          "file-share-detail.web[.]app",
+          "indd.adobe[.]com",
+          "ip-api[.]com"
+        ],
+        "url": [
+          "hxxps://file-share-detail.web[.]app/bel.js",
+          "hxxp://ip-api[.]com/json/?fields=status,country,regionName,city,query",
+          "hxxps://indd.adobe[.]com/view/1d85d4b0-f212-4325-a4c1-0caf02a93ba2"
+        ]
+      },
+      "links": [
+        "https://isc.sans.edu/diary/rss/33622"
+      ]
+    }
   }
 ]

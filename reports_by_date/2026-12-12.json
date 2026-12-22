@@ -691,5 +691,47 @@
         "https://socradar.io/blog/global-nemesiis-pandemic/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-12",
+      "title": "Active Exploitation Insights from “NemesIIS” CVE-2026-142748",
+      "summary": "NemesIIS (CVE-2026-142748) is a pre-authentication remote code execution flaw in Microsoft IIS and ASP.NET, exploitable with a single unauthenticated HTTP GET request. It chains a path traversal, a cookieless-session path confusion, and a VB.NET compiler injection, and was patched on December 8, 2026. Within hours of disclosure, watchTowr observed in-the-wild exploitation that progressed from proof-of-concept probes to command execution, webshells, a RAT downloader, cryptomining, and machine key theft. Exploitation requires guessing exact on-disk WinSxS paths, so only about 3% of early attempts succeeded, but that success rate is climbing as attackers expand their path lists. Defenders running unpatched internet-facing IIS with ASP.NET should assume compromise, hunt for w3wp.exe spawning vbc.exe, and rotate machine keys if they may have been exposed.",
+      "completeness": "Medium",
+      "threats": [
+        "Nemesiis_vuln",
+        "Nuclei_tool",
+        "Process_hollowing_technique",
+        "Gh0st_rat",
+        "Xmrig_miner"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "OpenAI",
+        "Windows service",
+        "Remote Desktop Web Access"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "iocs": {
+        "ipv4": [
+          "194.60.201[.]40",
+          "187.15.134[.]252",
+          "2.57.122[.]129"
+        ],
+        "url": [
+          "hxxp://194.60.201[.]40:1795/1hu1.exe",
+          "hxxp://2.57.122[.]129:9099/inst178490.hta",
+          "hxxp://2.57.122[.]129:9099/p/hb/%COMPUTERNAME%",
+          "hxxp://2.57.122[.]129:9099/cmd?h=%COMPUTERNAME%"
+        ]
+      },
+      "links": [
+        "https://watchtowr.com/intelligence/active-exploitation-insights-from-nemesiis-cve-2026-142748/",
+        "https://github.com/watchtowrlabs/nemesiis-cve-2026-142748-iocs"
+      ]
+    }
   }
 ]

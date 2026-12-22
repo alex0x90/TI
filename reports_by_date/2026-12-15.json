@@ -2684,5 +2684,70 @@
         "https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-15",
+      "title": "Killing Me Softly: TA393 Hackers-for-Hire Cultivate Gulf Targets for Credential Phishing",
+      "summary": "TA393 is a suspected hacker-for-hire group conducting low-volume, highly targeted credential phishing against government, energy, and finance organizations in the United Arab Emirates and Saudi Arabia, as well as consultancies and law firms that serve them. The group first sends benign conversation-starter messages without links or attachments, then delivers a phishing link once the target responds. Its credential harvesting pages use an adversary-in-the-middle kit, EvilGinx, which proxies the Microsoft login flow including the MFA prompt, and the group also abused a national digital identity service's open redirect. Mobile campaigns harvested Apple credentials or used Signal device-pairing QR codes to gain persistent message access. Proofpoint assesses the operators work a Sunday-to-Thursday schedule at UTC+3 and are likely non-native English speakers who machine-translated Arabic lures, while attribution to a specific country remains unresolved. Defenders should watch for benign outreach that precedes phishing links in the same thread.",
+      "completeness": "Medium",
+      "threats": [
+        "Credential_harvesting_technique",
+        "Evilginx_tool",
+        "Aitm_technique"
+      ],
+      "geo": [
+        "Arab emirates",
+        "Saudi arabia",
+        "Saudi",
+        "Middle east",
+        "United arab emirates"
+      ],
+      "software": [
+        "Outlook",
+        "Gmail",
+        "WhatsApp",
+        "WeTransfer",
+        "Microsoft 365"
+      ],
+      "iocs": {
+        "domain": [
+          "authinc[.]help",
+          "defaults[.]site",
+          "defaultsync[.]cloud",
+          "uaemissions[.]com",
+          "alertinfo[.]co",
+          "defaultaccess[.]com",
+          "digitaleid[.]ae",
+          "emails[.]media",
+          "msenonline[.]live",
+          "updates[.]onl",
+          "visituae[.]events",
+          "msidweb[.]com",
+          "web-signal[.]org",
+          "com-ar[.]re",
+          "mfadata[.]cc",
+          "webqr[.]org",
+          "appuser[.]online",
+          "dashboards[.]onl",
+          "mediamail[.]news",
+          "oauthsync[.]link",
+          "joinwebmeeting[.]com",
+          "msliteonline[.]com",
+          "msupdate[.]co",
+          "psecure[.]online",
+          "publish[.]email",
+          "uaetoun[.]org",
+          "drive.idstatus[.]co"
+        ],
+        "url": [
+          "hxxps://drive.idstatus[.]co/Shared-document/Report.pdf",
+          "hxxps://drive.idstatus[.]co/UAE_Sudan.bloddywar"
+        ]
+      },
+      "links": [
+        "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing?__scribleNoAutoLoadToolbar=true"
+      ]
+    }
   }
 ]
