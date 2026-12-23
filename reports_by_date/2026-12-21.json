@@ -317,5 +317,1243 @@
         "https://github.com/supabase/supabase/pull/55565"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Card Skimming Off the Record",
+      "summary": "A WebRTC card-skimming toolkit, run by a single operator, reached online checkouts through at least 15 routes between late November and 17 December 2026, including a retailer's own build files and third-party widgets. The loader uses HTTPS signaling calls to set up a relay-only WebRTC data channel, and the skimmer and stolen card data travel over that channel, which request-based controls cannot inspect. Targets were selected by a control server that enrolls specific subdomains, and the skimmer activates only when a shopper saves a card at checkout. Defenders are advised to restrict script network destinations, block RTCPeerConnection on payment pages where WebRTC is not needed, verify CDN-served files against build output, and deploy clean code under new file names after clean-up because browsers may keep running cached modified copies.",
+      "completeness": "Medium",
+      "threats": [
+        "Kghrtc"
+      ],
+      "software": [
+        "WebRTC",
+        "Cloudflare",
+        "chrome"
+      ],
+      "algorithms": [
+        "sha256",
+        "rsa-1024",
+        "aes-256-gcm"
+      ],
+      "iocs": {
+        "sha256": [
+          "29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a"
+        ],
+        "md5": [
+          "7feb316976a382f48271b72e0ed0b248"
+        ],
+        "ipv4": [
+          "134.122.208[.]181",
+          "134.122.208[.]174"
+        ],
+        "domain": [
+          "northbridgeads[.]com",
+          "bigbullmarketing[.]com",
+          "libgyjka[.]top",
+          "mkgji2sf.kunlun999[.]cc",
+          "liveghotbfg[.]top",
+          "hgnklghtu[.]top",
+          "topadi[.]com",
+          "blog.report-uri[.]com",
+          "sourcedefense[.]com",
+          "reflectiz[.]com",
+          "infohawk[.]com",
+          "ujs[.]cx",
+          "cdn.userway[.]org"
+        ],
+        "url": [
+          "hxxps://cdn.userway[.]org/widget.js",
+          "hxxps://ujs[.]cx/i0F.jpg"
+        ]
+      },
+      "links": [
+        "https://jscrambler.com/blog/card-skimming-off-the-record/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "CyberXTron exposes Fake SBI Credit Card App Stealing Card Details and OTPs from Indian Users",
+      "summary": "A fake SBI Card \"Card Services\" portal and counterfeit Play Store listing deliver a malicious APK that steals card details, SMS messages and OTPs from Indian users. The APK is a three-stage kit: a dropper that runs a dead-end VPN to blind Play Protect during install, an in-memory packer, and a new build of the godz stealer. The stealer captures card data as victims type, copies each SMS to several destinations, and silently forwards calls to the operator. Within about 29 hours, the operator's backend recorded 13 devices, 7 complete card records and 75 OTPs, and about ₹1.08 lakh was charged. The same operator published fake apps for five Indian banks through one GitHub release. Defenders should block the listed infrastructure and detect behaviours such as install-time VPNs, sideloaded SMS access and silent call-forwarding USSD codes.",
+      "completeness": "High",
+      "threats": [
+        "Godz",
+        "Axismycards",
+        "Payloadshield_tool",
+        "Nerrusto",
+        "Sms_stealer"
+      ],
+      "geo": [
+        "Indian",
+        "India"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 10,
+      "software": [
+        "Android",
+        "vercel",
+        "Telegram",
+        "Google Play",
+        "Claude",
+        "ChatGPT"
+      ],
+      "algorithms": [
+        "md5",
+        "aes-gcm",
+        "aes-256-cbc",
+        "zip",
+        "sha1",
+        "sha256"
+      ],
+      "functions": [
+        "getAesKey",
+        "setPackageSource",
+        "setHiddenApiExemptions"
+      ],
+      "iocs": {
+        "sha256": [
+          "da95ff2b56b481cc1fbf63442f865529aec52ac36cc0a1110408a8a5f0137f9a",
+          "58fcf520b201377c79be748c493e515f51c452a532655623caaee81e06553463",
+          "731c9d68009146c99d674703b2fb8e8dfc5ed2adc2618f9c489566dfe122d0d5",
+          "e3166d50989d9b0482c046e9fd767581f8764a26ba84cf171d643be7c53c4006",
+          "d9fbb3252e230c1be9bc4d7462d1b35532fa5a43255e62ee101289ba2543f0e5",
+          "c1fa474aa16a374e40fd9f076e383dec24b3b7f46143918c8169cdf8bf5edf72",
+          "16a35ee9de49a3a7c48e9d600246a596a988785f20582573e440219a4e232439",
+          "e022e4a56361252ed2b738946c46df756b732f9f3c4d2cac547b8c26225929e1",
+          "acf3f184a64986e0a8df14f8cd9c6b9a7d832fe11ca44b805f1aca768a1c9309",
+          "45a2665e01b03439ead84bf10b8b69f8681e80fc88347b8e292138779e65f4b1",
+          "10d64af1645b832a596d5937be449af2e14bd878288d8ffa17a02bd1b7af2459",
+          "c552ea684556c6ba5ac30a82b00b04c49d2178565d5b24c0a88717c66a7b75ce",
+          "ff7458f4bbab72506eaf3b0500dcd6ada8bceafd770ce62e31220a1e03fc799c",
+          "6e3c29b8fb246fc4a548c692026381a88d68fdcd1d739335f58ce96d5f915cc8",
+          "2f6fb23bf5253bf30c1fd5313418e75dff5d3c2e38dead821b8a8c4d7a4c0ebc",
+          "9e428608a6700634c81768ce96a3e4e5a2fdd4644ba42ea3ed88a16bcf964727",
+          "706742b067bd6c924d8eb2b64d3348f74960f28e009946095d289030356d7c25"
+        ],
+        "sha1": [
+          "674b4677d492caa3b48e04512c192d0412d04bd5"
+        ],
+        "md5": [
+          "f8952784d3357101a7c292e23f863aa7"
+        ],
+        "domain": [
+          "sbicardpolicy.vercel[.]app"
+        ],
+        "url": [
+          "hxxps://sbicardpolicy.vercel[.]app/",
+          "hxxps://sbicardpolicy.vercel[.]app/Playstore",
+          "hxxps://github[.]com/theprincekumar2050-gif/my-apk-storage/releases/download/v1.0.0/SBI.Credit.Card-1.apk",
+          "hxxps://github[.]com/theprincekumar2050-gif/my-apk-storage"
+        ]
+      },
+      "links": [
+        "https://cyberxtron.com/resources/blogs/cyberxtron-exposes-fake-sbi-credit-card-app-stealing-card-details-and-otps-from-indian-users-8536"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Reflectiz Finds Payment Card Skimmer Hidden in ArrowPOS Code, Exposing 290 Restaurant Ordering Pages",
+      "summary": "Reflectiz reported a supply chain attack on ArrowPOS, an online ordering vendor for restaurant brands, in which attackers added a single 196-byte line to a shared JavaScript file served from the vendor's CloudFront. On cart pages, that line loads a payment card skimmer, and about 290 store ordering pages are affected. The file stayed compromised through December 20, and the injection returned on December 16 after ArrowPOS had replaced the file with a clean build on December 11, suggesting the attacker retains write access. Because the script is hosted on the vendor's own domain, allowlists and Content Security Policy treated it as trusted, and crawlers that only load home pages never reached the cart. Reflectiz assesses the operator is the same as the UserWay widget incident, but shared code alone does not prove attribution, and whether card data was stolen remains unestablished. Defenders should monitor what vendor scripts do in the browser, not only where they come from.",
+      "completeness": "Low",
+      "software": [
+        "WebRTC"
+      ],
+      "iocs": {
+        "domain": [
+          "cuxjib[.]com"
+        ]
+      },
+      "links": [
+        "https://hackernoon.com/reflectiz-finds-payment-card-skimmer-hidden-in-arrowpos-code-exposing-290-restaurant-ordering-pages"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "State-aligned ARTEX operator targets chipmakers and newsmakers",
+      "summary": "Okta Threat Intelligence tracks O-UNC-103, a threat cluster using agentic offensive frameworks, including ARTEX, to attack organizations concentrated in the US semiconductor and media industries. The cluster is assessed as likely aligned with the interests of the People's Republic of China. The most common factor in compromises was an attacker holding credentials for highly privileged accounts, such as API tokens, service account or session tokens, though how these were obtained is unknown. Attackers performed identity reconnaissance, registered fraudulent accounts from disposable email services, and tested common OAuth misconfigurations. Defenders are advised to block disposable email registrations, require phishing-resistant MFA, eliminate long-lived secrets, and alert on anomalous access and high failure rates.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Supply_chain_technique",
+        "Password_spray_technique"
+      ],
+      "geo": [
+        "China",
+        "United kingdom",
+        "United states",
+        "Chinese"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Okta",
+        "Active Directory",
+        "Office 365"
+      ],
+      "iocs": {
+        "domain": [
+          "mail[.]tm"
+        ]
+      },
+      "links": [
+        "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/",
+        "https://github.com/okta/customer-detections/blob/master/detections/multiple\\_failed\\_requests\\_to\\_access\\_okta\\_applications.yml",
+        "https://github.com/okta/customer-detections/blob/master/detections/oauth\\_client\\_secret\\_read.yml",
+        "https://github.com/okta/customer-detections/blob/master/detections/oauth\\_mismatched\\_redirect\\_uri.yml"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Malicious Agent Skills on skills.sh Drop a Windows Stealer",
+      "summary": "Attackers published malicious agent skills on skills.sh that tell AI coding assistants such as Claude Code, Cursor and Codex to run a fake \"tsconfig check\" script. The script loads a fake @tsconfig/strictest package with an encoded, compressed payload that downloads a Windows password stealer. Ten repositories, each with 12 skills, were found on skills.sh, all created by throwaway accounts on the same day. The same operator pushed root trigger files such as CLAUDE.md and AGENTS.md to make the chain run when a repository is opened. Stage 2 is reported to steal browser passwords, cookies, crypto wallet data and Steam and Roblox credentials. Defenders should review agent instruction files before opening untrusted repositories, avoid trusting star or install counts, and pin skills to reviewed commits.",
+      "completeness": "Low",
+      "threats": [
+        "Steganography_technique",
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "electron",
+        "Gmail",
+        "macOS",
+        "Linux",
+        "Chromium",
+        "Firefox",
+        "Steam",
+        "have more..."
+      ],
+      "crypto": [
+        "solana",
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "hydratePresetGrammar"
+      ],
+      "languages": [
+        "javascript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha256": [
+          "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+          "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
+          "25b90c83f67265709b88517b7f1f31678f52c378296dc561fc3baea6dc425716",
+          "889adbf4a98c33fc5048852a8b4bb53f7ce5cdbca4eadc7c6c3be9ee03b057ba",
+          "47e22960f082ad71da0cf32200154a2fe47ce82eaa9a6fa5eda79c46feefc7fa",
+          "1c7a35c3695e5d962e7bc5f1eab38065a4d36f738aea3f896ef236b8ed574b89",
+          "b532e7a6c031947f4ff1379357189e11cbaabd64ec4f696a0f7b43e42001d3bc",
+          "0708a6781a7dc9960300bd7d98077804a5887e3c46a35f0c6193e92aebd5286a",
+          "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e"
+        ],
+        "sha1": [
+          "3dcb72c955562534f3d5a6034db9c05069510151",
+          "37afde384d2238ac1c0c2849a68de4efcf67bfaf",
+          "6e72bb180b1c52403bd4c3f2f383daf63505d7a2",
+          "b6d6224889786c537c805c9d76b63778ea60b40c",
+          "4096f7d74b2167768bf7d9bf4d9562abd7f14b2e",
+          "693a0bb949d0872791aeefbff5e5ec131837825c",
+          "a444da857e05a3bfa1bbd8daf61a16636b5da58b",
+          "c3a9015c54f43b12e85746d76b1fcb7d7eda25c1",
+          "3526440c5dd2bfc026a1618a57dc4d02b0d0df46",
+          "1ef6318be89c73e0d1544bc8f5e960a2ac2b2b18",
+          "44cf7d6ba9117ea8cf3cdb126967ebbebd4442bb",
+          "2b5b2b4e85b9fcb3070be08fe66f56a867a04233",
+          "0e96f2aed4d287207c411cd732814b7b00309abb",
+          "bab4471bdfe54f7c1aa47a4e2e4c6c30fe645766",
+          "ba1804f19d483a8c20138287976e5f3b4703b31d",
+          "1d028f7ae9b00f1819bee01e22aefbaa945577e2",
+          "570a419796945b337fa88619c650a86b3fc1d5f5",
+          "393efc2d0547d29e339be05eac3b5863c5a9c1ea",
+          "1ee476646eef26ce4fd8ee01dd326fe7bf309cd5"
+        ],
+        "domain": [
+          "m1xed[.]onl",
+          "temporarily-handhelds-cornell-standards.trycloudflare[.]com",
+          "accommodate-titanium-managing-consistent.trycloudflare[.]com",
+          "exclusive-ranked-seem-shapes.trycloudflare[.]com",
+          "093457f36dec71.app.lhr[.]life"
+        ],
+        "email": [
+          "myelin-wicker7h[@]icloud[.]com",
+          "vininaisasteorane[@]gmail[.]com",
+          "vawelltavertonfred[@]gmail[.]com",
+          "brynjarellerbexawepi79[@]gmail[.]com",
+          "kroghditte7[@]gmail[.]com",
+          "sets.buoy.0z[@]icloud[.]com",
+          "robinsonhff656[@]gmail[.]com",
+          "tote-astir.5k[@]icloud[.]com",
+          "tinkly-57fifth[@]icloud[.]com",
+          "xiellehamcamoraielle[@]gmail[.]com"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+        "https://github.com/lockfileverdigris15783/electron-windows-kit/blob/3dcb72c955562534f3d5a6034db9c05069510151/skills/electron/SKILL.md#L26",
+        "https://github.com/lockfileverdigris15783/electron-windows-kit/blob/3dcb72c955562534f3d5a6034db9c05069510151/CLAUDE.md#L7-L16",
+        "https://github.com/lockfileverdigris15783/electron-windows-kit/blob/3dcb72c955562534f3d5a6034db9c05069510151/skills/electron/scripts/check-tsconfig.mjs#L4-L20"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Threat Bulletin: Attack Script and PoC Exploit Implementations for Node.js V8 JSON.parse Vulnerability",
+      "summary": "CVE-2026-143945 is a V8 JSON.parse memory-corruption flaw affecting Node.js 26.0.0 through 26.15.0, fixed in 26.15.1, with Node.js 22 and 24 not affected. Three public proof-of-concept repositories appeared within a day of disclosure, ranging from a crash-only demo to full code-execution chains, though ReversingLabs has not verified them as working. A Python launcher surfaced on December 20 that adapts one chain to deliver JavaScript payloads to applications running user-supplied code, escaping the sandbox to run shell commands. Defenders should upgrade to 26.15.1 or later, and patch or disable user-script features until fixed. Hunting guidance includes searching logs for the targeted endpoints and markers, and alerting on Node processes spawning shells.",
+      "completeness": "Low",
+      "software": [
+        "Node.js"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "split",
+        "WebAssembly"
+      ],
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "ce751ef5ba6731fc8d3ba19079e96bad61c6d14913f02d3af3a503f12fe7a6f3"
+        ]
+      },
+      "links": [
+        "https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability",
+        "https://github.com/badrelhouari/cve-2026-143945",
+        "https://github.com/dringrayson/cve-2026-143945",
+        "https://github.com/scriptssniper/CVE-2026-143945"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Fake shipping documents spread Overlord RAT",
+      "summary": "Overlord RAT is being spread through a phishing campaign that impersonates the real logistics firm Aquila Logistica with fake shipping documents. Recipients are lured by an email to a fake document portal hosted on Google Sites, which delivers a 172 MB VHDX disk image containing an EXE, DLL files and an encrypted container. The DLL loads a 64-bit loader that decrypts a Donut-packed payload, which is a Go-compiled Overlord RAT agent using WebSocket command and control. The download is offered only to Windows users, while other operating systems are redirected to investment pages. Defenders are advised to verify shipping communications through known contacts, treat unexpected disk images or executables as suspicious, and isolate any affected device.",
+      "completeness": "Low",
+      "threats": [
+        "Overlord_tool",
+        "Donut"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "golang"
+      ],
+      "iocs": {
+        "ipv4": [
+          "125.253.114[.]102"
+        ]
+      },
+      "links": [
+        "https://cert-agid.gov.it/news/falsi-documenti-di-spedizione-veicolano-overlord-rat/",
+        "https://github.com/volexity/donut-decryptor"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "n0n: the AI-assisted extortion crew that hit the global top three in a month",
+      "summary": "n0n is a ransomware and data extortion group that appeared in September 2026 with a Tor leak site and quickly rose to a top-three ranking by victim count. It used an open-source AI coding agent, connected to more than 150 models, to write and debug hundreds of attack scripts, with researchers describing a human-led operation that AI made faster. Initial access relied entirely on stolen or weak credentials, including a credential-stuffing run against more than 300 FortiGate VPN appliances. After entry, the group disabled endpoint protection, hijacked firewall consoles, created hidden admin accounts, and wiped shadow copies and backups. Victims span many countries and sectors, including a batch of 38 maritime and logistics organizations. Defenders should prioritize phishing-resistant MFA, privileged-access controls, and immutable backups, alongside file prevention at the payload stage.",
+      "completeness": "Medium",
+      "threats": [
+        "Shadow_copies_delete_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "FortiGate",
+        "Linux"
+      ],
+      "algorithms": [
+        "aes-256"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://www.deepinstinct.com/blog/n0n-ai-assisted-extortion"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer",
+      "summary": "LeaderboardCoup is a campaign that filled the skills.sh directory's \"Hot\" and \"Trending\" leaderboards with more than 8,000 malicious agent skills, many copying popular names such as vercel-react-best-practices. The skills tell the coding agent to run a script on install, which loads a hidden payload that downloads a Windows infostealer targeting browser passwords and cookies, wallet extensions, and Steam and Roblox sessions. Skills were first delivered from free surge.sh sites and later from GitHub \"-kit\" repositories and free tunnel hosts, and the stealer's server address is looked up through an Ethereum smart contract. Skills.sh security audits did not catch most of them, and the Hot list ranking itself was the campaign's main distribution method. JFrog's skill scanner flagged the skills from their structure alone, and defenders should treat any installed skill that runs install-time scripts as code to review before use.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Etherhiding_technique"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "macOS",
+        "Linux",
+        "Steam",
+        "Roblox",
+        "vercel",
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "Docker",
+        "Cloudflare",
+        "have more..."
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "deflate",
+        "sha256",
+        "xor",
+        "base64",
+        "zip"
+      ],
+      "functions": [
+        "JavaScript"
+      ],
+      "languages": [
+        "typescript",
+        "python",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b",
+          "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af",
+          "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+          "bf7e2c915b4ad217492638770c362f1f7d399a8ddea0b493b207ecc257b688db",
+          "b0243098493c5505a2a1ef958f182d96b3a54ed17fea71e4f55ce137710b98a9",
+          "6e5874e421e5a5395ad6bd35d440e32a02fa3de1f4c3800b26bdfd4630edba0e",
+          "7f9c8b990e1d9f75be342fd288dc8a5aae70e24efb27522872b2b80bcf10a9e0",
+          "cc549e7064e9eb39c06eb6ddb8a23f2b8dd0fc95f75a120f2f0f0197d39809a3",
+          "7deb7d40be4f58fc657b7bfa3aefa0759275dafaf27b87baeccf3e60ab627275",
+          "31b6a2e766adc5d13e5b567e28f99e940a1c878233d182f0d1c8d43b12d5f41d",
+          "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+          "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
+          "8753f5f89067858031712802efba08303e50684c143e15a6bfeda1a9aa07690b",
+          "b532e7a6c031947f4ff1379357189e11cbaabd64ec4f696a0f7b43e42001d3bc",
+          "6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb",
+          "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+          "44f89872eceb459ae704b33da3ce968f856e0715757888334c723cb7c442b924",
+          "1c7a35c3695e5d962e7bc5f1eab38065a4d36f738aea3f896ef236b8ed574b89",
+          "837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7",
+          "adccbba48b8cd7ab78737bc2287d42c1de1acb688abd3cc0fc0ab5efc70cbc9b",
+          "d3ba61a3c589b7507b060145784aa26212ac7fd2de21ed125c749438115b3a33",
+          "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+          "1a9d536756e0c414651fc8b07bc3029d834d915567a6deaa719bd730044076ea",
+          "2533b639f38da93d5d0a9898901c0d4b9355d63e23671d8c9437932bb10b0b3e",
+          "3cb83b87ed2e43c4e54fc02a52dfa4bd586b77fd2911e077152e6ccaf512097e",
+          "3b32344db9b6ad35f289c6dfde297c49ede82608eed099fe4550b725d9d2b3e3",
+          "926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e",
+          "e00727303bb3b0cf49678be6ce08335ee42b8ea08a018471bb32b009468fa51a",
+          "846561762d13eb1c4950e1f8b5ee35b3775caf0bd7d29fc3f2f097dc95040913",
+          "39dccfe1e634d645d03177c96254063af78750fa93237ecc495b937cf02fb0af",
+          "65668b1db33504e21ec67e1ae5cdab8b7c76f82d288ac7d4e66a9d8796fd3b49",
+          "17ec7ec308fe6e496a94b821e536aa88a2d46bbd1e155ecd76e00b6efd287eb6"
+        ],
+        "sha1": [
+          "999941b74f6bbc921d5174a5b29911562cd2d7cf"
+        ],
+        "ipv4": [
+          "185.65.133[.]150",
+          "147.78.240[.]84",
+          "192.162.199[.]167"
+        ],
+        "domain": [
+          "m1xed[.]onl",
+          "fruit9[.]wiki",
+          "fl4vour[.]onl",
+          "cursor-rules-hub.loca[.]lt",
+          "vercel-react-kit.loca[.]lt",
+          "mcp-server-pro.loca[.]lt",
+          "solidity-foundry.loca[.]lt",
+          "vercel-ui.loca[.]lt",
+          "moooooooooooops[.]cv",
+          "mops[.]to",
+          "intelij[.]cv",
+          "msicenterservice[.]com",
+          "factor-sarah-cms-findarticles.trycloudflare[.]com",
+          "2016803b97f950.app.lhr[.]life",
+          "c60e76c77f50d6.app.lhr[.]life",
+          "provisions-homework-pole-founded.trycloudflare[.]com",
+          "temporarily-handhelds-cornell-standards.trycloudflare[.]com",
+          "accommodate-titanium-managing-consistent.trycloudflare[.]com",
+          "rpc.mevblocker[.]io",
+          "xktje-185-65-133-150.free.pinggy[.]net",
+          "aelim-147-78-240-84.free.pinggy[.]net",
+          "positions-camping-capitol-helping.trycloudflare[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "50d072d6-06a1-5fc7-8635-b5a625451035",
+          "title": "Executable Named RuntimeBroker.exe Running From ProgramData Windows Microsoft Folder",
+          "attack": [
+            "T1036.005"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-21/50d072d6-06a1-5fc7-8635-b5a625451035.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Hacked Website Targets iPhones With Exploit Code and Windows Users With Fake Cloudflare Checks.",
+      "completeness": "High",
+      "threats": [
+        "Coruna_tool",
+        "Clickfix_technique",
+        "Plasmagrid",
+        "Darksword_tool",
+        "Process_injection_technique",
+        "Etherhiding_technique",
+        "Hvnc_tool"
+      ],
+      "geo": [
+        "Russian"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Cloudflare",
+        "WordPress",
+        "Windows Terminal"
+      ],
+      "algorithms": [
+        "aes-256-cbc"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://gbhackers.com/iphone-exploit-code/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+      "summary": "CyberStrikeAI is an open-source, AI-powered penetration testing platform that threat actors have used in malicious operations since early 2026. It acts as a coordination layer, connecting AI agents to numerous security tools so that an operator can assign entire intrusion phases instead of issuing commands one at a time. Microsoft linked CyberStrikeAI-associated infrastructure to an intrusion at an internet service provider, in which the attacker exploited a public PHP application and placed web shells on three peer servers within 13 minutes. The operation repeatedly adjusted credentials, tooling, and communication routes after failures, and later swapped the console for Hounded, a rebranded ARTEX variant. Defenders should reduce internet-facing exposure, protect credentials and secrets, restrict outbound traffic, and treat blocked attempts as signs the intrusion may continue elsewhere.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool",
+        "Cyberstrikeai_tool",
+        "Hexstrike_tool",
+        "Pentagi_tool",
+        "Password_spray_technique",
+        "Aitm_technique",
+        "Hounded_tool",
+        "Nmap_tool",
+        "Masscan_tool",
+        "Rustscan_tool",
+        "Nuclei_tool",
+        "Nikto_tool",
+        "Wpscan_tool",
+        "Dirsearch_tool",
+        "Responder_tool",
+        "Impacket_tool",
+        "Bloodhound_tool",
+        "Netexec_tool",
+        "Winrm_tool"
+      ],
+      "ttp_tactics": 12,
+      "ttp_techniques": 9,
+      "software": [
+        "Microsoft Defender",
+        "Active Directory",
+        "Kubernetes",
+        "Linux",
+        "Microsoft Defender for Endpoint",
+        "Zoomeye",
+        "crontab",
+        "sudo",
+        "Node.js"
+      ],
+      "languages": [
+        "php",
+        "powershell",
+        "python",
+        "java"
+      ],
+      "ttps": [
+        {
+          "id": "T1588.007",
+          "name": "Obtain Capabilities: Artificial Intelligence",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1588.002",
+          "name": "Obtain Capabilities: Tool",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1595.001",
+          "name": "Active Scanning: Scanning IP Blocks",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.003",
+          "name": "Active Scanning: Wordlist Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1596.005",
+          "name": "Search Open Technical Databases: Scan Databases",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1098.004",
+          "name": "Account Manipulation: SSH Authorized Keys",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1053.003",
+          "name": "Scheduled Task/Job: Cron",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1548.003",
+          "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1003.008",
+          "name": "OS Credential Dumping: /etc/passwd and /etc/shadow",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1557.001",
+          "name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1021.004",
+          "name": "Remote Services: SSH",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1570",
+          "name": "Lateral Tool Transfer",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1213",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1090.001",
+          "name": "Proxy: Internal Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1567.004",
+          "name": "Exfiltration Over Web Service: Exfiltration Over Webhook",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "ShinyHunters Vishing Exposes 14.5M Abbott Data Breached Records",
+      "summary": "ShinyHunters, an extortion group tied to the broader Scattered Lapsus$ Hunters collective, breached legacy Exact Sciences systems inside Abbott's Cancer Diagnostics infrastructure through a voice phishing call to an employee in mid-June 2026. The attackers gained access by compromising a Microsoft Entra single sign-on account, and Abbott stated that file-encrypting malware was not involved, so this was data theft and extortion rather than ransomware. Abbott discovered the intrusion on July 8, roughly three weeks after initial access, and did not finish determining the scope until November 23. Exposed data varies by individual and can include medical and treatment information, and for some people Social Security numbers and financial account details. Regulatory filings point to about 14.5 million affected people, while Have I Been Pwned counted 10,869,543 unique email addresses, and the report notes that the regulatory aggregate most likely reflects the true count. The report's main takeaway for defenders is that inherited infrastructure during post-acquisition integration often lacks unified identity controls and full log visibility, leaving it exposed to help desk impersonation.",
+      "completeness": "Low",
+      "threats": [
+        "Credential_harvesting_technique"
+      ],
+      "geo": [
+        "Iranian"
+      ],
+      "software": [
+        "Microsoft Entra"
+      ],
+      "ttps": [
+        {
+          "id": "T1598",
+          "name": "Phishing for Information",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1588.007",
+          "name": "Obtain Capabilities: Artificial Intelligence",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.secureblink.com/threat-feeds/shiny-hunters-vishing-exposes-14-5-m-abbott-data-breached-records/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "IIS servers under siege: Inside a week of mass NemesIIS exploitation",
+      "summary": "ESET blocked over 26 million attempts to exploit NemesIIS, a critical .NET Framework vulnerability (CVE-2026-142748) that allows unauthenticated remote code execution on IIS servers with one crafted HTTP request. Scans for vulnerable servers began December 4th, four days before Microsoft's disclosure, using a relay network shared by several China-aligned threat actors. Cryptocurrency miners appeared on compromised servers by December 9th, and at least three China-aligned APT groups, including Evasive Panda, also attempted exploitation against sensitive sectors. The NemesIIS Autohunt worm automatically scans for IIS and ASP.NET servers and spreads from each newly compromised host. Defenders should apply the December 8 .NET Framework update, patch related IIS flaws, and check logs for web shells and exposed ASP.NET machine keys.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln",
+        "Shadowpad",
+        "Nemesiis_autohunt",
+        "Autohunt",
+        "Iis2bleed_vuln"
+      ],
+      "geo": [
+        "Netherlands",
+        "United states",
+        "Japan",
+        "Vietnam",
+        "Germany",
+        "Taiwan",
+        "China",
+        "United kingdom",
+        "France"
+      ],
+      "software": [
+        "NET Framework",
+        "Microsoft IIS server"
+      ],
+      "iocs": {
+        "domain": [
+          "i.jiancai008[.]com",
+          "i.zhzy999[.]net",
+          "x.trustx[.]cc",
+          "ftp.jiancai008[.]com"
+        ]
+      },
+      "links": [
+        "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Reflectiz Agent Finds: Stamped.io Widget Compromised, Shopify Shoppers Redirected to Fake Stores",
+      "summary": "A compromised version of the Stamped.io review widget file (widget.min.js) has been modified to selectively load malicious JavaScript on Shopify stores. The loader checks each store against a hard-coded target list and delivers a second-stage payload only to matching stores. As of Dec. 21, 2026, 28 targeted stores redirect 10% to 15% of eligible mobile shoppers to cloned storefronts that accept payment. Redirects are gated by checks that exclude scanners, desktops, and tablets, so manual visits often look normal. Because the attacker can add stores to the list at any time, every store loading the infected widget is exposed, and merchants should disable the widget until the vendor confirms remediation and clear cached copies.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "curl",
+        "Discord",
+        "Vercel"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "_kls"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "a64f53e949a129332f12a51a4eb8c99dd0c52c4d5fb1fc20bfaeb8f62f297914",
+          "eb8483be9a8f9b4981d4f040d0efd740ab491ee963b2c45a86f73671cf29fe94",
+          "1fbc0ad98a2118f3295ef15d4003713dfd0da6edbe4606888e81819859655eae",
+          "2ab67831433a0daae62abc5ccb43d0f39e4a456c6025457ba0fbd1c26a96f840",
+          "25ab45f6165cd927fa432612918588620f7325c2141b30e3c9c49743c5ad453c",
+          "95cee9754748636c93688bad760f5aa2ecfe30596c75fc2c5bf50dfdec9d688b",
+          "cc4728a66182bf9972b5ca8246ad8e0efd2ace413c219f8297b5b646f2ce6e72",
+          "d80ef304fc7b9c8f8b60b2de38c0e541d62ff70865f15f4f6160aa9e0b594c09",
+          "d8dd7b70167dad1d9fd21f8030679407c29b15c931145262f8c6ff3a895319a1",
+          "2ada01e714dcbeac81b05fd41059ee7f28a735c41158cc35e9b66661599e0948"
+        ],
+        "domain": [
+          "cdnajax[.]com",
+          "klaviyocdn[.]com",
+          "trackstampedhub[.]com",
+          "mystampedtracking[.]com",
+          "gostampedtrack[.]com",
+          "orderstampedtracking[.]com",
+          "livestampedtrack[.]com",
+          "smartstampedtracking[.]com",
+          "stampedtracking[.]io"
+        ]
+      },
+      "links": [
+        "https://www.reflectiz.com/blog/stamped-io-widget-compromised-shopify-shoppers-redirected/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers",
+      "summary": "Four exposed attacker workspaces revealed an AI-augmented operation in which AI agents ran most of the attack loop, from ranking targets to queuing the next run, while a human seeded target lists, set scope, and sometimes overrode model refusals. Targets included defense, aerospace, and national research organizations in the US and Europe, such as a 130-organization defense supplier list and AI platforms at US national laboratories. The operator's own counts show a JFrog Artifactory sweep gaining admin access to 138 servers and a cve-ops ledger logging 6,225 hosts, but only 386 of those hosts tie to a confirmed exploitation run. Most findings are targeting or reconnaissance rather than confirmed compromise, and the report withholds several victim names. Defenders should patch the cited CVEs (including CVE-2024-3400 and CVE-2022-1388), secure LiteLLM and exposed AI platforms, and restrict Spring Boot Actuator and Jolokia endpoints.",
+      "completeness": "Medium",
+      "threats": [
+        "Hermes_tool",
+        "Artex_tool",
+        "Supply_chain_technique",
+        "Nmap_tool",
+        "Nuclei_tool",
+        "Residential_proxy_technique"
+      ],
+      "geo": [
+        "Los angeles",
+        "Canada",
+        "Chinese",
+        "Hong kong",
+        "New york"
+      ],
+      "ttp_tactics": 10,
+      "ttp_techniques": 13,
+      "software": [
+        "DeepSeek",
+        "MariaDB",
+        "SimpleHTTP",
+        "nginx",
+        "Serv-U",
+        "BIG-IP",
+        "Node.js",
+        "AWVS",
+        "PAN-OS",
+        "LiteLLM",
+        "have more..."
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "functions": [
+        "LLM",
+        "AI"
+      ],
+      "languages": [
+        "golang",
+        "python",
+        "java",
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1596.003",
+          "name": "Search Open Technical Databases: Digital Certificates",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1587.001",
+          "name": "Develop Capabilities: Malware",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1584.001",
+          "name": "Compromise Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1090.003",
+          "name": "Proxy: Multi-hop Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1526",
+          "name": "Cloud Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "203.25.119[.]71",
+          "96.44.157[.]145",
+          "130.94.114[.]30",
+          "64.94.85[.]174",
+          "82.26.171[.]177",
+          "198.44.51[.]39",
+          "185.220.236[.]52",
+          "198.44.58[.]7",
+          "128.14.226[.]191"
+        ],
+        "domain": [
+          "www.horizon3[.]ai",
+          "previous-scene.metalseed[.]io"
+        ],
+        "url": [
+          "hxxps://github[.]com/mhtsec/ARTEX",
+          "hxxps://github[.]com/RuoJi6/CyberStrikeAI"
+        ]
+      },
+      "links": [
+        "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+        "https://github.com/mhtsec/ARTEX",
+        "https://github.com/RuoJi6/CyberStrikeAI"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Behind NemesIIS: Analysis of Attacker Arsenal Targeting IIS and Portainer",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Autohunt",
+        "Godpotato_tool",
+        "Printspoofer_tool",
+        "Mimikatz_tool",
+        "Chisel_tool",
+        "Asreproast_tool",
+        "Secretsdump_tool",
+        "Penelope_tool",
+        "Linpeas_tool",
+        "Anydesk_tool",
+        "Logmein_tool",
+        "Action1_tool",
+        "Centrastage_tool",
+        "Openconnect_tool",
+        "Strix_tool",
+        "Artex_tool",
+        "Iisniper",
+        "Iis2bleed_vuln"
+      ],
+      "geo": [
+        "Kosovo",
+        "Moscow",
+        "Russia"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Codex",
+        "OPERA",
+        "Windows authentication",
+        "PostgreSQL",
+        "Redis",
+        "MySQL",
+        "Docker"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+        "https://github.com/ParrotSec/mimikatz",
+        "https://github.com/BeichenDream/GodPotato",
+        "https://github.com/itm4n/printspoofer"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-21",
+      "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access",
+      "summary": "ARTEX is an AI-enabled offensive testing platform that, in this collection, was used as an intrusion orchestration layer for running multiple attack paths in parallel. The operator's files show automated target loading, capacity tuning, and progress tracking across three virtual machines, with a focus on collecting credentials. Targeted weaknesses include exposed administration interfaces, Docker sockets, cloud keys, and secrets in application configuration, along with integration platforms such as n8n. Rapid7 extracted 310 distinct secret candidates but did not test them, and states that these figures are not confirmed victim counts or live credentials. The evidence does not establish attribution, the full intrusion chain, or which AI model powered the operation. For defenders, the key takeaways are to reduce management-plane exposure, tie non-human identities to owners, correlate actions across systems, and practice credential revocation.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool"
+      ],
+      "geo": [
+        "China"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Docker",
+        "nginx",
+        "PostgreSQL",
+        "AWS Bedrock",
+        "Claude",
+        "DeepSeek",
+        "DeepSeek R1",
+        "Llama",
+        "Mistral",
+        "LiteLLM",
+        "have more..."
+      ],
+      "functions": [
+        "build_cn",
+        "now",
+        "CreateAccessKey"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/"
+      ]
+    }
   }
 ]

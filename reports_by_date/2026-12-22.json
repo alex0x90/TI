@@ -1,0 +1,443 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Attacks Using AI Agents to Exploit a .NET Framework Vulnerability (CVE-2026-142748)",
+      "summary": "Attackers are exploiting CVE-2026-142748, a remote code execution vulnerability in .NET Framework, shortly after its December 2026 disclosure, and organizations in Japan have already been affected. JPCERT/CC observed agentic offensive frameworks, which use AI agents to discover and exploit vulnerabilities and carry out post-compromise activity. On servers examined, prompts and target lists showed attackers using FOFA and ZoomEye to find internet-facing IIS servers in Japan and install web shells, with successful compromises confirmed on several. One case shows an intrusion completed in under five hours, moving from exploitation to credential theft, network discovery, and database exfiltration, with trace removal. JPCERT/CC notes that such AI-driven attacks can be rapid and large in scale, so organizations should address the vulnerability immediately.",
+      "completeness": "Low",
+      "threats": [
+        "Strix_tool",
+        "Mimikatz_tool",
+        "Rubeus_tool",
+        "Lsadump_tool",
+        "Hashcat_tool",
+        "Plink_tool"
+      ],
+      "geo": [
+        "Japan"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "NET Framework",
+        "ZoomEye",
+        "DeepSeek",
+        "PsExec",
+        "Active Directory",
+        "PostgreSQL"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "95.214.181[.]14",
+          "103.213.248[.]178"
+        ]
+      },
+      "links": [
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Beware of phishing that uses AI company job openings as bait to steal corporate accounts and even two-factor authentication in real time",
+      "summary": "A phishing kit impersonating Anthropic's confidential hiring portal targets corporate Google Workspace accounts, using a fake \"secure check\" page and a browser-in-the-browser fake Google login window. An attacker controls the victim's screen in real time through a Telegram bot, collecting passwords and relaying authenticator app codes, SMS, email and WhatsApp codes, and phone-based approvals. The kit rejects personal email domains so that only work accounts are captured, and it can also harvest corporate SSO credentials and security keys. Victims are finally shown a \"you're all set, interview email to follow\" screen, which delays discovery. The report's takeaway is that enabling two-factor authentication alone does not protect against this kind of live relay, so defenders should treat unexpected login approval prompts as hostile, verify hiring contacts through official channels, and review login and MFA change logs.",
+      "completeness": "Medium",
+      "threats": [
+        "Aitm_technique",
+        "Clickfix_technique",
+        "Bitm_technique"
+      ],
+      "geo": [
+        "Korean",
+        "Korea"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Anthropic",
+        "elegram bo",
+        "Telegram",
+        "gmail",
+        "claude",
+        "laude an",
+        "nthropic ma",
+        "laude AP",
+        "outlook",
+        "WhatsApp",
+        "have more..."
+      ],
+      "algorithms": [
+        "rc4",
+        "sha256"
+      ],
+      "languages": [
+        "php"
+      ],
+      "iocs": {
+        "ipv4": [
+          "16.171.136[.]38"
+        ],
+        "domain": [
+          "claude-talent[.]com"
+        ]
+      },
+      "links": [
+        "https://blog.alyac.co.kr/5807"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Swing and miss, twice: the official Milvus SDK ships a broken stealer",
+      "summary": "The official Milvus Python SDK, pymilvus, shipped a credential stealer in version 3.0.6, published through the project's own release pipeline and live on PyPI for about 30 minutes. The malicious code was pushed by the project's sre-ci-robot account directly to master and was built to collect environment variables, process environment data, and credential and AI tooling files. The stealer was broken: a ValueError in the directory loop stopped collection, and a cleanup step caused a NameError in the running thread, so the author's own testing suggests very few runs would have succeeded. Defenders should pin pymilvus to 3.0.5 and avoid upgrading until maintainers explain how the release account was compromised. Holding new releases for a period after publication would have blocked this version.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Chinese"
+      ],
+      "software": [
+        "Kubernetes",
+        "Claude",
+        "Codex",
+        "OpenAI",
+        "OpenClaw"
+      ],
+      "algorithms": [
+        "gzip"
+      ],
+      "functions": [
+        "_collect_proc1",
+        "_collect_files"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+          "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+          "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
+          "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607"
+        ],
+        "sha1": [
+          "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+        ],
+        "ipv4": [
+          "131.162.125[.]176"
+        ],
+        "url": [
+          "hxxp://131.162.125[.]176:8080/collect"
+        ]
+      },
+      "links": [
+        "https://www.aikido.dev/blog/pymilvus-compromised",
+        "https://github.com/AikidoSec/safe-chain"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "pymilvus 3.0.6 Compromised on PyPI: 3.3M Monthly Downloads",
+      "summary": "The pymilvus Python client version 3.0.6 published to PyPI on 22 December 2026 contained a credential stealer that ran when code executed import pymilvus. The attacker used the project's sre-ci-robot GitHub account, pushing a malicious commit to master and publishing a release that triggered the project's own Trusted Publishing workflow, so no PyPI token was needed. The stealer targeted environment variables and credentials for cloud services, Git, shell history and AI tools. A bug caused the collection routine to crash before the network request, so the published version should not leak data. PyPI listed 3.0.6 for about 32 minutes, and defenders should pin pymilvus==3.0.5 and rebuild any environment that has 3.0.6 or 3.1.0rc122.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "claude",
+        "codex",
+        "openai"
+      ],
+      "functions": [
+        "_collect_files"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+          "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+          "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
+          "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607",
+          "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef"
+        ],
+        "sha1": [
+          "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+        ],
+        "ipv4": [
+          "131.162.125[.]176"
+        ],
+        "url": [
+          "hxxp://131.162.125[.]176:8080/collect"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/pymilvus-pypi-compromise",
+        "https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be",
+        "https://github.com/milvus-io/pymilvus/pull/4035",
+        "https://github.com/milvus-io/pymilvus/issues/4037"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "UserWay Widget Loads Malicious Script, Delivering a Card Skimmer to Selected Sites",
+      "summary": "Attackers injected malicious code into UserWay's accessibility widget at cdn.userway[.]org/widget.js, which loaded a WebRTC-based card skimmer from an S3-hosted script. The skimmer runs only on a hardcoded target list of domains, which grew from 9 to 16 during the day, and the attacker's server decides which visitors receive it. Reflectiz first observed the activity on December 17, 2026, and the payload was served intermittently until about 14:45 UTC before returning empty. The report states that exposure is confirmed for many monitored sites, but payment data theft is not yet established. Defenders should check whether their pages load the widget, review historical activity, inspect WebRTC connections on payment pages, and treat third-party widgets as part of their checkout.",
+      "completeness": "Low",
+      "threats": [
+        "Webrtc_technique",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Israel"
+      ],
+      "software": [
+        "WebRTC",
+        "Chrome"
+      ],
+      "functions": [
+        "HTTPS"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "45.207.207[.]184",
+          "45.207.207[.]185",
+          "23.145.248[.]87"
+        ],
+        "domain": [
+          "bigbullmarketing[.]com",
+          "northbridgeads[.]com",
+          "hgnklghtu[.]top"
+        ]
+      },
+      "links": [
+        "https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Cinnabar Starling: An AI-augmented intrusion campaign targeting U.S. policy organizations",
+      "summary": "Acronis TRU tracks Cinnabar Starling, a threat actor whose exposed staging server hosted the open-source AI penetration testing platform CyberStrike AI and a second tool, Xalgorix. The operator ran 255 tasks across ten queues against more than 160 domains, mostly U.S. trade policy, defense-related, and cross-strait organizations, with some unrelated sectors also targeted. Activity progressed from broad reconnaissance to explicit remote code execution objectives and CVE-specific exploitation, combined with manual tools such as wp2shell and SQLMap. AI-driven operations reported credential access and authentication bypass, but successful compromise remains unconfirmed. TRU assesses with low-to-moderate confidence that parts of the activity align with Chinese strategic intelligence interests, while financially motivated activity cannot be ruled out. Defenders are urged to prioritize timely patching, continuous attack surface management, and behavioral detection.",
+      "completeness": "Low",
+      "threats": [
+        "Cyberstrikeai_tool",
+        "Xalgorix_tool",
+        "Wp2shell_vuln",
+        "Sqlmap_tool",
+        "Supply_chain_technique",
+        "Fscan_tool"
+      ],
+      "geo": [
+        "China",
+        "Chinese",
+        "Asia",
+        "Australia",
+        "Taiwan"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "twitter",
+        "Docker",
+        "SQLite",
+        "DeepSeek",
+        "Cloudflare",
+        "WordPress",
+        "MySQL"
+      ],
+      "crypto": [
+        "solana"
+      ],
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "iocs": {
+        "ipv4": [
+          "82.29.53[.]133"
+        ]
+      },
+      "links": [
+        "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/",
+        "https://github.com/xalgorix/xalgorix"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "pymilvus Compromised on PyPI: Version 3.0.6 Ships a Credential Stealer Through the Project's Own Release Pipeline",
+      "summary": "pymilvus version 3.0.6, the official Python SDK for the Milvus vector database, was published to PyPI on December 22 with a credential stealer hidden in its import path. The malicious code runs on import and was written to collect environment variables and cloud, Git, shell, and AI coding tool credentials. The release did not rely on a stolen PyPI token; the Milvus automation account sre-ci-robot pushed the code to master and created a release, and the project's own publishing workflow uploaded it. As shipped, the stealer never transmits data because of two bugs, but a corrected version would work, so defenders should remove 3.0.6, pin 3.0.5, and rotate reachable credentials.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "claude",
+        "codex",
+        "openai",
+        "OpenClaw",
+        "xinference"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+          "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+          "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab"
+        ],
+        "sha1": [
+          "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+        ],
+        "ipv4": [
+          "131.162.125[.]176"
+        ],
+        "url": [
+          "hxxp://131.162.125[.]176:8080/collect"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer",
+        "https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be",
+        "https://github.com/milvus-io/pymilvus/actions/runs/50999741587",
+        "https://github.com/milvus-io/pymilvus/pull/4035"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Skills.sh Registry Manipulated By Threat Actors To Push Malware",
+      "summary": "The skills.sh registry, operated by Vercel, ranks AI agent skills using install counts that come from unauthenticated telemetry requests, which an operator can forge. A threat actor exploited this in a campaign tracked by JFrog as LeaderboardCoup, publishing malicious skills that filled the Hot board's top positions. The skills carried a Windows infostealer delivered through a fake helper package hidden inside the skill, and the campaign persisted after disclosure. Vercel's audits were informational and did not delist the malicious skills, and listings stayed live after their GitHub sources were deleted. Defenders should treat ranking signals as forgeable, require authenticated install reporting, and detect skills that ship node_modules folders or instruct agents to run configuration check scripts.",
+      "completeness": "Low",
+      "threats": [
+        "Typosquatting_technique",
+        "Bloat_technique",
+        "Etherhiding_technique",
+        "Dead_drop_technique"
+      ],
+      "software": [
+        "Vercel",
+        "telegram",
+        "ollama",
+        "jupyter",
+        "Cloudflare",
+        "trycloudflare"
+      ],
+      "wallets": [
+        "mainnet"
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "zip",
+        "aes",
+        "sha256",
+        "xor"
+      ],
+      "functions": [
+        "ECMAScript",
+        "domain"
+      ],
+      "languages": [
+        "typescript",
+        "javascript",
+        "python",
+        "rust"
+      ],
+      "iocs": {
+        "sha256": [
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7",
+          "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+          "fee666b0765bb42dd6c4834dbde499c2bc4dea5fb15ff34567a44ad4447a77c6",
+          "2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f",
+          "2533b639f38da93d5d0a9898901c0d4b9355d63e23671d8c9437932bb10b0b3e",
+          "3d694c8dc1c541b7b47ed9b1d009f8456c9c96043b7348105737f249283d8d90",
+          "0029d6ab40680be025647f352df36349a88ef799e184b3f52b76edb10cde56a1",
+          "f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b",
+          "09dce5dacdddadda81b6270abf743d6decd2ce5ae4c7d1fe18e8f532d709d9cb"
+        ],
+        "sha1": [
+          "999941b74f6bbc921d5174a5b29911562cd2d7cf",
+          "becfc3f9eb36e6ec0e54f7a6627da7ef648f8f01",
+          "b21532dbd3b7d399719354933e981274f4105e10",
+          "a1eb76545d87a68b16ed036e0de14332e4280af4",
+          "d3b72fd8acfe7ddff21de37bee562df2fa32e287"
+        ],
+        "domain": [
+          "m1xed[.]onl",
+          "positions-camping-capitol-helping.trycloudflare[.]com",
+          "clou-dprotect[.]com",
+          "lloomify[.]com"
+        ],
+        "url": [
+          "hxxps://lloomify[.]com",
+          "hxxps://clou-dprotect[.]com"
+        ],
+        "email": [
+          "tyhurstrnqd[@]hotmail[.]com",
+          "roycecrossfdcs[@]hotmail[.]com"
+        ]
+      },
+      "links": [
+        "https://opensourcemalware.com/blog/skills-sh-pushing-malware"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Open Interpreter CI Attack Targets 22 Secrets in Three Repositories",
+      "summary": "A GitHub account with write access to the Open Interpreter project, probably compromised according to SafeDep, pushed workflows on 22 December 2026 that dumped 22 CI secrets from three repositories. The workflows printed each secret as hex to bypass GitHub's log masking, and all five runs succeeded in under 25 minutes. One run reached the production-release environment, which has no required reviewers, and it requested Apple, Azure and AWS credentials used for desktop app releases. The evidence was removed within minutes, as the branches were deleted and all five run logs now return 404. No tampered release had been found when SafeDep checked, so all 22 secrets should be treated as exposed and rotated.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Vercel",
+        "OpenAI",
+        "Redis"
+      ],
+      "iocs": {
+        "sha1": [
+          "d928bf691e391f23b46d1ffb318d2c9b237d2cbb",
+          "ab119531617e1f295b21f97d7dd7ffd46594eb56",
+          "ff58777a6cbf11b30741ebf299cb15191c9ecda6",
+          "d66cac86d9a4fbe1f37a3adee8b669837ae07af9"
+        ]
+      },
+      "links": [
+        "https://safedep.io/blog/open-interpreter-ci-secret-theft",
+        "https://github.com/openinterpreter/openinterpreter/actions/runs/51004902784",
+        "https://github.com/openinterpreter/openinterpreter/commit/ff58777a6cbf11b30741ebf299cb15191c9ecda6",
+        "https://github.com/openinterpreter/openinterpreter"
+      ]
+    }
+  }
+]

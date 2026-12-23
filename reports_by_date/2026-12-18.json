@@ -1685,5 +1685,223 @@
         "https://censys.com/blog/gophish-at-global-scale-tracing-a-multi-continent-phishing-campaign/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Spotted, Traced, Shut Down: Inside LastPass's Response to the LimoLane Phishing Campaign",
+      "summary": "LastPass's TIME team tracked the LimoLane phishing campaign, which began around December 16 and sends fake LastPass security notices from several impersonated sender mailboxes. The lures abuse real features such as Emergency Access, account recovery, two-step verification and item sharing to create urgency and push victims to a link. Each link runs through lure subdomains on aged business domains, a redirector, a fake Cloudflare check that filters visitors, and then a pixel-accurate LastPass login clone that relays passwords and one-time codes to the real service in real time. The campaign appears linked to the DontCallMeBaby kit, with moderate confidence that the same operator is behind both. Defenders are advised to rely on phishing-resistant MFA such as passkeys or security keys, since the report states that relay kits of this kind generally do not defeat them.",
+      "completeness": "Medium",
+      "threats": [
+        "Dontcallmebaby_tool",
+        "Credential_harvesting_technique",
+        "Spear-phishing_technique",
+        "Aitm_technique",
+        "Cloaking_technique"
+      ],
+      "software": [
+        "LastPass",
+        "Brevo",
+        "Cloudflare"
+      ],
+      "ttps": [
+        {
+          "id": "T1566.002",
+          "name": "Phishing: Spearphishing Link",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1656",
+          "name": "Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1586.002",
+          "name": "Compromise Accounts: Email Accounts",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1585.002",
+          "name": "Establish Accounts: Email Accounts",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1584.001",
+          "name": "Compromise Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1557",
+          "name": "Adversary-in-the-Middle",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1111",
+          "name": "Multi-Factor Authentication Interception",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1583.006",
+          "name": "Acquire Infrastructure: Web Services",
+          "tactics": [
+            "Resource Development"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "103.192.228[.]11",
+          "177.36.177[.]45",
+          "52.247.116[.]176"
+        ],
+        "domain": [
+          "my.lastpass.co[.]com",
+          "lastpass.co[.]com",
+          "portal.stretchlimorentals[.]com",
+          "app.stretchlimorentals[.]com",
+          "support.shortrunpostcards[.]com",
+          "account.stretchlimorentals[.]com",
+          "home.stretchlimorentals[.]com",
+          "my.stretchlimorentals[.]com",
+          "help.stretchlimorentals[.]com",
+          "gehbcfb.r.bh.d.sendibt3[.]com",
+          "f27.redir212[.]at",
+          "rr[.]com",
+          "brevosend[.]com",
+          "r.bh.d.sendibt3[.]com",
+          "r.mailin[.]fr"
+        ],
+        "url": [
+          "hxxps://portal.stretchlimorentals[.]com/login?qk52315c8da03965be&9&partner=uol.com.br&ooz",
+          "hxxps://app.stretchlimorentals[.]com/login?qk3b385a16b3d88b6d&nf5s&id=bluewin.ch&y",
+          "hxxps://support.shortrunpostcards[.]com/login?qk1e839f43141d2865&nyangplk&d=terra.com.br&lz9cr",
+          "hxxps://my.lastpass.co[.]com/qd774b70cbcda2f7e1/login",
+          "hxxps://account.stretchlimorentals[.]com/login?qk8b69025dd34357b7&dn1&v=hawaii.rr.com&n8hc",
+          "hxxps://portal.stretchlimorentals[.]com/login?qk4e075500957295b2&hnkby3l7&via=abv.bg&xlhj1",
+          "hxxps://home.stretchlimorentals[.]com/login?qkb38d78299fd9a6e7&x&src=bluewin.ch&u29",
+          "hxxps://my.stretchlimorentals[.]com/login?qk32c110c11e5707c2&3kif&src=libero.it&mqsz",
+          "hxxps://help.stretchlimorentals[.]com/login?qk44c659e2b7503b90&8nr&from=unitedstoresltd.com",
+          "hxxps://my.lastpass.co[.]com/qda31ae7607a59e035/login",
+          "hxxps://gehbcfb.r.bh.d.sendibt3[.]com/tr/cl/G3_qqhEg8w55QrbUxPkQmJxDPaFfJ9354…"
+        ],
+        "email": [
+          "h.seppi[@]terra.com[.]br",
+          "danisenff[@]terra.com[.]br",
+          "mwinter[@]uol.com[.]br",
+          "ivanakohout[@]bluewin[.]ch",
+          "pistyk[@]azet[.]sk",
+          "bd754e56991f53b86e396e39.1797466275[@]terra.com[.]br",
+          "105d35727ac126a1050f87f1.1797446421[@]terra.com[.]br",
+          "204c1771cb1cc5d510a46957.1797461057[@]uol.com[.]br",
+          "driskillr001[@]hawaii.rr[.]com",
+          "qna.karoll[@]abv[.]bg",
+          "n.kueffer[@]bluewin[.]ch",
+          "paola.luzi[@]libero[.]it",
+          "unitedstores[@]unitedstoresltd[.]com",
+          "sportloginstaff[@]6471251.brevosend[.]com"
+        ]
+      },
+      "links": [
+        "https://blog.lastpass.com/posts/limolane-phishing-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-18",
+      "title": "Cisco Secure Firewall ASA and FTD VPN Web Server Heap Overflow Leading to Unauthenticated RCE",
+      "summary": "Cisco Secure Firewall ASA and FTD devices contain an unauthenticated remote code execution flaw, CVE-2026-131524, in their VPN web server. A crafted HTTP request can run code as root or crash and reload the device, with no login or user action required. Only devices with SSL VPN or IKEv2 Remote Access VPN client services enabled are exposed, and Cisco rates the flaw CVSS 10.0. Cisco says its PSIRT became aware of active exploitation in November 2026, and CISA added the CVE to its Known Exploited Vulnerabilities catalog. Cisco publishes no workaround, so defenders should upgrade to a fixed release, and any device exposed while unpatched needs forensic triage before reloading.",
+      "completeness": "Low",
+      "geo": [
+        "Germany"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 5,
+      "algorithms": [
+        "sha512"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1499.004",
+          "name": "Endpoint Denial of Service: Application or System Exploitation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Credential Access",
+            "Discovery"
+          ]
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "blog.ostorlab[.]co",
+          "www.triskelelabs[.]com",
+          "threatdefence[.]com",
+          "www.tenable[.]com",
+          "www.cyber.gc[.]ca",
+          "www.snort[.]org"
+        ],
+        "url": [
+          "hxxps://blog.ostorlab[.]co/cisco-asa-ftd-vpn-rce-cve-2026-131524.html",
+          "hxxps://threatdefence[.]com/article/cisco-asa-ftd-cve-2026-131524-vpn-rce-patching-hunting",
+          "hxxps://www.cyber.gc[.]ca/en/alerts-advisories/cisco-security-advisory-av26-1273",
+          "hxxps://www.triskelelabs[.]com/resources/cisco-asa-and-ftd-vpn-web-server-remote-code-execution-cve-2026-131524-under-active-exploitation",
+          "hxxps://www.tenable[.]com/plugins/nessus/606171",
+          "hxxps://www.snort[.]org/advisories/talos-rules-2026-12-17",
+          "hxxps://www.tenable[.]com/plugins/nessus/606170"
+        ]
+      },
+      "links": [
+        "https://kudelskisecurity.com/research/cisco-secure-firewall-asa-and-ftd-vpn-web-server-heap-overflow-leading-to-unauthenticated-rce"
+      ]
+    }
   }
 ]
