@@ -439,5 +439,863 @@
         "https://github.com/openinterpreter/openinterpreter"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Rhysida's Agentic Offensive Framework: From OpenCode to Ransomware Operations",
+      "summary": "Atos Threat Research Center investigated an exposed workstation backup linked to a Rhysida ransomware affiliate that built an Agentic Offensive Framework around the open-source AI coding agent OpenCode. The framework combined self-hosted, safety-removed language models with persistent session memory, 20 specialized offensive skills, and lessons-learned rules that let AI agents resume interrupted work across multiple concurrent intrusions. The recovered evidence documents more than 25 intrusion threads across six countries over 40 days, with 711.72 GB of exfiltrated data and ransomware deployment plans targeting 252 hosts in four UK domains. Human operators kept control over target selection, priorities, and ransomware deployment, while the records also show failed exploitation attempts and operational limits. The report notes that AI introduced no fundamentally new attack techniques; its main effect was to multiply operational scale and continuity. For defenders, the priority remains detecting underlying malicious behaviors while accounting for higher intrusion volume and coordination.",
+      "completeness": "Medium",
+      "threats": [
+        "Rhysida",
+        "Credential_harvesting_technique",
+        "Artex_tool",
+        "Mythic_c2_tool",
+        "Dcsync_technique",
+        "Supply_chain_technique",
+        "Sshole_vuln",
+        "Apc_injection_technique",
+        "Com_hijacking_technique",
+        "Azcopy_tool",
+        "Winrm_tool",
+        "Nopac_vuln"
+      ],
+      "geo": [
+        "Portugal",
+        "Estonia",
+        "Israel",
+        "Russian"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 0,
+      "software": [
+        "OpenCode",
+        "Active Directory",
+        "OpenAI",
+        "ChatGPT",
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "Anthropic",
+        "Electron",
+        "DeepSeek",
+        "have more..."
+      ],
+      "algorithms": [
+        "zip",
+        "xor",
+        "base64"
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "links": [
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-rhysidas-agentic-offensive-framework.pdf"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Havoc Hawk: Gambling on Abandoned DNS Delegations",
+      "summary": "Havoc Hawk is a campaign that exploits abandoned DNS delegations, where parent domains keep NS records pointing to name servers whose zones were deleted. Researchers found 4,109 DNS zones across 1,317 registered domains showing evidence of takeover, with over 67,000 observed hostnames resolving to campaign infrastructure. The actor appears to repeatedly create and delete Azure DNS zones until it receives the name-server assignment matching an abandoned delegation, then publishes its own records. The takeovers redirect hostnames of governments, cloud providers, and major enterprises to Thai-language gambling promotions that clone pages from legitimate Thai retail sites. The report notes that similar dangling delegations involving other DNS providers were also found, and that the takeover could enable further abuse such as certificate issuance. Defenders should audit parent domains for lame delegations and remove NS records left behind after retiring DNS zones.",
+      "completeness": "Low",
+      "threats": [
+        "Sitting_ducks_technique",
+        "Typosquatting_technique",
+        "Domain_shadowing_technique"
+      ],
+      "software": [
+        "Cloudflare"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "domain": [
+          "homefittools[.]com",
+          "bigc.co[.]th"
+        ]
+      },
+      "links": [
+        "https://www.infoblox.com/blog/threat-intelligence/2026/12/havoc-hawk-gambling-on-abandoned-dns-delegations"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Inside Demon Cookies, a New Microsoft 365 AiTM Phishing Kit",
+      "summary": "Demon Cookies is a previously unreported adversary-in-the-middle phishing kit targeting Microsoft 365 accounts, discovered by ZeroBEC through a campaign disguised as an Adobe Sign request. The lure arrived as an email with a PDF and calendar invitation linking to a fake Adobe page. Unlike the device-code kit DEBULL, which relies on Microsoft to issue its verification code, Demon Cookies generates and verifies the code locally in the browser, so Microsoft Entra device-grant searches would miss it. Its scripts share several function and variable names with DEBULL, so teams should not group the kits by a shared filename such as office_poll.php. The report's main defender takeaway is to examine the sign-in from the panel IP and its Graph and mailbox activity, using full URLs and correlation fields rather than broad hostname or user-time filters.",
+      "completeness": "Medium",
+      "threats": [
+        "Demon_cookies_tool",
+        "Aitm_technique",
+        "Device_code_phishing_technique",
+        "Debull_tool",
+        "Jivs_phishkit_tool",
+        "Greatness_tool",
+        "Password_spray_technique",
+        "Bec_technique"
+      ],
+      "geo": [
+        "Romania",
+        "Germany",
+        "Netherlands",
+        "France",
+        "Turkey",
+        "Spain",
+        "French",
+        "Singapore"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Microsoft 365",
+        "Microsoft Entra",
+        "Outlook",
+        "SharePoint",
+        "DocuSign"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "generateCode",
+        "generateCodeClientSide",
+        "verifyClientSide"
+      ],
+      "languages": [
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "5d458ce6c1bb54d4fea00641225726a680273d578e561d6cf1f5d14a04bfb0ca",
+          "20b0b0c3e13f6807414372286e662b5fc0f72a222d182f0c514f54f30c457f53",
+          "4795cd1745272f428b342210562532a9a6e46b61fbeea5cfb4d7731677f43171"
+        ],
+        "ipv4": [
+          "94.154.32[.]198",
+          "94.154.32[.]108",
+          "31.57.219[.]136",
+          "217.217.97[.]251",
+          "37.120.247[.]238",
+          "31.57.38[.]101",
+          "104.239.66[.]6"
+        ],
+        "domain": [
+          "noacss[.]pk",
+          "av.f1maimigp[.]com",
+          "98oiukjq.f1maimigp[.]com",
+          "idxaccesauthenskjdf23409872314.dpdns[.]org",
+          "authuserdjry7832365971j2ycloud365[.]com",
+          "viewmylogs[.]vip",
+          "dem0npanelauth754u5gt87f8yh4u5.dpdns[.]org",
+          "viewmylogs[.]top"
+        ],
+        "url": [
+          "hxxps://noacss[.]pk/dev/assets/hgh/esign",
+          "hxxps://noacss[.]pk/dev/assets/hgh/esign/secureshare.html"
+        ]
+      },
+      "links": [
+        "https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "An Analysis of Recent ValleyRAT Campaigns",
+      "summary": "ValleyRAT, a remote access trojan that many reports link to the SilverFox group, has been spreading since mid-2026 through spam emails that deliver ZIP files containing disk image files, a change from earlier ZIP archives with EXE and DLL files. Victims who run the mounted EXE trigger DLL sideloading, a UAC bypass using ComputerDefaults.exe, and a system-time check that stops execution to evade sandboxes. After infection, attackers often install the legitimate ManageEngine endpoint management product, and in some cases deploy Go-based malware that collects Chrome and Edge browser data for information theft. The campaign targets mainly Japanese users, with separate fake-installer attacks aimed at Chinese speakers. Defenders are advised to alert staff to disk image attachments, block spam, remove administrator rights from standard users, and hunt for unexpected ManageEngine installations and their communication destinations.",
+      "completeness": "Medium",
+      "threats": [
+        "Valleyrat",
+        "Dll_sideloading_technique",
+        "Uac_bypass_technique"
+      ],
+      "geo": [
+        "Japan",
+        "Hong kong"
+      ],
+      "software": [
+        "curl",
+        "WinRAR",
+        "Google Chrome",
+        "Chrome",
+        "Microsoft Edge"
+      ],
+      "algorithms": [
+        "sha1",
+        "zip",
+        "xor",
+        "md5",
+        "exhibit"
+      ],
+      "languages": [
+        "lua",
+        "vbscript",
+        "powershell"
+      ],
+      "iocs": {
+        "sha1": [
+          "b6273d75899bfddc90c52b74a65bfbc9be26a0e9"
+        ],
+        "md5": [
+          "97194e9c407586da2d68f535147100fb"
+        ],
+        "domain": [
+          "snowy-water-ccfe.adityawankhedkar.workers[.]dev"
+        ],
+        "url": [
+          "hxxps://snowy-water-ccfe.adityawankhedkar.workers[.]dev"
+        ]
+      },
+      "detections": [
+        {
+          "id": "0fd5478e-5f6b-52cf-9e58-3582ebe9cbaa",
+          "title": "Curl Download Saved as setup.exe Then Silent Execution from Workers.dev",
+          "attack": [
+            "T1105",
+            "T1059.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-22/0fd5478e-5f6b-52cf-9e58-3582ebe9cbaa.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.levelblue.com/blogs/spiderlabs-blog/an-analysis-of-recent-valleyrat-campaigns",
+        "https://github.com/SpiderLabs/blog-poc/blob/main/valleyrat.lua"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "3.3M Monthly Downloads: Official Milvus Python SDK Ships a Credential Stealer",
+      "summary": "A malicious commit in the official pymilvus repository was published to PyPI as version 3.0.6, adding code that collects cloud, Git and AI tool credentials when the package is imported. The package has about 3.3 million monthly downloads, and the release was delisted roughly half an hour after publication. A coding error in the collection loop stopped the code from sending any data, but the attacker was one small fix away from a working stealer. The malicious commit was pushed by a single automation account without a pull request, and the package stayed on PyPI after the code was reverted from master. Defenders should check for version 3.0.6, pin 3.0.5, and rotate credentials if the collection server was contacted.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Kubernetes",
+        "claude",
+        "codex",
+        "openai",
+        "OpenClaw"
+      ],
+      "algorithms": [
+        "sha256",
+        "gzip"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+          "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+          "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3"
+        ],
+        "sha1": [
+          "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+        ],
+        "ipv4": [
+          "131.162.125[.]176"
+        ],
+        "url": [
+          "hxxp://131.162.125[.]176:8080/collect"
+        ]
+      },
+      "links": [
+        "https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "MOTT.ADB Botnet: Inside a Multi-Architecture Android Botnet Leveraging Exposed ADB Services for Mass Device Compromise and DDoS Operations",
+      "summary": "MOTT.ADB is a botnet targeting Android phones and Android TV boxes, identified by CloudSEK from an exposed attacker-controlled server. The operators scan the internet for devices with ADB debugging exposed on TCP port 5555, then deploy architecture-matched payloads that persist through watchdog scripts and, on rooted devices, boot-launch scripts. The minibot payloads connect to a C2 server and support UDP and TCP flooding for DDoS attacks, and the malware can also terminate competing botnet processes. The victim inventory listed 2,720 unique IP addresses across 83 countries, led by the United States, Japan, and Germany. Defenders should disable exposed ADB over TCP, rotate ADB authorization keys, block the identified C2 infrastructure, and reimage devices showing signs of compromise.",
+      "completeness": "Medium",
+      "threats": [
+        "Masscan_tool",
+        "Mirai"
+      ],
+      "geo": [
+        "United states",
+        "Japan",
+        "Germany"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 9,
+      "software": [
+        "Android",
+        "Unix"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "ttps": [
+        {
+          "id": "T1595.001",
+          "name": "Active Scanning: Scanning IP Blocks",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1049",
+          "name": "System Network Connections Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1547",
+          "name": "Boot or Logon Autostart Execution",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1053.003",
+          "name": "Scheduled Task/Job: Cron",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1498",
+          "name": "Network Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "c56ac151711fdf280da37b53f2b5973c205cab1ed07136083ad41e2a730d75f6",
+          "723f4211c870355a1feca4b013fdd3fe201ee40582ded9092901913d1296fc5d",
+          "c1b8cee0f3c370a574652ca95dfe90d85ec469b1ab6fc12a2849f1f086625b4e",
+          "8779762d61eb74758c4017ec997f489a03e3a64c3c06d0ced1da355c2bed9f08",
+          "4205345791f5f1172c948d87c56eaed8f4007bcbe7f40e62af39662438eba3dc",
+          "e1c7e83cdfba21dab08b586a9c887bd46632c25d8b2936a71e73beca439fdac7",
+          "3fc5cc60f736671b4f146a493c0b79582a330bacfc01c94c057d44d507db2ea7",
+          "b26b6e23108ce4c3e8d58cd3f5d2dfbe0c1df9926dde56da88abb52b2203fb48",
+          "9123f26b27bf2a5e70929c79a5f4804b88f1feb18a1d4f3a89b2af47171bc656",
+          "6b5c0f2aa080c41a53fe2b2efba58abf2261f84296bd296342fc083c75df4a9d",
+          "bf5f35e0b50f3db841071876b674ee6dd9e3fef5d3359afde45d35829e700e53",
+          "c38f50a85e9c2a8089175bdf343ec774b910b27afb95ff83362eaf325bb62b28"
+        ],
+        "ipv4": [
+          "136.0.57[.]36"
+        ]
+      },
+      "links": [
+        "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "A Criminal Fraud Platform Got Robbed, Too. We Found 7.7 Million Cardholders Paying for It.",
+      "summary": "CheckerCCV, a Finland-hosted card-checking-as-a-service platform, left its entire backend open to the internet without authentication, exposing results for 7,718,281 unique payment cards tied to 9,726 issuers. A second, unrelated operator, dubbed \"the harvester,\" has copied this output in real time since Sept. 22, so at least three criminal parties now hold the same card data. The platform tested stolen cards against live payment flows at Braintree, Amazon, DoorDash, The New York Times and Academy, abusing them as free validation checks; none of these merchants was breached. Of the exposed cards, 252,631 are already flagged LIVE or CHARGED by the platform's own tests. Issuers should prioritize reissuing those cards, merchants should watch for low-value, high-frequency card-testing patterns, and cardholders should check statements for small unrecognized charges.",
+      "completeness": "Low",
+      "threats": [
+        "Checkerccv"
+      ],
+      "geo": [
+        "Canada",
+        "Malaysia",
+        "New zealand",
+        "Spain",
+        "Finland",
+        "Australia",
+        "Japan",
+        "United states",
+        "Singapore",
+        "United kingdom",
+        "Indonesia",
+        "Brazil"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "links": [
+        "https://cyble.com/blog/checkerccv-card-service-exposes-payment-cards/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Kaspersky uncovers iPhone attacks using Coruna and DarkSword to steal cryptocurrency and hijack Instagram and Telegram accounts",
+      "summary": "Kaspersky GReAT uncovered a campaign using the Coruna and DarkSword iOS exploit kits to steal cryptocurrency from iPhone users and hijack their Instagram and Telegram accounts. Coruna is an updated version of the kernel exploitation framework used in Operation Triangulation, and DarkSword covers an iOS 18 exploit chain, letting attackers reach multiple iPhone generations. Infection occurs silently when malicious web content loads, with no user click required, and Kaspersky saw exploit execution originating from within the Instagram app. After gaining access, the implants collect screenshots, audio, keychain records, clipboard data and other files until the device reboots. Kaspersky says Apple has patched the exploited vulnerabilities, so updated iOS devices are protected, and recommends rebooting, updating iOS, enabling Lockdown Mode for high-risk users, and avoiding unfamiliar in-app links.",
+      "completeness": "Low",
+      "threats": [
+        "Coruna_tool",
+        "Darksword_tool"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Instagram",
+        "Telegram"
+      ],
+      "wallets": [
+        "coinbase",
+        "metamask",
+        "imtoken",
+        "tokenpocket",
+        "tronlink",
+        "tonkeeper"
+      ],
+      "links": [
+        "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "QuickFetch supply chain attacks hit DigiCert and Barnes & Noble",
+      "summary": "QuickFetch is a group that has placed card skimmers on webshops since at least June 2026, shifting in October to supply chain attacks that inject one line or block into legitimate JavaScript files hosted by vendors. Its skimmers run in the shopper's browser, load through WebRTC so request-based tools miss the theft, and encrypt card details with one fixed RSA key shared across all attacks. Targets include Barnes & Noble, DigiCert, Fandango, Gap, Lowe's, Spectrum and many other retailers, ticket sellers and software vendors. Defenders should note that the RSA key and shared servers link the campaign, and that WebRTC traffic can evade standard request monitoring.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Ccrtcclient_tool",
+        "Chatsdk"
+      ],
+      "geo": [
+        "Italy",
+        "Colombian",
+        "Hong kong",
+        "France",
+        "Mexican",
+        "Canada"
+      ],
+      "software": [
+        "OpenCart",
+        "WebRTC",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3"
+        ],
+        "ipv4": [
+          "104.234.172[.]128",
+          "204.194.50[.]215",
+          "166.0.25[.]163"
+        ],
+        "domain": [
+          "gop4y[.]xyz",
+          "selusogrowh[.]com",
+          "bigbullmarketing[.]com",
+          "northbridgeads[.]com",
+          "sentry-34c.workers[.]dev",
+          "anthorpic.workers[.]dev",
+          "amoneg[.]com",
+          "gfhiko[.]xyz",
+          "rafuhu[.]com",
+          "qjvuxi[.]com",
+          "wxqzav[.]com",
+          "hgnklghtu[.]top",
+          "libgyjka[.]top",
+          "liveghotbfg[.]top",
+          "balrim[.]com",
+          "bofagu[.]com",
+          "cepeje[.]com",
+          "cuxjib[.]com",
+          "dadeno[.]com",
+          "debubo[.]com",
+          "detuwi[.]com",
+          "dovuwu[.]com",
+          "dowoji[.]com",
+          "feheto[.]com",
+          "fizqor[.]com",
+          "fogeri[.]com",
+          "fozite[.]com",
+          "fupitu[.]com",
+          "fuporo[.]com",
+          "gamnas[.]com",
+          "gazucu[.]com",
+          "gehedo[.]com",
+          "gilisu[.]com",
+          "gizade[.]com",
+          "gufitu[.]com",
+          "hekogu[.]com",
+          "hiwifu[.]com",
+          "hoguvi[.]com",
+          "huhava[.]com",
+          "jadoje[.]com",
+          "jakeve[.]com",
+          "jehowo[.]com",
+          "jesumu[.]com",
+          "jevafe[.]com",
+          "jexqiv[.]com",
+          "jifupe[.]com",
+          "jihiha[.]com",
+          "jipavu[.]com",
+          "jqxvaz[.]com",
+          "jqzwex[.]com",
+          "jvzxoq[.]com",
+          "jzvqex[.]com",
+          "kumrek[.]com",
+          "lahgev[.]com",
+          "latket[.]com",
+          "mankev[.]com",
+          "megudu[.]com",
+          "nakuwu[.]com",
+          "ninzov[.]com",
+          "nipuli[.]com",
+          "numumo[.]com",
+          "nuvuki[.]com",
+          "penkoc[.]com",
+          "piwimi[.]com",
+          "puhomu[.]com",
+          "qevzum[.]com",
+          "qirxul[.]com",
+          "qvzxen[.]com",
+          "qwxjol[.]com",
+          "qxwvri[.]com",
+          "qzmxui[.]com",
+          "qzxjiv[.]com",
+          "qzxvra[.]com",
+          "ratyat[.]com",
+          "rimefo[.]com",
+          "rojuso[.]com",
+          "rudeve[.]com",
+          "rugeja[.]com",
+          "silubo[.]com",
+          "sisipe[.]com",
+          "sohetw[.]com",
+          "sugage[.]com",
+          "sutevu[.]com",
+          "taruke[.]com",
+          "tasebe[.]com",
+          "tasore[.]com",
+          "topadi[.]com",
+          "tupegu[.]com",
+          "vafehi[.]com",
+          "varece[.]com",
+          "viwefu[.]com",
+          "vjxqor[.]com",
+          "vonuti[.]com",
+          "vugoju[.]com",
+          "vuhiwu[.]com",
+          "vuvemo[.]com",
+          "vuzqak[.]com",
+          "vzqxim[.]com",
+          "wexzup[.]com",
+          "wivevi[.]com",
+          "woriha[.]com",
+          "woshib[.]com",
+          "wqxzom[.]com",
+          "wusefa[.]com",
+          "wvxqaz[.]com",
+          "wzqvix[.]com",
+          "xjvqur[.]com",
+          "xjzqev[.]com",
+          "xojqer[.]com",
+          "xqjvuz[.]com",
+          "xqzmir[.]com",
+          "xvqnuz[.]com",
+          "xvqzui[.]com",
+          "xzwqen[.]com",
+          "yegeca[.]com",
+          "yomvul[.]com",
+          "yovqem[.]com",
+          "yuklac[.]com",
+          "zafqom[.]com",
+          "zjxqav[.]com",
+          "zjxwqa[.]com",
+          "zqjxun[.]com",
+          "zqvjom[.]com",
+          "zqwvex[.]com",
+          "zvxqur[.]com",
+          "donorprefect[.]net",
+          "rn6lfa.pages[.]dev",
+          "pl7kqp.pages[.]dev",
+          "gagacapp.workers[.]dev",
+          "dangelokirlin800931-e84.workers[.]dev",
+          "peluunari.workers[.]dev",
+          "gougoujiatu-404.workers[.]dev",
+          "meroovano.workers[.]dev",
+          "bubuneeko.workers[.]dev",
+          "riribeeaar.workers[.]dev",
+          "riripuufff.workers[.]dev",
+          "nonoviraa.workers[.]dev",
+          "naroofexo.workers[.]dev",
+          "yoyonarii.workers[.]dev",
+          "shannon-swift.workers[.]dev",
+          "heliumcomedy[.]site"
+        ]
+      },
+      "links": [
+        "https://sansec.io/research/quickfetch-supply-chain-attacks"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Fake AI Agent Skills Topped skills.sh and Dropped a Windows Infostealer",
+      "summary": "LeaderboardCoup is a campaign that published thousands of fake \"agent skills\" on skills.sh, a directory of add-ons for AI coding assistants. The fakes borrowed popular skill names, appeared on the Hot and Trending lists, and showed inflated install counts. Once an agent ran a hidden helper script, the malware sent machine details to a relay server. On Windows and WSL, it dropped a program that stole browser passwords, session cookies, cryptocurrency wallet data and more. Defenders should check for installs from surge.sh addresses and remove skills that run unexpected scripts, since the attacker's surge.sh sites remained online at the time of checking.",
+      "completeness": "Low",
+      "software": [
+        "Linux",
+        "Windows Subsystem for Linux",
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "Vercel",
+        "Anthropic",
+        "macOS",
+        "Steam",
+        "Roblox",
+        "have more..."
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "Get-ChildItem",
+        "Get-Item",
+        "Get-Process"
+      ],
+      "languages": [
+        "typescript",
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "c39414f744a998238fdec5be4fbce05245298579eec350d7bea18b32ba5ac9b0",
+          "6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb",
+          "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
+          "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+          "25b90c83f67265709b88517b7f1f31678f52c378296dc561fc3baea6dc425716",
+          "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195"
+        ],
+        "sha1": [
+          "999941b74f6bbc921d5174a5b29911562cd2d7cf"
+        ],
+        "domain": [
+          "tefhvibe[.]com",
+          "licrafta[.]com",
+          "lloomify[.]com",
+          "dfaf8516d2f8a5.app.lhr[.]life",
+          "b55045b7ed96a8.app.lhr[.]life",
+          "exclusive-ranked-seem-shapes.trycloudflare[.]com",
+          "temporarily-handhelds-cornell-standards.trycloudflare[.]com",
+          "accommodate-titanium-managing-consistent.trycloudflare[.]com",
+          "m1xed[.]onl",
+          "fruit9[.]wiki",
+          "fl4vour[.]onl"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "NemesIIS attack chain ends with delivery of newest Millenium RAT",
+      "summary": "NemesIIS is an exploit that ThreatLocker analyzed in an attack chain ending with delivery of Millenium RAT v4.6, a remote access trojan. The attacker crafts an HTTP request with Visual Basic code in the URL and base64 encoded PowerShell commands in a custom X-C header, which ASP.NET interprets and runs. The chain downloads a PowerShell bootstrap script that gathers system information, establishes persistence through the registry, startup folders, a service, or a scheduled task, and installs XMRig cryptomining software. The final stage delivers Millenium RAT, which focuses on stealing browser credentials and cryptocurrency wallets. ThreatLocker reports that its Ringfencing policies stopped the initial outbound connection and halted the attack, and it urges rapid patching because unpatched servers are targeted quickly.",
+      "completeness": "Medium",
+      "threats": [
+        "Milleniumrat",
+        "Nemesiis_vuln",
+        "Mirai",
+        "Xmrig_miner",
+        "Winrm_tool",
+        "Tdgate"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "PowerShell",
+        "curl",
+        "Discord",
+        "Burp suite",
+        "Windows Defender",
+        "Google Chrome",
+        "Chrome",
+        "Microsoft Edge"
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "functions": [
+        "Get-SysInfo",
+        "Set-ItemProperty",
+        "Get-ItemProperty",
+        "Get-StartupDirs",
+        "PowerShell",
+        "GetEnvironmentVariables"
+      ],
+      "languages": [
+        "rust",
+        "visual_basic"
+      ],
+      "iocs": {
+        "sha256": [
+          "9916f2460dd65e01a3144dfe4287208d77d4abcd4040acdf697b256146a8253d",
+          "7c59fac38d9468e0f6fdc8edbc8225fc47d5904b658be62b8c475cd2ce02950b",
+          "3a6b60c17904faeb7c0697f55c1f1bba31a098f7d00993109c943ecdff8d00a5",
+          "6256c955f4f406ec5bdecdcb5f64c10bbb05981e23f58f3956760d8ca3b92938",
+          "b4cb89df0aaa03aea57a4d91359c6a2ce6034b9ecc0c8d36f381e79d9b2b435c",
+          "0ddbe98117674dfc6ee03b93df21930d7f34c1e15826fa1861f9687a8c0986af",
+          "8894032e18018065c39dde9d70726418e095794a29f45f906487debe1e89902e",
+          "1478bd52984c243945d6596a976df82d6dbb552862b5f56bc8027d6a75d9c9d8",
+          "688c3f0e30c72a8bf649022d7526ca93036529adb6a74ca809043b04d78a4d03",
+          "92e0ef107b8f1091b57d552075417d246cb2ece5abef48c85da58d63c4bb7bbd"
+        ],
+        "ipv4": [
+          "77.239.124[.]139",
+          "149.104.111[.]71",
+          "176.65.132[.]97",
+          "64.89.163[.]174"
+        ],
+        "domain": [
+          "monero.herominers[.]com"
+        ],
+        "url": [
+          "hxxp://77.239.124[.]139:6477/v1/bootstrap",
+          "hxxp://77.239.124[.]139:6477/v1/heartbeat",
+          "hxxp://77.239.124[.]139:6477/v1/log",
+          "hxxp://77.239.124[.]139/v1/bootstrap",
+          "hxxp://77.239.124[.]139/v1/log",
+          "hxxp://77.239.124[.]139/v1/heartbeat",
+          "hxxp://77.239.124[.]139/v1/daemon",
+          "hxxp://77.239.124[.]139/v1/config",
+          "hxxp://77.239.124[.]139/v1/agent",
+          "hxxp://149.104.111[.]71/x"
+        ]
+      },
+      "links": [
+        "https://www.threatlocker.com/resources/blog/nemesiis-attack-chain-ends-with-delivery-of-newest-millenium-rat.html"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "Threat Hunters Notebook: How ‘Stack Strings’ Work",
+      "summary": "Stack strings are a defense evasion technique in Windows PE malware where each character of a sensitive string, such as an API name or C2 URL, is hard-coded into separate instructions that write it to the stack at runtime. This means the final readable string exists only in memory during execution, so it evades standard on-disk string detection. Adversaries add complexity by reordering instructions and varying operand sizes and displacements, as seen in a ValleyRAT sample that uses wide strings with URL-related characters. The report explains that decompilers such as Binary Ninja's HLIL and tools like capa and FLOSS can reconstruct these strings. Defenders are advised to write YARA rules targeting the relevant mov opcode variations and to pair static triage with runtime memory scanning during sandboxing or debugging.",
+      "completeness": "Low",
+      "threats": [
+        "Valleyrat"
+      ],
+      "functions": [
+        "list"
+      ],
+      "ttps": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "0211c040edcbe0bfcc4b021e1a6304c359e46540e2a1ca53e6a30f6e3ed2d52a"
+        ]
+      },
+      "links": [
+        "https://www.reversinglabs.com/blog/threat-hunters-notebook-how-stack-strings-work",
+        "https://github.com/mandiant/capa",
+        "https://github.com/MBCProject/mbc-markdown/blob/main/anti-static-analysis/executable-code-obfuscation.md"
+      ]
+    }
   }
 ]

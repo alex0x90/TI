@@ -1,0 +1,551 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Cargo Hijack: Three-Pronged Attack on European Logistics",
+      "summary": "Cyble researchers describe an active campaign against European freight and logistics firms using three linked attack paths: a fake Google Play page distributing a new CorpMDM Android spyware build, a fake GPS fleet-tracking site delivering a PavinLoader-style Windows loader, and the GGOL phishing console. The CorpMDM variant drops SMS interception and instead remotely enables unconditional call forwarding, which can divert voice one-time passcodes and broker call-back verification checks. The PavinLoader chain runs inside a renamed, Microsoft-signed MSBuild process and loads later stages into memory, and its final payload remains unknown. GGOL captures credentials and MFA codes in real time and lets operators steer victims through verification steps. Defenders are advised to install apps only from official stores, verify carriers through independent channels, use phishing-resistant MFA, and restrict MSBuild on systems that do not need it.",
+      "completeness": "High",
+      "threats": [
+        "Corpmdm",
+        "Pavinloader",
+        "Clickfix_technique"
+      ],
+      "geo": [
+        "Bosnia and herzegovina",
+        "Russian"
+      ],
+      "ttp_tactics": 7,
+      "ttp_techniques": 11,
+      "software": [
+        "Android",
+        "Google Play",
+        "outlook"
+      ],
+      "algorithms": [
+        "sha256",
+        "zip"
+      ],
+      "functions": [
+        "Carrier-level",
+        "OTP"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1127.001",
+          "name": "Trusted Developer Utilities Proxy Execution: MSBuild",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1036.003",
+          "name": "Masquerading: Rename Legitimate Utilities",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1056.003",
+          "name": "Input Capture: Web Portal Capture",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1111",
+          "name": "Multi-Factor Authentication Interception",
+          "tactics": [
+            "Credential Access"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "f86aaa903207427491c4c728049befce7f2dca88824032d42fb983eb286a5ec8",
+          "61954bab16df91e7a1c940a2bdd5a5cf3c61b529a7c75a5ff21ac78f15c61a86",
+          "da35c8ebc3ff6670b24aba1e04206a01a3ea17c6b045f8fc15f5c37cabfeef7c",
+          "e1931b65c2701c6ef4169b80fd9657c3121db261eafcf9401fe64fb07aeec39c",
+          "1b9ca1627746a2530c25d02623c33e61892e9adb3639d1609a3b5dcea5da8a9f",
+          "9ecd2289aad1a8ee6cdd18e0b6b9ae84a9eac46984470d7be183c69abe933cb1",
+          "22d19be14c05688b4bb1bc695798ca0e0905390acb13f4c70c0b78b7a0aa744e"
+        ],
+        "ipv4": [
+          "69.55.61[.]82",
+          "13.63.66[.]26"
+        ],
+        "domain": [
+          "cargo-portal-europe[.]com",
+          "app.gps-trucking[.]com",
+          "carriers-access[.]com",
+          "eurotransportportal[.]com",
+          "logistics-carriers[.]com",
+          "cargo-linke-urope[.]com",
+          "playgoogle.cargolink-europe[.]com",
+          "web.ceva-access[.]com",
+          "form.ceva-access[.]com",
+          "google.registrations-logistics[.]com",
+          "outlook.registrations-logistics[.]com",
+          "google.registrations-logistic[.]com",
+          "playgoogle.ceva-app[.]help",
+          "playgoogle.logisticstkwcargo[.]com",
+          "playgoogle.tkw-logistics[.]com",
+          "cevalogistics-transport[.]help",
+          "striebiggcatrans[.]com",
+          "gps-route[.]com",
+          "gps-express[.]help",
+          "claude-protect[.]help"
+        ],
+        "url": [
+          "hxxp://69.55.61[.]82:3456/api/v1/",
+          "hxxps://cargo-portal-europe[.]com/cargo-portal.apk",
+          "hxxps://gps-trucking[.]com/downloads/GPS-Trucking.zip"
+        ]
+      },
+      "detections": [
+        {
+          "id": "06f1205a-ba42-586c-9d22-21fe4583f645",
+          "title": "Renamed MSBuild Executing Project File From User-Writable Download Location",
+          "attack": [
+            "T1127.001",
+            "T1036.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-23/06f1205a-ba42-586c-9d22-21fe4583f645.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+      "summary": "Storm-3429 is a threat actor that Microsoft assesses used an agentic offensive framework to automate a campaign targeting Ivanti integration credentials in Microsoft Entra ID tenants. After Ivanti confirmed that a database storing customer-shared credentials was accessed, the actor signed in as organizations' Ivanti integration service principals using their client secrets, with no user or MFA prompt. The actor used Microsoft Graph to map tenants, searched mailboxes for terms such as password and VPN, and retrieved selected messages. In some tenants, it added secrets and certificates to other applications for persistence and retrieved Azure storage keys and AKS admin credentials. Because each application is single-tenant and registered in the customer's own tenant, organizations must investigate and remove unauthorized access themselves, since Ivanti cannot rotate or disable these registrations.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool"
+      ],
+      "geo": [
+        "Hong kong"
+      ],
+      "ttp_tactics": 6,
+      "ttp_techniques": 1,
+      "software": [
+        "Ivanti",
+        "Microsoft Defender",
+        "Microsoft Entra",
+        "Kubernetes",
+        "Microsoft 365",
+        "curl"
+      ],
+      "functions": [
+        "count"
+      ],
+      "ttps": [
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactics": [
+            "Stealth",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1098.001",
+          "name": "Account Manipulation: Additional Cloud Credentials",
+          "tactics": [
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1552.008",
+          "name": "Unsecured Credentials: Chat Messages",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1555.006",
+          "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1087.004",
+          "name": "Account Discovery: Cloud Account",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1069.003",
+          "name": "Permission Groups Discovery: Cloud Groups",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1114.002",
+          "name": "Email Collection: Remote Email Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ],
+      "iocs": {
+        "md5": [
+          "cb68b8f590184975aa5eb4ed576fb074"
+        ],
+        "ipv4": [
+          "43.162.217[.]241",
+          "43.162.133[.]89",
+          "119.28.10[.]96",
+          "101.32.76[.]2",
+          "43.132.115[.]221",
+          "43.132.131[.]52",
+          "43.162.132[.]81",
+          "101.32.72[.]225",
+          "43.132.193[.]105",
+          "43.154.207[.]124",
+          "129.226.120[.]225",
+          "43.135.41[.]35",
+          "43.135.19[.]148",
+          "43.129.162[.]44",
+          "43.135.87[.]132",
+          "43.135.15[.]21",
+          "43.132.198[.]185",
+          "43.132.192[.]10",
+          "101.32.202[.]214",
+          "124.156.107[.]54",
+          "43.159.193[.]195",
+          "150.109.104[.]46",
+          "101.32.207[.]229",
+          "129.226.67[.]248"
+        ]
+      },
+      "links": [
+        "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+      "summary": "Attackers exploited the Verus-Ethereum cross-chain bridge in July 2026, draining roughly $7.32 to $7.54 million without breaking any signature or stealing validator keys. Malicious duplicate proof root entries were placed in signed Verus notarizations, so Verus kept the first matching root while Ethereum's Solidity parser kept the last, letting the attacker get a fabricated root accepted. A small legitimate VRSC export was used to build the fraudulent import, which released assets that the source chain never backed. The bridge's transfer consistency checks confirmed internal consistency but did not verify economic backing on the source chain. Defenders should reject duplicate critical identifiers, compare decoder outputs across independent parsers, and reconcile every payout against independently proven source-side value.",
+      "completeness": "Low",
+      "crypto": [
+        "ethereum"
+      ],
+      "functions": [
+        "setLatestData",
+        "insert"
+      ],
+      "languages": [
+        "solidity"
+      ],
+      "iocs": {
+        "sha256": [
+          "a1f1e65c1cea4dba4ae439cd4dcdba6cc2dbda0ed1228e61f29ae9c9324eb099",
+          "8f21bd8f0fce72ac959caa93a9923d85f902dfc6eddac2785ac5bc49c3b28d8f",
+          "51b1c8341da4092b7d1e0e4865f7b318de4e96245358b05b2bff2df50adaf0c9",
+          "5b5043febfd7f7c089e976d11d0f87a904881266bb96dd118b3d69b0e02aab52",
+          "e26e270d33543520abf4948980edbe62adf85564e512f43cc6da0808ca4e09a6"
+        ],
+        "sha1": [
+          "bda71b58cec0b1c20a8f87ccd52fa0679747855c",
+          "cfd0a20703cd11e0b9f665e1c3f1ef989c142d54",
+          "71518580f36feceffe0721f06ba4703218cd7f63",
+          "54e03a1682fd0bb065b669f6296f97028dcfd4ce"
+        ]
+      },
+      "links": [
+        "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
+        "https://github.com/BackwardLabs/Q1-2026/blob/main/test/2026-07/veruscoin\\_ethereum\\_bridge/README.md"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "A PlugX variant that infected users in Japan",
+      "summary": "IIJ observed a PlugX variant in December 2026 that was uploaded to VirusTotal by a Japanese user who was actually infected. The malware is a RAT used since around 2008 in targeted attacks, with multiple threat actor groups still using its variants. The variant is loaded via DLL side-loading through a legitimate McAfee-related executable and uses a shellcode loader that decrypts and runs the PlugX body in memory. It differs from standard PlugX in its custom header magic value and process ID format string, which IIJ assesses as a derived variant. Its plugins provide file, registry, service, shell, keylogging, clipboard, RDP, and screenshot capabilities, and it can spread by abusing RDP drive redirection to plant startup scripts on connecting clients.",
+      "completeness": "Medium",
+      "threats": [
+        "Plugx_rat",
+        "Dll_sideloading_technique",
+        "Staticplugin"
+      ],
+      "geo": [
+        "Japan",
+        "Japanese"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "Telnet client",
+        "Twitter"
+      ],
+      "algorithms": [
+        "lznt1"
+      ],
+      "iocs": {
+        "sha256": [
+          "10518a61f1231a962b9904baf3fa03d65aa20867dfc3381b44e1bc5a0eb50866",
+          "83f948f8518671302cea19d345300c5c37ab272ba699eaa5d41318765cde491a",
+          "8545f1d0d166c1137a60d52909a93c11ff289b7014aafa4c1bdeaf8605b81a63"
+        ],
+        "ipv4": [
+          "45.76.199[.]23"
+        ],
+        "domain": [
+          "web.archive[.]org"
+        ],
+        "url": [
+          "hxxps://web.archive[.]org/web/2020081321https://blog.trendmicro.com/trendlabs-security-intelligence/plugx-new-tool-for-a-not-so-new-campaign/"
+        ]
+      },
+      "links": [
+        "https://sect.iij.ad.jp/blog/2026/12/plugx-variant-infected-jp-user"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Fake INPS refund: an operator guides the victim in real time",
+      "summary": "A phishing campaign impersonating Italy's INPS pension authority, offering a fake 730,00 euro refund, has returned on new infrastructure after first being observed in August 2026. Victims are lured by an email with a \"Pratica di rimborso approvata\" subject line and directed to a fake INPS portal hosted on a compromised Estonian website. The four-step guided form collects personal details, payment card data and CVV, then a fake 3D Secure push approval and a six-digit SMS OTP. An operator behind an admin panel polls the victim's page every 1.7 seconds and steers it in real time, including by pushing the victim to approve a fraudulent payment in their banking app. Defenders should note that INPS never requests card data, CVV or OTP codes by email or SMS, and users should never approve banking app operations they did not start.",
+      "completeness": "Low",
+      "geo": [
+        "Russia"
+      ],
+      "links": [
+        "https://cert-agid.gov.it/news/falso-rimborso-inps-un-operatore-guida-la-vittima-in-tempo-reale/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Infostealer Malware: Check Node.js Launch Context",
+      "summary": "Unit 42 reported JSCeal infostealer activity that used the NODE_OPTIONS preload setting, letting a signed node.exe evade triage. Native-loader alerts appeared on seven organizations' networks between November 10 and December 10. On two analyzed Windows hosts, a script preloaded a file via NODE_OPTIONS before running app.js. Defenders should check launch context, including parent processes and the preload file, rather than relying on the signature alone. The number of compromised accounts remains unknown.",
+      "completeness": "Low",
+      "threats": [
+        "Jsceal",
+        "Native_loader"
+      ],
+      "software": [
+        "Node.js"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "links": [
+        "https://lunarcyber.com/blog/infostealer-malware-nodejs-launch-context/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "NemesIIS (CVE-2026-142748): How to Detect and Contain IIS Attacks",
+      "summary": "NemesIIS (CVE-2026-142748) is a critical unauthenticated remote code execution flaw in classic ASP.NET on Microsoft IIS, requiring only one crafted web request and no credentials. Attackers exploit it to compile their code, with w3wp.exe launching vbc.exe, then hunt for ASP.NET machine keys, configuration files, and cloud credentials. Exploitation often runs without dropping malware, so hash and IP reputation checks may miss it. A second exploited IIS flaw, CVE-2026-105519, requires its own separate update. Patching alone is insufficient: defenders should rotate machine keys and exposed credentials, hunt back to December 8, and treat any host where keys may have been taken as compromised.",
+      "completeness": "Low",
+      "threats": [
+        "Nemesiis_vuln"
+      ],
+      "software": [
+        "SharePoint",
+        "PowerShell",
+        "NET Framework"
+      ],
+      "links": [
+        "https://reliaquest.com/blog/nemesiis-cve-2026-142748-how-to-detect-and-contain-iis-attacks/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Anatomy of a Linux Kill-Chain: Phantom Droppers, Rootkits, and the Criticality of Ecosystem-Wide Incident Response",
+      "summary": "Group-IB describes a stealthy second-wave Linux attack that returned through a trusted third-party blind spot after an earlier XMRig cryptomining intrusion was contained. The attackers used a statically linked, UPX-packed \"Phantom Dropper\" that relied on curl and tar and executed its payload fileless via memfd_create. They compiled a malicious shared library, timestomped it to match /bin/cp, and used gdb to inject it into a live SSH daemon to steal credentials. The actors then installed a Ring 3 rootkit through /etc/ld.so.preload, with a daemon that rewrites the entry if removed. Defenders should audit all vendor connections, apply file integrity monitoring to /etc/ld.so.preload, and restrict gcc, g++, and gdb on production servers.",
+      "completeness": "Low",
+      "threats": [
+        "Xmrig_miner",
+        "Supply_chain_technique",
+        "Lolbin_technique",
+        "Timestomp_technique",
+        "Process_injection_technique"
+      ],
+      "software": [
+        "Linux",
+        "curl"
+      ],
+      "algorithms": [
+        "sha1",
+        "md5"
+      ],
+      "languages": [
+        "perl",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "1c0ccb671a230c92477a3966cdf739dce0b199ad57db2a645bfee46664cf3b60",
+          "498a9361152752f2a77881b0b7cb7c4c559df007bbc5814e30df43826e7683c2",
+          "501c8e0d52e2f03d8fd0ce1458e376d432f126ec96dfa4070ccfbd820c799042"
+        ],
+        "sha1": [
+          "012f951bfb9bb52927cc71e4a5768ac180d54a1e",
+          "1373b2d48ab199166531a6b5f5ab912d7867bc13",
+          "14d684af0573b94d56aa9cc6a8a160d5eb2f2463"
+        ],
+        "md5": [
+          "b2d45e166bf575b4cbdf387b5ce75e7d",
+          "3cc99f27ba75d6626b14e1cabad0c4e8",
+          "58e4fb2f72ffb7f788eee3d4e8e097e7"
+        ],
+        "domain": [
+          "login.thegov[.]win"
+        ]
+      },
+      "links": [
+        "https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Russian-language operator leverages Agentic Offensive Framework to swap downloads on ROM, game-mod, and software sites for malware",
+      "summary": "A Russian-language operator used the open-source PentestCode AI penetration-testing agent to replace download links on ROM, game-mod, and software sites with a Windows loader. The campaign hit Vimm's Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World, and the operator also copied account data from MemuPlay and a SoftDeluxe employee application. On Vimm's Lair, the operator added a database login, took over dormant accounts, and set up triggers and a watchdog to restore its changes after cleanup. The loader, setup-instaler.exe, disables Microsoft Defender exclusions and installs a remote-control bot that connects to four server domains. Copies were disguised with ROM and game file names, and the report says the site administrator changed the links on Vimm's Lair.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Pentestcode_tool"
+      ],
+      "geo": [
+        "Netherlands",
+        "Russian",
+        "Sweden",
+        "Germany"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Microsoft Defender",
+        "WordPress",
+        "PowerShell",
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "zip"
+      ],
+      "languages": [
+        "php",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211",
+          "989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520",
+          "00a2f269ee554abe0a844dbae383d1280242723b3a250c8f9c65e849c15cf3ed"
+        ],
+        "ipv4": [
+          "48.102.161[.]144",
+          "192.162.199[.]167",
+          "45.91.202[.]47",
+          "89.105.213[.]118",
+          "196.251.122[.]57",
+          "188.137.246[.]156"
+        ],
+        "domain": [
+          "pentest2.play2go[.]cloud",
+          "vimm[.]net",
+          "ziperto[.]com",
+          "windows10download[.]com",
+          "ets2world[.]com",
+          "work.softdeluxe[.]com",
+          "memuplay[.]com",
+          "moooooooooooops[.]cv",
+          "intelij[.]cv",
+          "msicenterservice[.]com",
+          "mops[.]to",
+          "www.myrealgames[.]com"
+        ],
+        "url": [
+          "hxxp://48.102.161[.]144:8901/",
+          "hxxps://www.myrealgames[.]com/files/setup-file.exe",
+          "hxxps://www.myrealgames[.]com/files/Installer-setup.exe",
+          "hxxps://www.myrealgames[.]com/files/setup-installer.exe",
+          "hxxps://www.myrealgames[.]com/files/setup-instaler.exe",
+          "hxxps://www.myrealgames[.]com/files/dl.php",
+          "hxxp://48.102.161[.]144:8901/setup-instaler.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "9b6426e5-3c16-5f17-86d2-bc5a69f7a5cf",
+          "title": "RuntimeBroker Executed from ProgramData Windows Microsoft Folder",
+          "attack": [
+            "T1036.005",
+            "T1059.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-23/9b6426e5-3c16-5f17-86d2-bc5a69f7a5cf.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+      ]
+    }
+  }
+]
