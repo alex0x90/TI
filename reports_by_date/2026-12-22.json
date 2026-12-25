@@ -1297,5 +1297,223 @@
         "https://github.com/MBCProject/mbc-markdown/blob/main/anti-static-analysis/executable-code-obfuscation.md"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "SPECTRE: A Windows Backdoor",
+      "summary": "SPECTRE is a cross-platform backdoor written in C, and this summary covers its Windows component, which Cisco Talos discovered while investigating UAT-10147, a financially motivated Chinese-speaking threat actor. The group mainly exploits publicly disclosed vulnerabilities in Windows and Linux web servers across government, education, media, technology, and gaming sectors. SPECTRE uses runtime API resolution, string encryption, sandbox detection, and process hollowing to hinder analysis and evade endpoint security. Its standout feature is BYOVD capability, which abuses vulnerable kernel drivers to remove kernel callbacks that inform EDR tools of process, thread, and image-loading events. Defenders can hunt for it using a YARA rule that combines staging file names and vulnerable driver names.",
+      "completeness": "Low",
+      "threats": [
+        "Spectre_backdoor",
+        "Byovd_technique"
+      ],
+      "algorithms": [
+        "prng"
+      ],
+      "iocs": {
+        "sha256": [
+          "fea09e46f6adf23aa17c56faa14d19168b5417ed90d7b2b36f2c8dd5f6014ea7",
+          "e315f955a9b44a9c875d2e47f2a91e9e77043bd553ad616ada38eaf669d44b2e",
+          "dee976f262498184d746cc8305cc9e6905ad762c661df8d7daec120f14060b41",
+          "c88dab534081650d5a385f9bc5c61eced41b4e9fe63ace6173aa536c4aaffa67",
+          "bfbd1aa2c0ace1575e86dc5cedc0754e4ae4aae97e70ac9f0523a2e8e8b22ed9",
+          "b02664c71d1a40760ff6eb253d1a9022d93262698d528d95e8983bf848b8827b",
+          "77cce6576f93961651133b543948ea3853cc2f06b8c3fd523f6858d6d18ad775",
+          "76df454fe87620dd59efb483a56a8b573c7d16207635cf2616a67e25dab57779",
+          "7172ebfb4e96e3b0bff59e87f670c5512144d445b276746c8c78593272720ebf",
+          "684e7ed556dcc9e2fe24fcfd73e6b9c29d7126584f87c5331c2607d39e29329f",
+          "58725b8e592435026928c39622f41b7ad4f4dc62e353eb459c3b4858eafd9e82",
+          "544a7d9d4de3904ad35e6cc87f34cb556fda722c3d3cae1a6334645f1a950cc7",
+          "41f1514ad52c870bc4b51291cb939067e8ace23ec308419253ee0a2497bf2e21",
+          "21274d668e28b01172fa326f42e396b825708ddc2336ae388d6729627c525775",
+          "1fc83b41d201bfbc4db94e332e0c770be9d74591d9817c1b938ccdf17c7a48a9",
+          "1c2edfb1b280fdc570591c88da5b1adbd249be6b8cc306a42525a515adaf73e8",
+          "11ccfdfb0dfe782ba0eeabaa8e65619a792f9258476a072b774ef19a5240b944",
+          "089b19f7760a53272f580432460dc959cbb8ffb87bde43152795ff5d893debdd",
+          "061b765659bf24b62d242d4f8ca9a9884037e186714517509a8f48b54e1123a0"
+        ]
+      },
+      "links": [
+        "https://stairwell.com/blog/spectre-a-windows-backdoor/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "PyMilvus 3.0.6 Supply Chain Compromise on PyPI",
+      "summary": "A malicious pymilvus 3.0.6 was published to PyPI on December 22, 2026, with a credential stealer placed at the top of pymilvus/__init__.py in both the wheel and source distribution. The code runs on first import, gathers environment variables, shell history, and cloud, Kubernetes, Git, and AI-tool credential files, and attempts to send them to a hardcoded server over plain HTTP. As published, a malformed directory list raises an error before any upload occurs, but the version should still be treated as malicious. Version 3.0.6 has since been removed from PyPI, and 3.0.5 is the latest release again. Defenders should check lockfiles, images, and mirrors for 3.0.6, pin pymilvus==3.0.5, block the destination, and rotate credentials reachable from any host or CI job that imported it.",
+      "completeness": "Low",
+      "threats": [
+        "Supply_chain_technique"
+      ],
+      "software": [
+        "Kubernetes",
+        "Claude",
+        "Codex",
+        "OpenAI",
+        "OpenCode",
+        "OpenClaw"
+      ],
+      "algorithms": [
+        "gzip"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha1": [
+          "2f35950f20ce5933797cfebc780b741220f73c31",
+          "58acc9406370f59096d4f9e1c0fca18775de71ce"
+        ],
+        "ipv4": [
+          "131.162.125[.]176"
+        ],
+        "url": [
+          "hxxp://131.162.125[.]176:8080/collect"
+        ]
+      },
+      "links": [
+        "https://www.mend.io/blog/pymilvus-3-0-6-compromise/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-22",
+      "title": "SyncPress: Multi-Crime Ops on Hacked WordPress Sites",
+      "summary": "Operation SyncPress is a multi-crime campaign that uses fake WordPress plugins, wordpress-api-sync and wp-sync-api, to compromise about 1,000 sites since September 2026. The operators run three businesses: stealing site admin credentials through a fake WordPress Team advisory that delivers MetaStealer-class malware, installing persistent ClickFix-driven implants on visitors' Windows machines, and skimming card data from e-commerce checkouts. The shared backend, including reused domains and Cloudflare Workers, keeps operating costs low, and the campaign grew by about 13 new sites per day. Defenders should check plugin folders on disk, never paste commands from CAPTCHA pages into the Run dialog, rotate admin credentials, and inventory checkout scripts.",
+      "completeness": "High",
+      "threats": [
+        "Clickfix_technique",
+        "Framefinger_tool",
+        "Meta_stealer"
+      ],
+      "geo": [
+        "Arab emirates",
+        "France",
+        "Spain",
+        "United arab emirates"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "WordPress",
+        "Cloudflare",
+        "ordPress pa",
+        "Node.js",
+        "curl",
+        "loudflare ve",
+        "ode.js im"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "ttps": [
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1204.004",
+          "name": "User Execution: Malicious Copy and Paste",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1566.001",
+          "name": "Phishing: Spearphishing Attachment",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1059.007",
+          "name": "Command and Scripting Interpreter: JavaScript",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1553.002",
+          "name": "Subvert Trust Controls: Code Signing",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1056.003",
+          "name": "Input Capture: Web Portal Capture",
+          "tactics": [
+            "Collection",
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "2b302cca76b14583d32c6d4b2671af964f117fb66271437981a89194c2941b7e",
+          "8b1f4a6c1216a2c6d76a4fc900329e8c85ebb94d224e2deb35c00565806cca6d",
+          "42936fb36705be2d17d75ebeaa1bf9b8fa9becab0e778c6cf1d50cbd844e2e23",
+          "dc50d92b98e3051e2f47b7d078604c84cc716dec3db4c5132812a024ea480218",
+          "f66b83f3f8171c2b7aef73aff5e1024c357308eed1685b86f26ce2338ad79e90",
+          "086e8c50a5c63c17ea3754393ac682e9984545e6fd5ddd67c27952dd2f56eaeb",
+          "24b816187e0a730a1bb905e5622bea8289a80ebc4c19adeba2ca2e3ebecbeb55",
+          "6da29c6ffa7a3e80b3631cdb9ef4fc9bf60564f2145b913cca60b2ee1194d7e8"
+        ],
+        "ipv4": [
+          "103.101.85[.]78",
+          "103.101.85[.]116",
+          "103.101.85[.]121",
+          "103.101.85[.]222",
+          "192.119.111[.]105",
+          "192.119.111[.]210",
+          "5.252.119[.]157",
+          "195.123.234[.]60"
+        ],
+        "domain": [
+          "ssn-api[.]com",
+          "obf.cap-stat[.]pro",
+          "static-yotpo[.]com",
+          "cdnjs-cloud[.]com",
+          "wp-patches[.]com",
+          "leads-doubleclick[.]net",
+          "simplebutton[.]net",
+          "simplebuttons[.]com",
+          "v2-widget-zopim[.]com",
+          "nsdns[.]top",
+          "querssn.querssn[.]icu",
+          "westynvillegasnfrs.workers[.]dev",
+          "titushoustonuseh.workers[.]dev"
+        ]
+      },
+      "links": [
+        "https://threatlabs.netskope.com/blog/2026/12/syncpress-multi-crime-ops"
+      ]
+    }
   }
 ]

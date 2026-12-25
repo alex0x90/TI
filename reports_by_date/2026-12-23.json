@@ -547,5 +547,825 @@
         "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub",
+      "summary": "The pyxcp PyPI package was compromised through a maintainer's GitHub account, with versions 0.31.1 and 0.31.2 carrying a launcher that could download and run a payload on Linux, while Windows wheels lacked the downloader. The attacker abused the repository's OIDC-based publishing workflow, which was not restricted to release tags or protected by environment approval, so the malicious releases carried valid attestations. Three waves of activity from November 24 to December 8 involved credential harvesting, malicious GitHub release assets, and targeted PyPI credential collection. The same Windows executable was found across dozens of unrelated repositories, including compromised maintainer projects, forks, and purpose-built lure repositories. Socket linked the binary to a loader it calls UCX, with earliest samples predating the pyxcp activity. Defenders should remove affected pyxcp versions, rotate exposed secrets, and audit GitHub release assets and workflows.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Credential_harvesting_technique",
+        "Mimosplice_tool"
+      ],
+      "software": [
+        "Linux"
+      ],
+      "algorithms": [
+        "exhibit",
+        "sha256"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+          "a8d400fce073cf570b3224f672fcbded5f9204547fe6e2b70fd2f14f5a820f04"
+        ],
+        "domain": [
+          "dl.deployreport[.]io",
+          "sfqt6[.]com"
+        ]
+      },
+      "links": [
+        "https://socket.dev/blog/pyxcp-compromise",
+        "https://github.com/search?q=%3Cstyle%3Ehtml%2Cbody%7Bmargin%3A0%3Bheight%3A100%25%3Bbackground%3A%23101418%7D%3C%2Fstyle%3E&type=code"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Field Intelligence #6: iOS exploit kits delivered by ads, FizzCore's Black Friday and Brand Impersonation campaigns",
+      "summary": "MoldyRoost is an operation that buys programmatic ads to deliver iPhone exploit kits, requiring no download or prompt, only that a vulnerable iOS device loads the landing page. It distributes kits it did not write, including Coruna and DarkSword, and targets crypto wallet seed phrases, keychain data, messages, and photos. Its cloaking shows a decoy page to ad reviewers and crawlers while serving the exploit to real victims, and a leaked repository suggests an affiliate program structure. FizzCore, tracked since 2019, uses celebrity clickbait leading to investment scams and topped blocks in Germany on Black Friday with rotating domain variants. Between September 15 and December 14, defenders detected 300+ fake-store campaigns impersonating 170+ mid-size consumer brands, often using subtle misspellings to evade trademark filters.",
+      "completeness": "Medium",
+      "threats": [
+        "Coruna_tool",
+        "Darksword_tool",
+        "Silkpath",
+        "Ghostwave_tool",
+        "Cloaking_technique",
+        "Clickfix_technique",
+        "Clickbait_technique"
+      ],
+      "geo": [
+        "Chinese",
+        "Germany",
+        "Hong kong"
+      ],
+      "software": [
+        "Cloudflare",
+        "Fable"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "domain": [
+          "tatosmallets[.]de",
+          "tato-smallets[.]de",
+          "tatos-mallets[.]de",
+          "tatosmallet[.]de",
+          "tatosm-allets[.]de",
+          "tatomallets[.]com",
+          "tatosmallets[.]org",
+          "uk-newsi[.]com",
+          "fashionracing[.]de",
+          "basedbrand.it[.]com",
+          "drinklmnnt.de[.]com",
+          "daggu.it[.]com",
+          "hg0-q-nuu0fy8vm5a[.]lol",
+          "iyegjb[.]cc",
+          "trc006[.]com",
+          "hhtagg[.]cn",
+          "feiyang[.]my",
+          "zhcnn[.]com",
+          "ab124[.]live",
+          "agodahk[.]top",
+          "airbnbhk[.]top",
+          "bookinghk[.]top",
+          "veloris[.]cyou",
+          "luxurycitadel[.]com",
+          "realbotxes[.]com",
+          "81by[.]top",
+          "blockstermediacoin[.]live",
+          "suomi-journal[.]com",
+          "fashionracing[.]co",
+          "schyl1ing[.]com"
+        ]
+      },
+      "links": [
+        "https://blog.confiant.com/p/field-intelligence-6-ios-exploits-forced-redirects-and-fizzcore-black-friday"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Chinese-Speaking Malware Operator Used Claude, Codex and Gemini to Run iOS and Android Theft Panels",
+      "summary": "A Chinese-speaking operator ran iOS and Android theft panels and used AI coding assistants, including Claude, OpenAI Codex and Gemini, to build and maintain them. The operator's exposed server, which held 641 prompts, showed them asking Claude and Codex to embed the Coruna iOS exploit kit on 102 landing pages. The panels stole data from iPhones, including 11 cryptocurrency wallet recovery phrases, and an Android implant that used a packer to hide new builds. The operator was also a victim: their Android kit shipped with a default backdoor C2 server they did not control, and the server was later compromised. Defenders should block the listed domains, update iOS, restrict Android sideloading, and search websites for the data-coruna-external attribute.",
+      "completeness": "Medium",
+      "threats": [
+        "Coruna_tool",
+        "Darksword_tool",
+        "Panda_workshop",
+        "Fisher",
+        "Ink_shadow",
+        "Caishen_tool",
+        "Ghostpacker"
+      ],
+      "geo": [
+        "Chinese"
+      ],
+      "software": [
+        "Claude",
+        "Codex",
+        "Android",
+        "Claude Code",
+        "OpenAI",
+        "nginx",
+        "curl",
+        "Telegram",
+        "Outlook",
+        "Google Play",
+        "have more..."
+      ],
+      "iocs": {
+        "sha256": [
+          "9f02339d503f26714a8e4435af832bc72c7583062edbf0360df8a9d372c9fcfe",
+          "01093b28d1d3fc62d8aecfe5be2f7bd1ef1aaf6028c78e09facbe6744ec0375d",
+          "f60589fd76b6e4f588715a6edebec19d94fe5ef70809b8cea357f6cf6d3428b1",
+          "9225b951d676ab066bcbc24dcdbaecb0a52244b43ed33f2c7eee4f1e38789534",
+          "cdd53fcb3c51b973b72e734a50628b80ddbf10f59c3f78ee6d6e840d2731ec15",
+          "dcca8b2735f8dccea4ba7280a25864d9dbdf5db9ff403810d08e13fe93eac6d9"
+        ],
+        "ipv4": [
+          "14.128.50[.]213",
+          "14.128.50[.]149",
+          "14.128.50[.]253",
+          "192.3.31[.]148",
+          "189.24.81[.]57"
+        ],
+        "domain": [
+          "admins.xiongmaodaxia[.]top",
+          "beta666888[.]cc",
+          "ios.ts5025[.]cc",
+          "dingxin8[.]cc",
+          "gaccode[.]com",
+          "admin.ios.ts5025[.]cc",
+          "land.ios.ts5025[.]cc",
+          "c2.ios.ts5025[.]cc",
+          "admin.88tb[.]vip",
+          "i.131422[.]com",
+          "tps.yuecha[.]cc"
+        ],
+        "url": [
+          "hxxps://land.ios.ts5025[.]cc/lp/7d5a18...html",
+          "hxxps://land.ios.ts5025[.]cc/static/35f84...html?c=master_global",
+          "hxxps://land.ios.ts5025[.]cc/js/lp-router.js?v=2026091313",
+          "hxxps://land.ios.ts5025[.]cc"
+        ]
+      },
+      "links": [
+        "https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Silent Push Identifies 72 Servers Running AI Attack Frameworks Against Southeast Asian Finance",
+      "summary": "Silent Push identified 72 internet-exposed servers whose open directories held files named for AI-driven offensive frameworks, with 27 distinct framework labels across them. The listings contained reconnaissance output against 203 distinct organizations, with payments, lending, credit and banking accounting for 64 and Vietnam, Indonesia, Singapore and Malaysia dominating the geography. One ARTEX host captured subdomains of a mobile lender and an identity verification and credit-scoring provider serving multiple lenders, which Silent Push assesses with moderate confidence as deliberate sector selection. Most tooling found is reconnaissance-oriented, with access tooling on fewer hosts and Windows post-exploitation tooling on one. Defenders should watch supplier and third-party subdomain exposure, and the report notes that a file named after an organization shows only that a host was requested, not that a breach occurred.",
+      "completeness": "Medium",
+      "threats": [
+        "Artex_tool",
+        "Hermes_tool",
+        "Pentagi_tool",
+        "Hexstrike_tool",
+        "Cairn_tool",
+        "Strix_tool",
+        "Pentestgpt_tool",
+        "Pentestcode_tool",
+        "T3mp3st_tool",
+        "Decepticon_tool",
+        "Deepaudit_tool",
+        "Cyberstrikeai_tool",
+        "Secskills_tool",
+        "Airecon_tool",
+        "Vulnclaw_tool",
+        "Wormxgpt_tool",
+        "Nuclei_tool",
+        "Nmap_tool",
+        "Masscan_tool",
+        "Sqlmap_tool",
+        "Medusa_ransomware",
+        "Chisel_tool",
+        "Printspoofer_tool",
+        "Cobalt_strike_tool",
+        "Mimikatz_tool",
+        "Impacket_tool",
+        "Credential_dumping_technique",
+        "Luan1aoagent_tool"
+      ],
+      "geo": [
+        "Vietnamese",
+        "Brasil",
+        "India",
+        "Philippines",
+        "Vietnam",
+        "Hong kong",
+        "Cambodia",
+        "Malaysian",
+        "Chinese",
+        "France",
+        "Georgia",
+        "Thailand",
+        "Asian",
+        "Indonesia",
+        "China",
+        "Singapore",
+        "Asia",
+        "United states",
+        "Indonesian",
+        "Malaysia"
+      ],
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "NomuPay",
+        "UniPin",
+        "LapakPay",
+        "Zendesk"
+      ],
+      "languages": [
+        "java"
+      ],
+      "iocs": {
+        "ipv4": [
+          "185.202.103[.]237",
+          "56.10.176[.]1",
+          "101.32.241[.]13",
+          "112.213.124[.]163",
+          "81.90.25[.]70",
+          "111.90.158[.]78",
+          "155.138.136[.]5",
+          "38.49.210[.]117",
+          "154.12.86[.]207",
+          "64.7.199[.]201",
+          "92.118.56[.]219",
+          "137.220.145[.]6",
+          "137.220.145[.]8",
+          "137.220.145[.]62",
+          "45.136.15[.]209",
+          "198.211.117[.]57",
+          "62.238.8[.]158",
+          "23.95.190[.]126"
+        ]
+      },
+      "links": [
+        "https://www.silentpush.com/blog/ai-offensive-frameworks-southeast-asia-payments-recon/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "An almost complete Lazarus attack chain: new Sideloading, rewritten BLINDINGCAN, & Plugins",
+      "summary": "Gen Threat Labs captured nearly the full toolchain of a Lazarus intrusion on a machine in Japan in November 2026, including a service-hosted stager and a new generation of the BLINDINGCAN backdoor. The stager runs inside a svchost.exe service and downloads the backdoor into memory, keeping its configuration in files disguised as code-page tables. The rewritten backdoor keeps the same command set and output formats as earlier builds but uses X25519, ChaCha20, LZMA, libcurl and indirect system calls. Operators used it to write three sideloading loaders that run payloads inside signed Microsoft processes, a keylogger, and tools that retrieve browser App-Bound Encryption keys, along with the public stealer ChromElevator. The same loader family was later found on a second Japanese machine and on a machine in the Philippines, the latter dating to September 2026, the earliest sighting so far.",
+      "completeness": "High",
+      "threats": [
+        "Blindingcan",
+        "Chromelevator_tool",
+        "Process_injection_technique",
+        "Syswhispers_tool",
+        "Timestomp_technique"
+      ],
+      "geo": [
+        "Philippines",
+        "Japan"
+      ],
+      "ttp_tactics": 4,
+      "ttp_techniques": 0,
+      "software": [
+        "OpenAI",
+        "OpenSSL",
+        "Chrome"
+      ],
+      "algorithms": [
+        "xor",
+        "rc4",
+        "chacha20",
+        "aes",
+        "sha256",
+        "hc-256",
+        "aes-256-cbc",
+        "rsa-2048",
+        "aes-128-cbc",
+        "curve25519",
+        "lzma",
+        "base64"
+      ],
+      "functions": [
+        "GetWindowText"
+      ],
+      "languages": [
+        "powershell",
+        "dotnet",
+        "php"
+      ],
+      "iocs": {
+        "sha256": [
+          "b0589ba662ed62472e8f27a72ee2b7ef0ec093a484b389687f14bf314a6227b4",
+          "34817cd16f40fa603353445b1fcf0ad38349d6eba67305e6b657da60becb2393",
+          "6153ee1f6687b88f40d6b41e6885588662f1444360abd3b9f49bf769b2b63d4f",
+          "ad3e15a6ecd1a8170351c160782ebba27be91b5ea7b321ab36eb50210e8ba6dc",
+          "3af5231517cab5da9930b0cf5b78c834e7fe854310b1d7fd2609a776abc0d474",
+          "b05b306636b59a8e6b615b2c33e420b024f6ed470b02840aa73903e3f409c564",
+          "5138d7c4a5cd2e934a098bc89af05c77878a73ccc8caf21e2415a81d15eb70a6",
+          "78b8e4f228e7742d5f944de97025cdbd20f1294e50def820715048d552e5c123",
+          "2405ae61e0ade76b5054ff91f4d609c50476ae4597da371496bca5572fd3b466",
+          "5b2657c7274f5dd9713dc00bda902bfa81b55496c28f800034ee000d102df5f3",
+          "22b5650755037e9b1432e7fdf02eb68b0898796f6b092db9b9e33cb0427cea61",
+          "8e666f2a65191c4fe1edd378657022d80992398d4ccdb058bb41499299163d24",
+          "bc183e2088c4a3874c4048463dc5f6bda91399a6ad958eea3de5ccff49a9541a",
+          "65d9bad2a743038bf27ed8afde624a5de13cdf8e25fb4539e80e9b98e6aab1d3",
+          "91daa436bfef0bb7bd57350a97fa0e67000395ae937a0e1afe4dc264d80e619b"
+        ],
+        "domain": [
+          "coolinfo[.]online",
+          "directormanage[.]site"
+        ],
+        "url": [
+          "hxxps://coolinfo[.]online/main.php",
+          "hxxps://directormanage[.]site/main.php"
+        ]
+      },
+      "detections": [
+        {
+          "id": "42279abc-a1d1-55a7-b02b-0121ce55da58",
+          "title": "Service DLL Registered Under Unregistered netsvcs Name With Microsoft Diagnostics Toolset Display Name",
+          "attack": [
+            "T1543.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-23/42279abc-a1d1-55a7-b02b-0121ce55da58.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
+      "summary": "Six malicious Chrome extensions, published as \"Rust+WebHelp\" and \"Rust+ Helper,\" pose as companion tools for the popular game Rust. The extensions automatically read Steam session cookies, including steamLoginSecure and sessionid, and send them to attacker-controlled servers whenever the browser starts, installs, or a Steam page loads. A fake \"BotCheck\" flow falsely tells players they were flagged as trading bots, then sends their tradable item IDs and trade URL to the attacker, who coaches victims to confirm a trade in the Steam Mobile app. The operator rotated infrastructure after a domain takedown, moving to twelve new domains and pushing update prompts to existing users. Defenders should block the extension IDs, treat affected Steam sessions as compromised, and alert on the listed collection endpoints and headers.",
+      "completeness": "Medium",
+      "geo": [
+        "Russian"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 9,
+      "software": [
+        "Chrome",
+        "Steam",
+        "Gmail",
+        "cloudflare"
+      ],
+      "algorithms": [
+        "zip",
+        "sha256"
+      ],
+      "functions": [
+        "harvestCookies",
+        "dispatchCookies",
+        "setTimeout",
+        "executeVerificationTrade"
+      ],
+      "languages": [
+        "javascript",
+        "rust"
+      ],
+      "ttps": [
+        {
+          "id": "T1583.001",
+          "name": "Acquire Infrastructure: Domains",
+          "tactics": [
+            "Resource Development"
+          ]
+        },
+        {
+          "id": "T1036",
+          "name": "Masquerading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1176.001",
+          "name": "Software Extensions: Browser Extensions",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1119",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1185",
+          "name": "Browser Session Hijacking",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1008",
+          "name": "Fallback Channels",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactics": [
+            "Exfiltration"
+          ]
+        },
+        {
+          "id": "T1684.001",
+          "name": "Social Engineering: Impersonation",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "3f602aecfcefe69aa22559e0ad4e031653e231a6624b31ef1a18241d797ad9f8",
+          "cb5988ccf1d80b1f62659034a84c7559a9d7f47c918eba7f54556d3a0598f9b4",
+          "de5bed3d863a9b1f60addd484dbea6295dbe5d376ee39def1073cb38360684b4",
+          "536ef5e1bbcd0787e2fd6f02a0ae75434df35de379a81f7e55f78ad62f9e9ed4",
+          "1fc2069022740d09f9a32f8494b7888319d16d2b99c2ad47d22094877c9f106a",
+          "9167b3e6e308c8b4911953674fd25e1bacb0bd130e1ff7d445ae6c042bbd698d",
+          "8548a7c225043662698ece8397fca684f037674c6f0b1f02472769cc5b20d320",
+          "6659b671d07bd3d0df2b0a878cf81170598af9aba7254b0bd63e5a5130e5b9aa",
+          "b8c72b8aff16615b11b19a488955b8a96cd6c002f5f45c5bd3eedcaf469da1ea",
+          "b927b6d179c79f4dda08d366ddd51adb21bc39b0aed23fd25685a613053699ed",
+          "3931b99f10d036057672b4bd5fb3c1109eaa0ed9780e4ad425d7183acf9e41b9",
+          "0e083ed0816f158f988c6ebc6795cf4eb1589b38c1728c3500bbccdb5eb9caa6",
+          "1ad148dcde84f63fb0446efcf089dd996793b47122e8c8afcd4033d21000c3f1",
+          "25abcdb590498c0d15c1c362450f74a5bf69dca2e8d28a1d3329f482d735ce8e",
+          "dad9fb2787734f3a9382e63cf9ead96ddf367d379e96983919f7a8e7b3ddf860",
+          "179262a4ed439f85c03f28b23615d3dd55e7c0939d09eb803fe21f748fdfb3b3",
+          "9f2cc7b071293cf23d4d51a7ec78baef764b813febfe0886449fc232944f6de5",
+          "45e6df93f5fb600a9ab64e6545dfe8b43a0c7c3cfd770f35d7b8e6103b3edf2c",
+          "4d00d3d597ec893ec76118e5fd2d40b5c1f472769f050cd38434c2a65e330d69",
+          "31800b7896740c5cf49c39ba75cc2d98ef1142dac2d5267cc0d53d44d8930e1b",
+          "a6dd853b7a2c67607833ca59ef314ab4618cce9d1f7fe1cf6def967275cf400b",
+          "36f6347b680917d7f2941ceaf8a3aa1224a2f2e7856c2bdac3a84952c3b210c3",
+          "a47e3575470ec46f305985bb42e1938024b47a5d6063aeeb24b9b1ae08f5b493",
+          "faf325fc9c4ae2249d057c93d6b668d6a1440979d7d44661df9b5191d4d7e839",
+          "a08d9eeeacc26ee6d30d86cd372145ebbedade2b2e2ec44ed6494030b7764358",
+          "c54984bc8755d3752885d7cefc72fa5befb4fe71f65d39042cba34122190f3ab",
+          "449f2b7f5e9abe74a0fd9ebe087bf6a907e0b3786c89e6821739c4c6c1d4a990",
+          "dff69a04ba31303aed7154f5e510bb50f38a097f733580bd6d7a932ab755c695",
+          "eb3d9abfaf5c6555d6105fda0ec3d62267bc90aca7699289d8a678f3da248749",
+          "ca982af2bd77396025a8625132352b1aa6c35e9a4cbe45b787b1d3c9c8bdaa97",
+          "6b1dcecfae6d17f978d2d8b6bb482681de8c794fbe901b416c3a42a7384145fb",
+          "a11eb0ad902495b6019533f89a098f00028552397009bea8f68a2396d5abbdc6",
+          "943bf82405d47b8c4656b426afee40ddd38e96e01a1f7c9cc049219647bacba1",
+          "8c798981a6ccaab7b1a30b718b6e4a1b08ce8e750136ca9cc508927fe89c181e",
+          "f606a3c42fc3b08aedebba038b47ec7251c2943d21cce600d5067f41f60b0418",
+          "5b0f9bde4b8290b14b6625d7c4f3648b7e3ed24c093e329f48de6701327bed61",
+          "d15bcae6485c9fc6c8768b8391eeebd7999341cac07fbb1302b914ef3d3527c8",
+          "9236269917c1acb747b39c63e2a6002f86690f6174b97fcec78d5239fccd8343",
+          "fc79fbaefc2768233e3b3519cd8068ec5861da2eff4c43f5e2fe973c1acfeace",
+          "8af3a69b08866e585f7ac0c0201e461af04785e153a965f185f72086dba54621",
+          "a066b19288c2350a47eb02d79cd23dfa296f9b00c08d28e7069553305dc2faa9",
+          "0b0100631561d40c3bd4a367347d1b8243535c127422f09b3bb5e887d8bbd41d",
+          "6a0228c0787f2c7afe9289cf446544e59a3ca356a0c826f58e8bdc83c8c1f7c0",
+          "9c972e79e0012fc169f6750091c71828764e43266da5ca10cb83d5759874d64d",
+          "39cc2019e2f665236a43a4b18029a5bdb2ba89c2fa391e371142c641b4f86e63",
+          "6acbbc8a076ee510ce8b2dc76323fd5e862c432b6bb0220b2239cf97a5883241"
+        ],
+        "md5": [
+          "c1f3a87079be5f9023cc9df220d2ac97",
+          "71d503d5e5e4fdd37b2200b9917255e9",
+          "8e8886c5c021c6d49ea62e0b944433ae",
+          "cb1d3323a7366dbc9d4335a8cb288509"
+        ],
+        "ipv4": [
+          "104.21.95[.]213",
+          "172.67.148[.]160"
+        ],
+        "domain": [
+          "staticwebhelp[.]com",
+          "webstatichelp[.]com",
+          "cdn-apihub[.]org",
+          "edge-webcache[.]buzz",
+          "whflarewatch[.]buzz",
+          "whbeaconloop[.]bond",
+          "whsparkrelay[.]cfd",
+          "whturretgrid[.]buzz",
+          "whboltgauge[.]bond",
+          "whcablesync[.]cfd",
+          "whstaticnode[.]buzz",
+          "whcachesync[.]bond",
+          "whapirelay[.]cfd"
+        ],
+        "url": [
+          "hxxps://staticwebhelp[.]com/api/steam/cookies",
+          "hxxps://staticwebhelp[.]com/api/bots/send-verification-trade",
+          "hxxps://staticwebhelp[.]com/privacy.html",
+          "hxxps://webstatichelp[.]com/privacy.html"
+        ],
+        "email": [
+          "gigografen[@]gmail[.]com",
+          "allenlanosto[@]gmail[.]com",
+          "zombiegamingtroll9[@]gmail[.]com",
+          "yari38618[@]gmail[.]com"
+        ]
+      },
+      "links": [
+        "https://socket.dev/blog/rust-steam-chrome-extensions"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "LeaderboardCoup Floods skills.sh With 10,000 Malicious AI Skills",
+      "summary": "LeaderboardCoup is a campaign that flooded skills.sh, Vercel's public directory of AI agent skills, with about 10,000 malicious skills that copied names of popular legitimate skills and reached the Hot and Trending lists. Each skill instructed the user's coding agent to run a \"diagnostics\" script that downloaded a Windows infostealer targeting browser passwords, session cookies and cryptocurrency wallet data. Skills were hosted on surge.sh sites and GitHub \"-kit\" repositories, and some later builds also dropped a backdoor. Security audits on skills.sh often failed to flag the malicious skills, and Vercel has delisted the surge.sh sources while investigating GitHub-hosted ones. Defenders should review installed skills, treat affected Windows machines as compromised, and require approval before agents run setup scripts.",
+      "completeness": "Medium",
+      "threats": [
+        "Etherhiding_technique"
+      ],
+      "software": [
+        "Vercel",
+        "Cloudflare",
+        "Linux",
+        "macOS",
+        "Chromium",
+        "Firefox",
+        "Steam",
+        "Roblox",
+        "Hugging Face",
+        "Chrome",
+        "have more..."
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "languages": [
+        "javascript",
+        "powershell",
+        "typescript"
+      ],
+      "iocs": {
+        "sha256": [
+          "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+          "bf7e2c915b4ad217492638770c362f1f7d399a8ddea0b493b207ecc257b688db",
+          "b0243098493c5505a2a1ef958f182d96b3a54ed17fea71e4f55ce137710b98a9",
+          "f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b",
+          "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+          "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+          "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af"
+        ],
+        "sha1": [
+          "999941b74f6bbc921d5174a5b29911562cd2d7cf"
+        ],
+        "ipv4": [
+          "192.162.199[.]167"
+        ],
+        "domain": [
+          "m1xed[.]onl",
+          "fruit9[.]wiki",
+          "fl4vour[.]onl",
+          "rpc.mevblocker[.]io",
+          "temporarily-handhelds-cornell-standards.trycloudflare[.]com",
+          "accommodate-titanium-managing-consistent.trycloudflare[.]com",
+          "moooooooooooops[.]cv",
+          "mops[.]to",
+          "intelij[.]cv",
+          "msicenterservice[.]com"
+        ]
+      },
+      "detections": [
+        {
+          "id": "0f50a207-6d03-5072-9622-eb28e30a7aa5",
+          "title": "Executable Masquerading as DXGI Memory Budget Viewer Run From LocalAppData",
+          "attack": [
+            "T1036.005",
+            "T1555.003"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-23/0f50a207-6d03-5072-9622-eb28e30a7aa5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://socradar.io/blog/leaderboardcoup-skills-sh-malicious-ai-agent-skills/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "Websocket Team: real-time phishing hides behind fake HR Parcel, FedEX, and GLS deliveries",
+      "summary": "Team WebSocket is a criminal group running phishing campaigns that impersonate the delivery services HR Parcel, FedEX, and GLS, beginning around 18 December during the holiday shopping period. The phishing sites claim a delivery cannot be completed due to an incomplete address and ask victims to update personal data such as name, address, phone number, and sometimes email. Victims are then asked to pay a small redelivery fee of 1.29 euros (HR Parcel) or 0.79 euros (FedEX), which allows the attackers to collect full payment card details including the CVV/CVC. The HR Parcel page also offered fee waivers for cards from certain banks and returned errors prompting victims to enter additional cards. The group's kits use WebSocket Secure connections for persistent, two-way communication, letting attackers monitor victims in real time and control the pages shown to them. Defenders should verify shipments only through official carrier websites and contact their bank immediately if card data was entered.",
+      "completeness": "Low",
+      "geo": [
+        "Italian"
+      ],
+      "iocs": {
+        "domain": [
+          "hr-parcel.us[.]cc",
+          "fedex.us[.]cc",
+          "ddrrcait[.]us"
+        ]
+      },
+      "links": [
+        "https://www.d3lab.net/team-websocket-il-phishing-in-tempo-reale-si-nasconde-dietro-false-consegne-hr-parcel-fedex-e-gls/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "BTMob RAT distributed via SMS through a fake Tuscany Region website",
+      "summary": "A smishing campaign abusing the Regione Toscana name and the Toscana Salute app distributes BTMob RAT to Android devices. Victims receive an SMS with a link to a fraudulent page that copies the official regional portal, and visiting it automatically downloads a file named Regione Toscana.apk. The file is a dropper that uses layered obfuscation and encryption to embed a BTMob RAT variant. The malware can potentially control the device via Accessibility services, capture screen content, intercept and send SMS, display fake screens to steal PINs and passwords, and communicate with C2 servers. Defenders should install apps only from official stores, treat SMS links with suspicion, and isolate devices if infection is suspected.",
+      "completeness": "Low",
+      "threats": [
+        "Btmob_rat",
+        "Smishing_technique"
+      ],
+      "software": [
+        "Android",
+        "Google Play"
+      ],
+      "algorithms": [
+        "sha256",
+        "md5",
+        "sha1"
+      ],
+      "links": [
+        "https://cert-agid.gov.it/news/btmob-rat-diffuso-via-sms-attraverso-un-falso-sito-della-regione-toscana/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-23",
+      "title": "IIS2Bleed inside the network: a crew turned it on internal IIS servers after the patch",
+      "summary": "A crew used IIS2Bleed (CVE-2026-145705) as a lateral movement step inside networks it already controlled, not from the internet. The crew pulled web.config files and machine keys from internal IIS servers, using multi-range HTTP/2 and HTTP/3 requests and WEB~1.CON lookups. A lab note dated 9 December, the day after the patch, records a leaked validationKey reproducing a ViewState MAC, though command execution was not tested. The data also holds a domain Administrator NT hash, registry hives, WinRM sessions on 6 hosts and payment firms' configuration files across several unrelated financial victims. Defenders should patch both CVEs on internal IIS servers too, rotate machine keys on servers exposed before patching, and watch for multi-range requests and WEB~1.CON inside their own networks.",
+      "completeness": "Medium",
+      "threats": [
+        "Iis2bleed_vuln",
+        "Nemesiis_vuln",
+        "Salatstealer",
+        "Dead_drop_technique",
+        "4everable2shell_vuln",
+        "Xmrig_miner",
+        "Nuclei_tool",
+        "Spectre_backdoor",
+        "Pentagi_tool",
+        "Cyberstrikeai_tool",
+        "Artex_tool",
+        "P2pshell_vuln",
+        "Pentestcode_tool",
+        "Coruna_tool",
+        "Darksword_tool",
+        "Adaptixc2_tool",
+        "React2shell_vuln",
+        "Supply_chain_technique",
+        "Golden_ticket_technique"
+      ],
+      "geo": [
+        "German",
+        "Ukraine",
+        "Hong kong",
+        "Iranian",
+        "Japan",
+        "Russia",
+        "Spanish",
+        "Indian",
+        "Vietnam",
+        "Vietnamese",
+        "Pakistani",
+        "China",
+        "Australian",
+        "India",
+        "South korea",
+        "Ukrainian"
+      ],
+      "software": [
+        "Android",
+        "Telegram d",
+        "Telegram",
+        "Hadoop",
+        "Claude",
+        "Claude Code",
+        "NetScaler",
+        "Zimbra",
+        "Microsoft 365",
+        "LiteLLM",
+        "have more..."
+      ],
+      "crypto": [
+        "monero"
+      ],
+      "languages": [
+        "ruby",
+        "php"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1003.002",
+          "name": "OS Credential Dumping: Security Account Manager",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1021.006",
+          "name": "Remote Services: Windows Remote Management",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1090",
+          "name": "Proxy",
+          "tactics": [
+            "Command and Control"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.lupovis.io/blog/iis2bleed-inside-the-network-internal-iis-servers"
+      ]
+    }
   }
 ]

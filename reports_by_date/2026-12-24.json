@@ -1,0 +1,232 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Barracuda ESG Zero-Day CVE-2026-151754 Exploited for Root Access via Log Injection",
+      "summary": "Attackers exploited CVE-2026-151754, an unauthenticated command injection zero-day in the Barracuda Email Security Gateway, to gain root access on a limited number of appliances. In those intrusions they planted persistent files and removed log entries. The flaw works in two stages: crafted content is stored in the appliance's logs, then an unauthenticated web component passes that data into an OS command as root. Barracuda has released patch BNSF-40690 for supported firmware, and appliances on 9.1.x or earlier need an upgrade to 9.4.0.033. Patching does not remove existing implants, so exposed appliances also need a compromise check, and defenders should rely on logs kept off the device.",
+      "completeness": "Low",
+      "geo": [
+        "China"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 3,
+      "software": [
+        "Unix",
+        "Linux"
+      ],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.004",
+          "name": "Command and Scripting Interpreter: Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1070.002",
+          "name": "Indicator Removal: Clear Linux or Mac System Logs",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "links": [
+        "https://www.secureblink.com/threat-feeds/barracuda-esg-zero-day-cve-2026-151754-exploited-for-root-access-via-log-injection/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Operator mass-exploits WordPress file-upload plugins from a university firewall",
+      "summary": "An operator ran a mass WordPress exploitation campaign from an Indonesian university firewall, which served the toolkit, webshell payloads, and callback listeners as an open directory from December 22, 2026. The toolkit targets unauthenticated file-upload flaws, naming 14 CVEs from 2026 across 13 WordPress plugins and WordPress core, plus some plugins with no CVE label. Scanning was broad but yielded few compromises, with a webshell confirmed on six sites across five organizations, including a DNA testing company and one Ukrainian site. The payload is an Alfa Team webshell that the operator renamed, disguised, and re-hashed on each run, and a script reports confirmed shells via Telegram. Many targets ran patched versions, and the scripts show signs of AI-assisted development. Defenders should patch affected plugins and hunt for unexpected PHP files in upload directories.",
+      "completeness": "Medium",
+      "threats": [
+        "Alfa_team"
+      ],
+      "geo": [
+        "Ukraine",
+        "Ukrainian",
+        "Indonesian"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "WordPress",
+        "Telegram",
+        "OpenSSH",
+        "OpenCode",
+        "macOS",
+        "Podlove",
+        "Forminator",
+        "curl"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "php",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "54e90f3102b4363e1f3bce0c0bb45f54fb8205fb4cca1bc374b45b029e3e6649",
+          "4210a5d138b66df95aafbc7cb71122dec6c5cee5c2b95d872b1421390f474a6e",
+          "4eefd807fddc33c04dd72d79689e80caee465a5529af582af0ed862fe1ef7518",
+          "9601f4ef900cb4fe5d50ef385d48befdba4923f0f4c8739661bdc5b549ab834c",
+          "fb251ca7542ef8bd657cf4e4ce0051c6d8125b35bd2bb1530bd2e655bc357ced",
+          "4489ee578d0c0237f1602a614a9b345d3183ccb38cecd73484e16f4fda35dfba",
+          "7afac77ddaab72b419f98b14c541f5a8a81a1b2defb74624ebe68730f3f811a9",
+          "5dfc8ddcee15a0375f2eded0b5afc61d5eb54cc644c4cc389e6bb920a73201b1",
+          "e51420b2123f8ad0c15678630eac4e8052573844dd4a25a926a1628bf34fc73a",
+          "5005e2ce793b50d3f57b1e8ad32450b2485c2c041ea6f68a41fc7bd70bfa3f0c"
+        ],
+        "ipv4": [
+          "103.69.197[.]43",
+          "103.69.197[.]44"
+        ],
+        "domain": [
+          "gabimaru[.]live"
+        ],
+        "url": [
+          "hxxps://gabimaru[.]live/rs/sg.jpg",
+          "hxxps://gabimaru[.]live/rs/sg.jpg”",
+          "hxxp://103.69.197[.]44:8080/x.php?.png",
+          "hxxp://103.69.197[.]44:8080/pol.php",
+          "hxxp://103.69.197[.]44:8080/2mg.php",
+          "hxxp://103.69.197[.]44:8090/2mg.php",
+          "hxxp://103.69.197[.]44:8090/2mg_pad.php",
+          "hxxp://103.69.197[.]44:8090/x",
+          "hxxp://103.69.197[.]44:8087/2mg_mut.php",
+          "hxxp://103.69.197[.]44:8082/2mg_mut.php",
+          "hxxp://103.69.197[.]44:8091"
+        ]
+      },
+      "detections": [
+        {
+          "id": "b6c3931f-6acd-5f4c-bc68-cab490f15562",
+          "title": "PHP File Created in WordPress Ninja Forms Upload Temp Folder With Executable Extension",
+          "attack": [
+            "T1505.003",
+            "T1190"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-24/b6c3931f-6acd-5f4c-bc68-cab490f15562.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Beware of the infostealer distribution campaign 'LeaderboardCoup' that manipulated the rankings of the AI agent skills directory (skills.sh)",
+      "summary": "The LeaderboardCoup campaign, named by JFrog, distributed Windows infostealers through malicious skills on the AI agent skills directory skills.sh by manipulating its popularity rankings. Attackers hosted 3,778 malicious skills on surge.sh and GitHub repositories, inflating install counts to roughly 101.4 million and taking over the \"Hot\" list. The fake skills imitated popular legitimate skill names, and two of three built-in scanners passed all the malicious skills tested. When installed, a SKILL.md instruction directed the AI agent to run a hidden script that downloaded and executed an infostealer, which could steal browser credentials, cookies, cryptocurrency wallet data, and Steam or Roblox session tokens. Defenders should verify skill publishers, restrict agents from running scripts without approval, check for the listed file paths and Defender exclusions, and rotate credentials if infection is suspected.",
+      "completeness": "Medium",
+      "threats": [
+        "Supply_chain_technique",
+        "Etherhiding_technique"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "OpenCode",
+        "Steam",
+        "Roblox",
+        "VirtualBox",
+        "QEMU",
+        "Chrome",
+        "Firefox",
+        "have more..."
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "functions": [
+        "Get-MpPreference"
+      ],
+      "iocs": {
+        "sha256": [
+          "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af"
+        ],
+        "ipv4": [
+          "192.162.199[.]167"
+        ],
+        "domain": [
+          "m1xed[.]onl",
+          "fruit9[.]wiki",
+          "fl4vour[.]onl",
+          "moooooooooooops[.]cv",
+          "mops[.]to",
+          "intelij[.]cv",
+          "msicenterservice[.]com"
+        ]
+      },
+      "links": [
+        "https://blog.alyac.co.kr/5808"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "The Growing Dangers of LLMjacking: Evolving Tactics and Evading Sanctions",
+      "summary": "Sysdig Threat Research Team describes LLMjacking, where attackers use stolen cloud credentials to gain illicit access to victims' LLMs hosted on AWS Bedrock. Observed activity rose sharply, with over 85,000 Bedrock requests recorded, including 61,000 in a three-hour window on July 11, 2024. Attackers now enable disabled models with PutFoundationModelEntitlement and PutUseCaseForModelAccess, and they use the Converse API, which generates no InvokeModel CloudTrail logs. Some also disable invocation logging with DeleteModelInvocationLoggingConfiguration. Most prompts were roleplay-related and adult-oriented, often routed through SillyTavern and OAI-reverse-proxy, and one Russian user used stolen credentials to bypass sanctions. Defenders should protect credentials, enforce least privilege, and monitor for unusual LLM usage and log tampering.",
+      "completeness": "Low",
+      "threats": [
+        "Llmjacking_technique"
+      ],
+      "geo": [
+        "Russian",
+        "Russia"
+      ],
+      "software": [
+        "Claude",
+        "SillyTavern",
+        "Anthropic",
+        "AWS Bedrock",
+        "PostgreSQL",
+        "Microsoft SQL",
+        "Microsoft SQL Server",
+        "MySQL",
+        "сительной пр",
+        "е и с открыт",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64"
+      ],
+      "functions": [
+        "GetFoundationModelAvailability",
+        "DeleteModelInvocationLoggingConfiguration",
+        "Bedrock",
+        "set",
+        "InvokeModel"
+      ],
+      "languages": [
+        "python"
+      ],
+      "links": [
+        "https://www.sysdig.com/blog/growing-dangers-of-llmjacking"
+      ]
+    }
+  }
+]

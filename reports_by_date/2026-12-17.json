@@ -1963,5 +1963,34 @@
         "https://www.ox.security/blog/pyghost-malicious-pypi-packages-backdoor-pyhost-cloud-for-a-telegram-bot-pushing-illegal-content/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-17",
+      "title": "Update: Card-skimming code also found on Lowe’s, Spectrum, and VEVOR",
+      "summary": "Card-skimming code was found on Lowe's, Spectrum and VEVOR, which together had 77 million visitors in November, and InfoHawk has notified 64 other sites since September. The attacks use TagJacking, where attackers alter third-party scripts or files on a site's own host so their code runs for every visitor. A WebRTC loader opens a hidden channel to an attacker server that can send card-reading code at any time, and it was found on Lowe's, Spectrum and 32 other sites. VEVOR was hit by a 'payhijack' kit that reads card numbers, expiry dates and security codes at checkout, and it remained active when reported. Website operators should check every script on payment pages, including files on their own servers, and shoppers should review statements for unrecognized charges.",
+      "completeness": "Low",
+      "threats": [
+        "Payhijack",
+        "Hexmage"
+      ],
+      "software": [
+        "WebRTC",
+        "Optimizely",
+        "Zoom"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "domain": [
+          "www.topadi[.]com",
+          "lowes.bigbullmarketing[.]com"
+        ]
+      },
+      "links": [
+        "https://www.infohawk.com/news/2026-12-17-update-skimmers"
+      ]
+    }
   }
 ]

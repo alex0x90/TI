@@ -439,5 +439,131 @@
         "https://blog.barrack.ai/vite-cve-2026-140097-dev-server-ai-credential-theft/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "iPhone exploit kit on Lavazza sites also hits Vijay Sales",
+      "summary": "A script injected into several company websites loads an iPhone exploit kit when visitors open the pages, with no tap or download needed. Researcher Scott Helme found it on 32 Lavazza sites on 19 December 2026, and Ransomnews found the same script on Vijay Sales, RaceTopPrint, Blue Robotics and Team-aAa. The kit, which Helme says calls itself God's Seagull, carries DarkSword and Coruna payloads aimed at iOS 18 and earlier. Static analysis by Dancho Danchev found code that targets the iOS Keychain and cryptocurrency wallets, but no infected phone or stolen data has been shown and the operator is unknown. The injection route is not known. Defenders should update iPhones to current iOS and search site templates and tag containers for the domain.",
+      "completeness": "Medium",
+      "threats": [
+        "Darksword_tool",
+        "Coruna_tool",
+        "Blackseo_technique",
+        "Koobface"
+      ],
+      "geo": [
+        "Canada"
+      ],
+      "software": [
+        "twitter",
+        "Alibaba Cloud",
+        "Cloudflare",
+        "WordPress",
+        "Optimizely"
+      ],
+      "wallets": [
+        "metamask",
+        "coinbase",
+        "exodus_wallet"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "8bbcd34942c54df723501857650eb9e73254370fce5512be05c08df09cc56750"
+        ],
+        "domain": [
+          "lubodomdlya[.]com"
+        ],
+        "url": [
+          "hxxps://lubodomdlya[.]com/"
+        ]
+      },
+      "links": [
+        "https://ransomnews.com/iphone-exploit-kit-vijay-sales-racetopprint-2026/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "One iPhone Exploit Service, Many Customers: Active Victims by Channel",
+      "summary": "A delivery service sells access to an iPhone exploit kit, letting customers place one hidden line on their websites that routes visiting iPhones on iOS 18.1 to 18.6 into an exploit chain. Each customer has a channel code, and the service records which website each visitor came from. On 20 December 2026, 25 ordinary organisations' websites were actively loading the service, and four more carried a dormant line that could be revived. Most of the roughly 1,167 sites using the service are customer-run bait sites, such as lottery and betting pages. Defenders should note that taking down four delivery domains would switch off every active victim site found, and website owners should remove the line and fix the underlying compromise.",
+      "completeness": "Low",
+      "geo": [
+        "Denmark",
+        "Ghana",
+        "Saudi arabia",
+        "China",
+        "United states",
+        "Spain",
+        "African",
+        "France",
+        "India"
+      ],
+      "software": [
+        "Cloudflare"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "iocs": {
+        "sha256": [
+          "22dc082513d0e9e27ad7eef692fac0eb791a88da5692fb686838298fc492436d",
+          "9035a9aa41884f0f7c7272f9ca5e5ef42b02ca31ec0f6a3723e55dbb7cbf71e2"
+        ],
+        "ipv4": [
+          "186.241.66[.]37",
+          "8.216.40[.]189",
+          "103.112.97[.]105",
+          "45.200.16[.]159",
+          "108.61.117[.]197"
+        ],
+        "domain": [
+          "weifile[.]rest",
+          "scriptcachehub[.]com",
+          "trxusdtvip[.]com",
+          "ldysalol[.]top",
+          "javascript[.]skin",
+          "francevictimesdordogne[.]fr",
+          "afrobloggers[.]org",
+          "irusuxr[.]com",
+          "corebridgewellness[.]com",
+          "roohanihealing[.]com",
+          "nutritionbynandini[.]com",
+          "carlyraeinteriors[.]com",
+          "douglascormack.co[.]uk",
+          "yubyte[.]com",
+          "elsalama.ssec.com[.]sa",
+          "acdcpowerjam[.]dk",
+          "barnum-creative[.]com",
+          "fromtheether[.]com",
+          "ghanagas.com[.]gh",
+          "globalxtep[.]com",
+          "elemro-solar[.]com",
+          "baijiasecurity[.]com",
+          "shbgvalve[.]com",
+          "un3373package[.]com",
+          "sachipackage[.]es",
+          "vispl.co[.]in",
+          "captivationphotography[.]com",
+          "milkandsugardesign[.]com",
+          "kliadmin[.]com",
+          "agclead[.]com",
+          "jetgoalsafety[.]com",
+          "qd.cloudfff[.]com",
+          "taojunhvac[.]com",
+          "hkszlife[.]com",
+          "koinbulteni[.]com",
+          "108-61-117-197.sslip[.]io",
+          "typescripthub[.]com"
+        ]
+      },
+      "links": [
+        "https://intel.askharis.com/global/ah-gl-2026-008/"
+      ]
+    }
   }
 ]
