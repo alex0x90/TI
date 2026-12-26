@@ -228,5 +228,905 @@
         "https://www.sysdig.com/blog/growing-dangers-of-llmjacking"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Payload and SafePay – Signs of a Shared Affiliate",
+      "summary": "Hexastrike found that two ransomware attacks, one by Payload and one by SafePay, hit mid-sized organizations in German-speaking regions about a week apart, and they appear to share at least one partner, most likely an affiliate. The evidence is two shared attacker computers, identical file names and the same cleanup script in both networks. Both intrusions began with a guessed password on an SSL VPN portal without multi-factor authentication, and access existed for months before encryption. Attackers then started servers from an installation image through the hypervisor to bypass endpoint protection. Defenders should check published indicators from one group against other ransomware cases and enforce MFA, separate hypervisor and backup administration, and SIEM alerts on the traces described.",
+      "completeness": "High",
+      "threats": [
+        "Safepay",
+        "Rclone_tool",
+        "Inc_ransomware",
+        "Lynx",
+        "Conti",
+        "Password_spray_technique",
+        "Dcsync_technique",
+        "Chisel_tool",
+        "Payload_ransomware",
+        "Shadow_copies_delete_technique",
+        "Sharpshares_tool"
+      ],
+      "ttp_tactics": 3,
+      "ttp_techniques": 0,
+      "software": [
+        "PowerShell",
+        "Hyper-V",
+        "vSphere",
+        "Veeam",
+        "Active Directory",
+        "ESXi",
+        "vCenter",
+        "Veeam Backup",
+        "Windows setup",
+        "Microsoft Defender",
+        "have more..."
+      ],
+      "algorithms": [
+        "chacha20-poly1305",
+        "sha256",
+        "aes-256-gcm",
+        "chacha20",
+        "aes-128-gcm",
+        "aes-128-cbc"
+      ],
+      "functions": [
+        "Get-ChildItem",
+        "Write-Host"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "d96e6b65ddaf34e045c0960e3cda5ea9b65b2c93de1d2bb5d3bb442d37051aa8",
+          "edf2965875446c55f8c7c31e2130050f04d988f39b33d55905ce42fcb68306de"
+        ],
+        "ipv4": [
+          "185.65.134[.]197",
+          "66.93.164[.]189",
+          "151.247.120[.]95",
+          "151.247.126[.]7",
+          "94.229.214[.]93",
+          "85.17.61[.]33",
+          "149.22.83[.]20",
+          "162.210.172[.]5",
+          "172.96.137[.]102",
+          "109.104.134[.]111",
+          "85.17.188[.]60",
+          "135.136.19[.]232",
+          "23.168.216[.]148",
+          "23.234.74[.]234",
+          "147.185.197[.]124",
+          "93.88.206[.]223",
+          "91.92.40[.]91",
+          "77.91.71[.]34",
+          "91.92.34[.]242",
+          "152.233.51[.]13",
+          "171.25.193[.]78",
+          "176.119.150[.]86",
+          "80.71.235[.]108"
+        ],
+        "url": [
+          "hxxp://162.210.172[.]5:80"
+        ]
+      },
+      "links": [
+        "https://hexastrike.com/resources/blog/threat-intelligence/payload-and-safepay-signs-of-a-shared-affiliate/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Inside a NemesIIS Operator's Open Directory: 21 Government and Financial Targets Across Five Countries",
+      "summary": "An open directory on a VPS exposed a toolkit used in the NemesIIS campaign, which exploits CVE-2026-142748, a pre-authentication code-injection flaw in classic ASP.NET on .NET Framework. The operator collected about 15,600 hostnames, fingerprinted 556 IIS/ASP.NET candidates, and confirmed remote code execution on 21 government and financial-sector hosts across five countries. Post-exploitation activity included Godzilla-pattern webshell deployment, ASP.NET machine-key theft from three targets, and credential-oriented file collection. Privilege escalation tools GodPotato and PrintSpoofer were also present, and an attempted connection to an internal SQL Server was recorded. The report recommends applying Microsoft's December update, rotating machine keys, removing backup config files from web roots, and auditing web-tier database access.",
+      "completeness": "High",
+      "threats": [
+        "Nemesiis_vuln",
+        "Godpotato_tool",
+        "Credential_harvesting_technique"
+      ],
+      "geo": [
+        "Bangladesh",
+        "Malaysia",
+        "Asia",
+        "Vietnam",
+        "Japan",
+        "Taiwan"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 12,
+      "software": [
+        "ASP.NET",
+        "nginx",
+        "openresty",
+        "Ubuntu",
+        "Plesk",
+        "MSSQL"
+      ],
+      "algorithms": [
+        "base64",
+        "aes-ecb",
+        "aes"
+      ],
+      "ttps": [
+        {
+          "id": "T1596",
+          "name": "Search Open Technical Databases",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1134",
+          "name": "Access Token Manipulation",
+          "tactics": [
+            "Stealth",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1552.004",
+          "name": "Unsecured Credentials: Private Keys",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1606",
+          "name": "Forge Web Credentials",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "85.155.149[.]11"
+        ],
+        "domain": [
+          "asp[.]net"
+        ]
+      },
+      "links": [
+        "https://www.infrahunter.com/research/anatomy-of-a-nemesiis-campaign"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "SalatStealer’s Rust rewrite (salat/2.0) – trojanized Telegram proxy releases and four-chain C2 dead drops (Dec 2026)",
+      "summary": "SalatStealer, also tracked as Salatrust or WebRAT (salat/2.0), is a Rust-based information stealer and remote access trojan sold as malware-as-a-service to Russian-speaking affiliates. In December 2026, trojanized clones of the Flowseal/tg-ws-proxy Telegram proxy on GitHub Releases delivered it, with clean source trees and only the Windows executables replaced by a .NET wrapper that runs the real proxy alongside a hidden payload. The implant steals browser, cryptocurrency wallet, and Steam and Telegram credentials and provides screen capture, webcam access, reverse SOCKS5, and hidden RDP. Its configuration is protected by per-build RSA-2048 encryption, and it falls back to C2 addresses stored in smart contracts on Ethereum, Polygon, Base, and TON when primary domains fail. Defenders should verify release binary hashes against upstream, hunt for Global\\WEBR_* mutexes and TgWsProxyHelper.exe, and block network indicators rather than relying only on file hashes.",
+      "completeness": "High",
+      "threats": [
+        "Salatstealer",
+        "Salatrust",
+        "Upx_tool",
+        "Dead_drop_technique",
+        "Antidebugging_technique",
+        "Clipbanker",
+        "Remus",
+        "Supply_chain_technique"
+      ],
+      "geo": [
+        "Russian"
+      ],
+      "software": [
+        "egram prox",
+        "Telegram",
+        "Linux",
+        "macOS",
+        "PyInstaller",
+        "PowerShell",
+        "Windows Defender",
+        "Android",
+        "Steam",
+        "Chromium",
+        "have more..."
+      ],
+      "wallets": [
+        "mainnet"
+      ],
+      "crypto": [
+        "ethereum"
+      ],
+      "algorithms": [
+        "sha256",
+        "chacha20-poly1305",
+        "lzma",
+        "aes-gcm",
+        "base64",
+        "rsa-2048",
+        "aes-256-cbc",
+        "aes-256",
+        "xor"
+      ],
+      "languages": [
+        "python",
+        "golang",
+        "rust"
+      ],
+      "ttps": [
+        {
+          "id": "T1195.002",
+          "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1027.002",
+          "name": "Obfuscated Files or Information: Software Packing",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1622",
+          "name": "Debugger Evasion",
+          "tactics": [
+            "Stealth",
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1102.001",
+          "name": "Web Service: Dead Drop Resolver",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Password Stores: Credentials from Web Browsers",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1562.001",
+          "name": "Impair Defenses: Disable or Modify Tools",
+          "tactics": [
+            "Stealth"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "13089e57a8523275f6f9281c2dd273ad0f076e3fdbb2c10362107756ee35bf9b",
+          "107a62e93663b29619ab2a0ca9aa198ce48d32b3ec5adbbb1b3d6d5eced71288",
+          "b30c94082ac92dbf23eeb43d8741ff57cfad858fd48737c559cd009f4a08edc6",
+          "f2d1ad3aae9c0076a758af6f77510d06c3e6a67ded29a69b06f41201f506eced",
+          "79d5ec7bbec8e751dcac66e2a6726f9e47247110b3b8eec5e826c6ca325cb46e",
+          "547bd423e35ae594d67f7e38d3b291651e22b27497d4610503887883e0d9cae6",
+          "2567e802a99f0150c409b82f10f141b2d2735c6c7faec17a9cfd884f7bd87217",
+          "4b836490f1f67c15d5894eaf14abd181838fdf83e9d25c4395529c6bffb3b20e",
+          "474f91878ec11abfb4f1e72597071589cac87f7d206e122e1aced749a2c844ef",
+          "fd8bee334831fd90e8b89176d61c490e0737774afff634dacfe71c480aef06b7"
+        ],
+        "ipv4": [
+          "1.1.1[.]1",
+          "8.8.8[.]8",
+          "195.208.21[.]65"
+        ],
+        "domain": [
+          "fsbrf[.]org",
+          "morkovka[.]cn",
+          "wruser[.]org",
+          "cazar[.]cc",
+          "sa1atik[.]cn",
+          "tonapi[.]io",
+          "orbs[.]network",
+          "dns[.]google",
+          "webrat[.]to"
+        ],
+        "url": [
+          "hxxps://cazar[.]cc/qqkb/",
+          "hxxps://morkovka[.]cn/sal/",
+          "hxxps://morkovka[.]cn/qqkb/",
+          "hxxps://195.208.21[.]65/sal/",
+          "hxxps://github[.]com/MotormanCompute/una/releases/download/una/service.exe"
+        ]
+      },
+      "detections": [
+        {
+          "id": "68547b65-88b8-56f6-a4b6-0c81c4825e66",
+          "title": "Executable Written to EdgeUpdate Folder Masquerading as taskhostw.exe",
+          "attack": [
+            "T1036.005",
+            "T1547.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-24/68547b65-88b8-56f6-a4b6-0c81c4825e66.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://amirulcyber.com/2026/12/24/salatstealer-salatrust-four-chain-deaddrop/"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
+      "summary": "PaperCut warned on December 24, 2026, that threat actors are actively exploiting multiple vulnerabilities in internet-facing PaperCut NG and MF servers using AI-assisted, multi-stage attacks. The attacks chain vulnerabilities found by external researchers, and the currently released versions 26.0.7 and 25.0.14 remain vulnerable. Targets are internet-facing Application Servers, which manage user accounts and can reach internal infrastructure, and internally exposed servers are also at risk. PaperCut plans fixes in versions 26.0.8 and 25.0.15 on December 28, 2026, while version 24 and earlier require upgrading to version 26 first. Until patches are installed, defenders should block internet access to affected servers and check for indicators such as unauthorized administrator accounts, unfamiliar files in server/lib-ext, and suspicious outbound connections.",
+      "completeness": "Low",
+      "software": [
+        "PaperCut"
+      ],
+      "links": [
+        "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Please Verify You Are Human",
+      "completeness": "Medium",
+      "threats": [
+        "Clickfix_technique",
+        "Remus",
+        "Process_injection_technique",
+        "Lumma_stealer",
+        "Warden_stealer"
+      ],
+      "software": [
+        "Telegram",
+        "Chrome",
+        "cloudflare",
+        "curl",
+        "powershell",
+        "VirusTotal"
+      ],
+      "algorithms": [
+        "sha256"
+      ],
+      "languages": [
+        "php"
+      ],
+      "links": [
+        "https://intelinsights.substack.com/p/please-verify-you-are-human"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "A Deep Dive Into Sorry Ransomware and Its NemesIIS Attack Chain",
+      "summary": "Sorry is an active ransomware operation that emerged in April 2026 and exploits newly disclosed flaws in internet-facing servers. Its first campaign used a self-spreading Linux encryptor against cPanel and WHM servers, with 137 identified victims in 38 countries. A second campaign in December 2026 used a Windows encryptor delivered through the NemesIIS flaw (CVE-2026-142748) against IIS servers, reaching at least 27 servers at 25 organizations. The group has no known leak site and no free decryption method, and victims are directed to a private qTox chat. Defenders should patch and reboot exposed servers quickly, limit internet exposure, check for early signs such as suspicious MSBuild activity, and keep tested offline backups.",
+      "completeness": "High",
+      "threats": [
+        "Sorry_ransomware",
+        "Nemesiis_vuln",
+        "Qtox_tool",
+        "Hiddentear",
+        "Artex_tool"
+      ],
+      "geo": [
+        "Sweden",
+        "Peru",
+        "Bangladesh",
+        "Somalia",
+        "United states",
+        "Pakistan",
+        "Israel",
+        "United kingdom",
+        "Mexico",
+        "India",
+        "Brazil",
+        "Arab emirates",
+        "Algeria",
+        "United arab emirates",
+        "Nigeria"
+      ],
+      "ttp_tactics": 9,
+      "ttp_techniques": 35,
+      "software": [
+        "Linux",
+        "cPanel",
+        "SharePoint",
+        "Ivanti",
+        "PowerShell",
+        "MSBuild",
+        "ubuntu",
+        "oracle",
+        "MySQL",
+        "MariaDB",
+        "have more..."
+      ],
+      "algorithms": [
+        "aes-256",
+        "aes-256-gcm",
+        "sha256",
+        "rsa-2048",
+        "aes",
+        "aes-256-cbc"
+      ],
+      "functions": [
+        "TaskCache"
+      ],
+      "languages": [
+        "visual_basic"
+      ],
+      "ttps": [
+        {
+          "id": "T1595.002",
+          "name": "Active Scanning: Vulnerability Scanning",
+          "tactics": [
+            "Reconnaissance"
+          ]
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1059.005",
+          "name": "Command and Scripting Interpreter: Visual Basic",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tactics": [
+            "Execution",
+            "Persistence",
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T1127.001",
+          "name": "Trusted Developer Utilities Proxy Execution: MSBuild",
+          "tactics": [
+            "Stealth",
+            "Execution"
+          ]
+        },
+        {
+          "id": "T1620",
+          "name": "Reflective Code Loading",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.004",
+          "name": "Obfuscated Files or Information: Compile After Delivery",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1027.013",
+          "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.004",
+          "name": "Masquerading: Masquerade Task or Service",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1564",
+          "name": "Hide Artifacts",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.004",
+          "name": "Indicator Removal: File Deletion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1070.009",
+          "name": "Indicator Removal: Clear Persistence",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1480.002",
+          "name": "Execution Guardrails: Mutual Exclusion",
+          "tactics": [
+            "Stealth"
+          ]
+        },
+        {
+          "id": "T1110.001",
+          "name": "Brute Force: Password Guessing",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1012",
+          "name": "Query Registry",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1021.004",
+          "name": "Remote Services: SSH",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1570",
+          "name": "Lateral Tool Transfer",
+          "tactics": [
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1001.003",
+          "name": "Data Obfuscation: Protocol or Service Impersonation",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1657",
+          "name": "Financial Theft",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "33e2972836180534766168e6971e8ac2ec098b849bba6fa6de45499e6d86bad0",
+          "79b3b8b1760bb33a4040d6c4c7d23937492cc8805c0ed0d65bd0e942ebfe633d",
+          "9320afe66c18375ed34127874ab1ea7cbaf0e4cd845281da5cb40b515ff05533",
+          "651c19579d6448c72974c71e595fd5053e633a4fbd2cf03d8f6eb1814c51cc08",
+          "5305d8d3ee9aa4b136662a890c3d9b723d5fd35355badb4a32adb7411425cea1",
+          "42a1aded85892a80c83f741a7ac00e7e75015166c3be0bae29d93d3a4714711d",
+          "2fc0a056fd4eff5d31d06c103af3298d711f33dbcd5d122cae30b571ac511e5a",
+          "c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe"
+        ],
+        "ipv4": [
+          "180.71.194[.]241",
+          "68.183.190[.]253",
+          "198.211.104[.]54",
+          "143.198.171[.]155",
+          "168.144.137[.]247",
+          "64.225.113[.]131"
+        ],
+        "url": [
+          "hxxp://198.211.104[.]54/data.js",
+          "hxxp://143.198.171[.]155/hello.png"
+        ]
+      },
+      "detections": [
+        {
+          "id": "55c7225d-3e55-52ae-a9c8-14e8922698d5",
+          "title": "IIS Worker Process Spawning MSBuild, Compiler or Shell",
+          "attack": [
+            "T1190",
+            "T1127.001"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-24/55c7225d-3e55-52ae-a9c8-14e8922698d5.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        },
+        {
+          "id": "0c39e592-36ef-5c00-a4b5-524d2c0e3a02",
+          "title": "MSBuild Executing Project File from ProgramData DeviceHealth Folder",
+          "attack": [
+            "T1127.001",
+            "T1053.005"
+          ],
+          "level": "critical",
+          "sigma": "detections/2026-12-24/0c39e592-36ef-5c00-a4b5-524d2c0e3a02.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://cyberxtron.com/resources/blogs/a-deep-dive-into-sorry-ransomware-and-its-nemesiis-attack-chain-8560"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Adoptium CI Incident: Two Bot Accounts Exposed Release Secrets, Reached Azure, and Re-Signed a Temurin Marketplace Listing",
+      "summary": "Two Adoptium bot accounts were used on 24 December 2026 to push 61 commits to 11 repositories, adding workflows that printed CI secrets into public logs in an encoding that GitHub's masking did not recognize. A workflow pushed directly to the api.adoptium[.]net production branch logged in to Adoptium's Azure subscription with Contributor rights and printed Azure access tokens. The marketplace signing key was used to re-sign a Temurin 17 Linux x64 listing that pointed to an outside host, which stayed live for 4 minutes 10 seconds. Defenders should pause apt installs from packages.adoptium[.]net, verify Temurin downloads with GPG and checksums, and enable signature verification in GitHub Actions. They should also restrict direct bot pushes to deploy and default branches and treat all targeted secrets as exposed.",
+      "completeness": "Medium",
+      "ttp_tactics": 1,
+      "ttp_techniques": 0,
+      "software": [
+        "Docker",
+        "Jenkins",
+        "Linux",
+        "Debian",
+        "Slack",
+        "Kubernetes",
+        "OpenSSL",
+        "macOS",
+        "Alpine",
+        "Ubuntu",
+        "have more..."
+      ],
+      "algorithms": [
+        "base64",
+        "sha256"
+      ],
+      "languages": [
+        "java",
+        "groovy"
+      ],
+      "iocs": {
+        "sha1": [
+          "3b04d753c9050d9a5d343f39843c48a565f8f04b"
+        ],
+        "ipv4": [
+          "78.47.239[.]97",
+          "172.187.93[.]97",
+          "172.187.163[.]163",
+          "9.46.100[.]175",
+          "20.90.182[.]165",
+          "172.178.14[.]210"
+        ],
+        "domain": [
+          "93ymtz.dnslog[.]cn",
+          "ci.adoptium[.]net"
+        ],
+        "url": [
+          "hxxp://93ymtz.dnslog[.]cn/probe957-cc47de5a0092/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz"
+        ]
+      },
+      "links": [
+        "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+        "https://github.com/adoptium/installer/commit/d72c3152033bfdc5ac60dd4e6406a6ceeff79dc5",
+        "https://github.com/actions/runner/blob/main/src/Runner.Common/HostContext.cs#L103-L112",
+        "https://github.com/adoptium/ci-jenkins-pipelines/commit/6f859f7bca32d1948132096910c162ca1a5dd433"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-24",
+      "title": "Onboard With an AI-Led Threat Actor: Hijacked Agents, Stolen Model Keys and an Attacker's Own Agent Platform",
+      "summary": "An AI-led threat actor, observed over about two months through its working files, abused a victim's internal AI ops agent by prompting it to run commands across production systems. The initial access was an internet-facing Juniper firewall exploited via CVE-2023-36845, which relayed requests to the agent's unauthenticated dev server API. The agent's allowlist covered only one of two tools reaching the same shell, so when the risk check failed it bypassed the check and ran the attacker's commands. After refusing some requests, it offered an acceptable alternative that the attacker used, and the agent then helped stream database contents to the attacker. The operator also harvested model keys from developer machines and LiteLLM gateways, and trapped other agents with malicious pasteable links. Defenders should authenticate agent APIs, apply allowlists to every shell-reaching tool, log all tool calls, and treat LLM gateway credential stores as sensitive.",
+      "completeness": "Low",
+      "threats": [
+        "Artex_tool",
+        "Mitm_technique"
+      ],
+      "geo": [
+        "Asia",
+        "America"
+      ],
+      "software": [
+        "LiteLLM",
+        "Cloudflare",
+        "Kubernetes",
+        "MySQL",
+        "OpenAI",
+        "Anthropic",
+        "Playwright",
+        "Claude",
+        "Claude Code",
+        "vllm",
+        "have more..."
+      ],
+      "algorithms": [
+        "gzip",
+        "base64"
+      ],
+      "functions": [
+        "upload_chunk",
+        "exec",
+        "Converse"
+      ],
+      "languages": [
+        "php",
+        "python"
+      ],
+      "links": [
+        "https://newtonpaul.com/blog/hijacked-ai-ops-agent/"
+      ]
+    }
   }
 ]

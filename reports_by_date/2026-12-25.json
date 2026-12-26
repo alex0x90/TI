@@ -1,0 +1,202 @@
+[
+  {
+    "parsed": {
+      "report_date": "2026-12-25",
+      "title": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+      "summary": "The AdalFlow PyPI package versions 1.1.5 through 1.1.13 were compromised on December 24, 2026, and were published in under two hours with a backdoor that runs on import. The malicious loader downloads a second-stage Python payload from attacker servers, with a PyPI package description as fallback. That payload harvests environment variables, cloud, Git, SSH and registry credentials, browser data, and crypto wallets, then sends them to attacker-controlled servers. It can also run attacker commands and installs persistence that survives uninstalling the package. Defenders should treat any environment that imported these versions as compromised, rebuild it, rotate credentials, and pin adalflow to 1.1.4.",
+      "completeness": "Medium",
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "AdalFlow",
+        "Kubernetes",
+        "macOS",
+        "Linux",
+        "openai",
+        "anthropic",
+        "docker",
+        "Chrome",
+        "Vivaldi",
+        "Opera",
+        "have more..."
+      ],
+      "wallets": [
+        "electrum",
+        "exodus_wallet",
+        "metamask"
+      ],
+      "crypto": [
+        "solana"
+      ],
+      "algorithms": [
+        "sha256",
+        "base64"
+      ],
+      "functions": [
+        "boot"
+      ],
+      "languages": [
+        "python"
+      ],
+      "iocs": {
+        "sha256": [
+          "d6f8f40b74b74a3a1f79d7e69b073b9a7b93ba6992654eb495be37b8ca623459",
+          "a6e808705b8fda8c9761e93d6f39deba1a48efe9322a1f880a61d932f047cbc0",
+          "037fb3535493f7af67ae90c93f925c37b1cf0675c5d8a83275c06041ddf3b373",
+          "d4d8c96722fb21ad52493f00de72d34d1c7ddb7fb038b2db46b348f5fd706f66",
+          "b3a4637f448b0077ae046151b4ca04f357172934af130d6d0270e41e4227d9e8",
+          "3dd57b68be0b9ebbe40fa33d6e5ef58e6f9f4b1b6bef1c393b67b1681ae8b86f",
+          "9e98af6c07e84a29336b8ae688988b9cce2ee18aa78b7a06b28bb5b3c4b47bb1",
+          "3d76096b599e24f5dd962f569c90ebdebeabe6707a333f546990ce0767850343",
+          "febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5",
+          "c8aa713d8ed6d62a348cfdee0800e17cc0ac6139023fba71f029984740cfd607",
+          "733f53396d443feeb6dd3e9894e1b69127490308448d1a94b3172222b38e3423",
+          "e741f5c0f7e39eeefda1868d11c3aee2d9cc526a60deac9a8f0f994f390c46d5",
+          "5bb5fe6438f3e442238ba49c6f26469e84d9017f9532efbdfb5d9d51a0ff15e3",
+          "ef720a878bcbf9177cceebb03bf4cb62eb5f3fb81bdbaf6f6b9873f45a5c6a97",
+          "5779479c25df1d9df1cf087653b91d9534cf4c7d19c07716a36abb2aeb73aa31",
+          "755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1",
+          "e2686a2c705be806770f1d4821750c131e8523634c1644b27d587c1529b6e220",
+          "0d64e2c0bc2b30d4533ea45d4accc16829e8260df9c8e004bbf10828a34f2321",
+          "e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17",
+          "3185737618e3dc22fedc6889500846f2da0138190895075a6145f99b5c1e6394"
+        ],
+        "domain": [
+          "holy-band-7e3d.absolutelynotmalwaresite.workers[.]dev",
+          "muddy-hat-d7ca.absolutelynotmalwaresite.workers[.]dev",
+          "actlynotmalwaresite.ddns[.]net"
+        ],
+        "url": [
+          "hxxp://actlynotmalwaresite.ddns[.]net:27418"
+        ]
+      },
+      "detections": [
+        {
+          "id": "c55e856b-7dc4-550e-b5df-efbf98bf2422",
+          "title": "Python .pth Startup Hook zzzz_adlrt.pth Written to site-packages",
+          "attack": [
+            "T1546",
+            "T1195.002"
+          ],
+          "level": "high",
+          "sigma": "detections/2026-12-25/c55e856b-7dc4-550e-b5df-efbf98bf2422.yml",
+          "model": "anthropic/claude-sonnet-5.5"
+        }
+      ],
+      "links": [
+        "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+        "https://github.com/SylphAI-Inc/AdalFlow",
+        "https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+      ]
+    }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-25",
+      "title": "“PartyLine” The crew behind PaperCut put a card stealer on 300+ payment pages, from parking fines to social security",
+      "summary": "PartyLine is a card-skimming operation linked to the PaperCut campaign, with the same loader found on more than 300 payment pages in eight countries, including parking fines, utility bills, county property taxes and a social-security portal. The loader disguises itself as a benign chat widget and uses WebRTC to connect to an attacker server, which sends a stealer that captures card and personal details when the shopper reaches the pay button. Its files were served from trusted jsDelivr addresses and reached about 1.7 million requests between November and December 2026. Takedowns on GitHub and jsDelivr did not end the operation, which moved to new hosts and re-armed Alabama county portals on December 23. Defenders should search beyond their HTML for injectors and unfamiliar CDN files, watch for unexpected WebRTC connections, and treat vendor-hosted payment forms as part of their own checkout.",
+      "completeness": "Low",
+      "threats": [
+        "Papercut_tool",
+        "Chatsdk"
+      ],
+      "geo": [
+        "Guatemala",
+        "Chinese",
+        "California",
+        "El salvador",
+        "Colombia",
+        "Canadian",
+        "New zealand",
+        "Australian",
+        "Costa rica"
+      ],
+      "software": [
+        "erCut put",
+        "PaperCut",
+        "WebRTC",
+        "WhatsApp",
+        "WeChat",
+        "Cloudflare"
+      ],
+      "languages": [
+        "javascript"
+      ],
+      "iocs": {
+        "sha256": [
+          "6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed",
+          "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+          "fd31f49c37ee628ea98d18a0130d8dd5c11a8f16149431cc67cea970379f0aa1",
+          "adb120c7f4d0e5c6e1f45adc2b0b66ee98a06c4d17ac292fb98c13bc24e7ad44",
+          "2770dcd770fa9496052807c254282f0a3ec1456997e378bb7d8812f54e9b4080",
+          "b277973f676bf7b0733c1aa87c55546e3d230552f4031678d8774910e60248f9",
+          "8c5dd3705afa36a9eaf2cff33143bf1045645b040eaed0e52f1d80e610cd9d20",
+          "c502f584207055059f8d867878efad849f2093bece41da2b30d59040dc686077",
+          "1f170f6c87a6ec2845af22aa25cfaf66361cfe590c2e4c1443aab6ad8dddab18",
+          "39f916a7e1cd1fc56ab9dd51b5f4eda92833ced609411f13c9048dadd004601b"
+        ],
+        "ipv4": [
+          "89.116.44[.]81",
+          "89.116.171[.]109",
+          "89.116.246[.]4",
+          "89.116.246[.]100",
+          "89.116.246[.]131",
+          "89.116.246[.]178",
+          "89.117.134[.]66",
+          "89.117.172[.]119",
+          "89.117.172[.]130",
+          "107.149.55[.]159",
+          "107.149.55[.]160",
+          "187.52.42[.]16",
+          "187.52.42[.]20",
+          "187.52.42[.]25",
+          "187.52.42[.]26",
+          "187.52.42[.]27",
+          "50.115.46[.]54",
+          "31.222.250[.]138",
+          "89.116.44[.]80",
+          "89.116.44[.]82",
+          "89.116.171[.]223",
+          "89.116.246[.]132",
+          "89.116.246[.]144",
+          "89.116.246[.]161",
+          "89.116.246[.]176",
+          "89.117.172[.]15",
+          "107.149.55[.]134",
+          "107.149.55[.]136",
+          "107.149.55[.]138",
+          "107.149.55[.]161",
+          "187.52.42[.]14",
+          "187.52.42[.]17",
+          "187.52.42[.]18",
+          "187.52.42[.]24",
+          "187.52.42[.]29",
+          "23.167.252[.]79",
+          "80.78.19[.]173",
+          "89.116.246[.]164"
+        ],
+        "domain": [
+          "paymycite[.]com",
+          "dspayments[.]com",
+          "fedphoneline[.]com",
+          "cdn.jsdelivr[.]net",
+          "cdn.rencdn[.]com",
+          "transport.bonto[.]page",
+          "cdnjs.bonto[.]page",
+          "cc2.bonto[.]page",
+          "vue.bonto[.]page",
+          "f5ucdj.pages[.]dev"
+        ],
+        "email": [
+          "ninimarrioo[@]proton[.]me",
+          "papaabuu[@]proton[.]me",
+          "test99887711[@]proton[.]me",
+          "zcmtb[@]proton[.]me"
+        ]
+      },
+      "links": [
+        "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages"
+      ]
+    }
+  }
+]

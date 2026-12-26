@@ -565,5 +565,45 @@
         "https://intel.askharis.com/global/ah-gl-2026-008/"
       ]
     }
+  },
+  {
+    "parsed": {
+      "report_date": "2026-12-20",
+      "title": "80-Second Kraken Uses Issues and PRs to Leak GitHub Actions Secrets",
+      "summary": "The 80-Second Kraken is an automated campaign that uses throwaway GitHub accounts to plant shell-injection payloads in issues, pull requests, discussions and fork PRs, aiming at GitHub Actions workflows that trust attacker-controlled text. When a payload runs, the runner's environment and GITHUB_TOKEN are gzipped, base64-encoded and printed into public job logs, which the attacker reads back. The campaign has no external infrastructure, relying only on free GitHub accounts and runners, and it uses six delivery methods. Its operator reportedly cleaned up PRs and closed issues within seconds to minutes to leave little trace. Defenders should avoid interpolating event text into run steps, check out PR code only under safe triggers, narrow token permissions, and search workflow logs for the campaign's output markers.",
+      "completeness": "Low",
+      "threats": [
+        "Kraken_cryptor"
+      ],
+      "ttp_tactics": 2,
+      "ttp_techniques": 0,
+      "software": [
+        "Linux"
+      ],
+      "algorithms": [
+        "gzip",
+        "base64"
+      ],
+      "languages": [
+        "powershell",
+        "python"
+      ],
+      "iocs": {
+        "email": [
+          "daniel.serrano310[@]atomicmail[.]io",
+          "maya.novak360[@]atomicmail[.]io",
+          "umberfield.u97849[@]atomicmail[.]io",
+          "nora.richter119[@]atomicmail[.]io",
+          "mapledelta.emg112[@]atomicmail[.]io",
+          "freya.salas333[@]atomicmail[.]io",
+          "timber.plume4690[@]atomicmail[.]io"
+        ]
+      },
+      "links": [
+        "https://opensourcemalware.com/blog/80-second-kraken",
+        "https://github.com/goldjg",
+        "https://github.com/Marshyp"
+      ]
+    }
   }
 ]
